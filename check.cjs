@@ -1,0 +1,31 @@
+// Offline checks. Run with node check.cjs alongside index.html.
+const assert=require('node:assert/strict')
+const html=require('node:fs').readFileSync(__dirname+'/index.html','utf8')
+const entries={},memory=new Map()
+function element(){return {style:{setProperty(){}},value:'',children:[],add(){},setAttribute(){},append(x){this.children.push(x)},replaceChildren(){this.children=[]},showModal(){this.open=true}}}
+const document={querySelector:s=>entries[s]??=element(),createElement:element}
+const Option=class{},localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}
+entries['#catalog']={textContent:html.split('id="catalog">')[1].split('</script>')[0]}
+const script=html.split('<script>')[1].split('</script>')[0]
+require('node:vm').runInNewContext(script+`
+assert.equal(new Set(data.map(d=>d.key)).size,data.length)
+assert.equal(new Set(data.map(d=>d.id)).size,data.length)
+assert.equal(new Set(data.filter(d=>d.url).map(d=>d.url)).size,data.filter(d=>d.url).length)
+for(const d of data){
+ assert(d.why&&d.title&&d.en&&d.people.length)
+ assert(d.score>=3&&d.score<=5)
+ if(d.url){assert(d.year>1970&&d.year<2100);assert.equal(new URL(d.url).protocol,'https:')}
+ for(const [p,name,url] of d.extra){assert(persons[p]&&name);assert.equal(new URL(url).protocol,'https:')}
+ show(d)
+ assert(!$('#detail').innerHTML.includes('undefined'))
+}
+for(const i of ids){assert(books(i).length);assert.equal(new URL(persons[i][2]).protocol,'https:')}
+console.log('Articles, books, people, direct, multi, selected',data.filter(d=>!d.book).length,data.filter(d=>d.book).length,ids.length,data.filter(d=>d.proof==='direct').length,data.filter(d=>d.book&&d.people.length>=3).length,data.filter(d=>d.proof==='choice').length)
+for(const o of ['desc','asc']){$('#order').value=o;change();assert(visible.every((d,i)=>!i||(o==='asc'?1:-1)*(d.score-visible[i-1].score)>=0))}
+compare(0,1);assert(visible.length&&visible.every(d=>d.people.includes(0)&&d.people.includes(1)));console.log('Buffett / Munger',visible.map(d=>d.title))
+clearAll();$('#multi').onclick();assert(visible.every(d=>d.people.length>=3))
+clearAll();$('input').value='The Psychology of Money';change();assert.equal(visible.length,2)
+const one=visible[0];toggle(one,read);toggle(one,saved);$('#status').value='unread';change();assert.equal(visible.length,1);assert.notEqual(one.key,visible[0].key)
+assert(getSet('investor.read.v1').has(one.key));assert(getSet('investor.reads.v1').has(one.key))
+clearAll();$('#more').onclick();assert.equal($('#grid').children.length,48)
+`,{document,localStorage,Option,assert,URL,console})
