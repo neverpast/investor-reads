@@ -1,7 +1,6 @@
-# investor-reads
-investor-reads
+# InvestorReads & InvestorBooks
 
-## InvestorReads & InvestorBooks
+**[在线阅读 →](https://neverpast.github.io/investor-reads/)**
 
 中文投资阅读室。直接打开 index.html，或在本目录运行 `python3 -m http.server 8000` 后访问 http://localhost:8000 。无需安装依赖，支持静态托管。
 
@@ -11,6 +10,8 @@ investor-reads
 - 中文标题包含意译，导读由本站编写。原文与图书版权归原作者及出版方所有。仅供阅读交流。
 
 ## 维护
+
+GitHub Pages 从 `gh-pages` 分支根目录发布。更新 `main` 后，将需要上线的变更合并到 `gh-pages`，保留 `.nojekyll`。
 
 在 index.html 的 rows 中追加条目，英文标题是唯一收藏键。文章的第六列为 urls 中从零开始的索引，股东信使用年份。书籍再追加 PDF 页码。当前图书推荐人默认为巴菲特。仅编辑可信静态数据，导入外部内容前需改用安全文本渲染。
 
