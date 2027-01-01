@@ -21,6 +21,17 @@ dialog{background:#fffef9;color:inherit;border:none;width:min(92%,520px);padding
 @media(max-width:950px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{right:-10%}}
 @media(max-width:750px){.bar{flex-direction:column-reverse;align-items:stretch}nav{justify-content:space-around;gap:4px;font-size:14px}input{width:80%}.art{height:50%;width:76%;right:-8%}.hero{padding:24px 6% 82px}.hero p{font-size:13px}.logo{font-size:21px}header{height:68px;gap:0}header button{font-size:13px;padding:5px}.filters span{display:none}select{width:48%;font-size:14px}.hero button{font-size:13px}.filters{gap:4%}}
 @media(max-width:610px){#grid{grid-template-columns:1fr}nav b{display:none}}
+
+.rating{color:#93501f;font-size:13px;display:flex;align-items:center;gap:8px;margin-top:14px}
+.stars{letter-spacing:1px;color:#ad541d;font-size:16px}
+article p{margin-top:6px}
+.read{position:relative;z-index:1;padding:5px 10px;border:1px solid #cbd6ce;border-radius:18px;font-size:13px;background:#fffefa}
+.read[aria-pressed=true]{background:#e1eee5;color:#175640;border-color:#b9d4c4}
+.read:hover{border-color:#29634f}
+.filters{margin-bottom:10px;row-gap:9px}
+summary{cursor:pointer;width:fit-content}
+details{margin:0 0 18px;color:#53645e;font-size:13px}details p{margin:6px 0}
+@media(max-width:750px){.filters span{display:block;margin-left:0}select{padding:8px 4px}}
 </style>
 <header><div class="logo"><svg style="width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 7l14 5 14-5v17l-14 5-14-5zM16 12v17M6 4l10 4 10-4M10 1l6 3 6-3"/></svg>InvestorReads</div><button id="saved"></button></header>
 <main>
@@ -28,8 +39,10 @@ dialog{background:#fffef9;color:inherit;border:none;width:min(92%,520px);padding
 <small>THE INVESTOR’S LIBRARY</small><h1>读投资人的信与书</h1><p>从一封股东信、一篇备忘录或一本书开始。</p>
 <button class="primary" id="random">随机读一篇　↗</button></section>
 <div class="bar"><nav aria-label="阅读类型"></nav><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索标题、作者、主题" aria-label="搜索"></label></div>
-<div class="line filters"><select aria-label="投资人" id="person"><option value="">全部投资人</option></select><select aria-label="主题" id="topic"><option value="">全部主题</option></select><span id="total" aria-live="polite"></span></div>
-<div id="notice"></div><div id="grid"></div><div id="empty" hidden>这里暂时没有读物。<br><button id="reset">查看全部 →</button></div>
+<div class="line filters"><select aria-label="投资人" id="person"><option value="">全部投资人</option></select><select aria-label="主题" id="topic"><option value="">全部主题</option></select><select id="status" aria-label="阅读状态"><option value="">全部阅读状态</option><option value="unread">未读</option><option value="read">已读</option></select>
+<select id="order" aria-label="排序方式"><option value="">默认排序</option><option value="desc">推荐等级从高到低</option><option value="asc">推荐等级从低到高</option></select><span id="total" aria-live="polite"></span></div>
+<details><summary>推荐等级说明</summary><p>本站编辑按适用范围、理解门槛和复读价值评定阅读优先级。五星优先读，四星值得读，三星适合专题阅读。星级和理由均为本站观点，不代表投资人打分。</p></details>
+<div id="notice" role="status"></div><div id="grid"></div><div id="empty" hidden>这里暂时没有读物。<br><button id="reset">查看全部 →</button></div>
 </main><footer><span>InvestorReads / InvestorBooks</span>仅供阅读交流，不构成投资建议</footer>
 <dialog><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
 <script>
@@ -37,34 +50,51 @@ const $=s=>document.querySelector(s)
 const buffett='沃伦·巴菲特',marks='霍华德·马克斯',housel='摩根·豪瑟尔',graham='保罗·格雷厄姆'
 const urls=["https://www.oaktreecapital.com/insights/memo/sea-change","https://www.oaktreecapital.com/insights/memo/is-it-a-bubble","https://www.oaktreecapital.com/insights/memo/the-illusion-of-knowledge","https://collabfund.com/blog/the-laws-of-investing/","https://collabfund.com/blog/the-psychology-of-money/","https://collabfund.com/blog/tails-you-win/","https://www.paulgraham.com/wealth.html","https://www.paulgraham.com/swan.html"]
 const letter=y=>'https://www.berkshirehathaway.com/letters/'+y+'ltr.pdf'
-// 中文导读标题、英文原题、作者、主题、导读、原文序号或股东信年份、推荐出处页码（仅书籍）
+// 中文导读标题、英文原题、作者、主题、导读、原文序号或股东信年份、推荐出处页码（文章填 null）、编辑推荐等级、推荐理由
 const rows=[
-['时代变了','Sea Change',marks,'市场周期','当持续数十年的利率顺风停下，过去奏效的投资经验还有多少可以沿用？',0],
-['金钱心理学','The Psychology of Money',housel,'行为心理','同一个价格，有人看到机会，有人只想逃离。理解一个人的选择，先看他经历过什么。',4],
-['聪明的投资者','The Intelligent Investor','Benjamin Graham','价值投资','如果市场先生每天都来敲门报价，你可以选择什么时候开门。重点读第八章和第二十章。',2013,20],
-['黑天鹅的牧场','Black Swan Farming',graham,'创业投资','创业投资的回报高度集中。格雷厄姆解释了为什么看起来离谱的点子值得认真听完。',7],
-['伯克希尔致股东信 · 2013','Berkshire Hathaway 2013',buffett,'价值投资','一座农场和一处纽约房产，怎样帮助巴菲特思考股票的长期价值？',2013],
-['商界局外人','The Outsiders','William N. Thorndike Jr.','企业经营','八位风格各异的 CEO 如何决定把现金用于并购、回购、还债或再投资？',2012,21],
-['知识的幻觉','The Illusion of Knowledge',marks,'行为心理','预测宏观经济之前，先问问自己，哪些信息能够转化为判断优势？',2],
-['少数赢家决定结果','Tails, You Win',housel,'创业投资','从艺术收藏到股票组合，少数极端结果如何改变整个组合的表现？',5],
-['怎样选择成长股','Common Stocks and Uncommon Profits','Philip Fisher','企业经营','通过客户、供应商与竞争对手的不同视角，交叉了解一家企业的成长潜力。',2012,20],
-['如何创造财富','How to Make Wealth',graham,'创业投资','格雷厄姆从创业者的角度拆解财富创造，以及小团队为何能放大个人贡献。',6],
-['这是泡沫吗？','Is It a Bubble?',marks,'市场周期','一项技术可能改变世界，同时也可能被定价过高。马克斯用历史案例讨论 AI 热潮。',1],
-['鞋狗','Shoe Dog','Phil Knight','企业经营','耐克创始人回忆早年的现金危机与供应商谈判。销量增长为何反而会让资金更紧张？',2016,26],
-['投资的规律','The Laws of Investing',housel,'行为心理','把注意力放到长期不变的人性上，重新审视耐心、运气和风险之间的关系。',3],
-['伯克希尔致股东信 · 2014','Berkshire Hathaway 2014',buffett,'企业经营','回顾五十年的收购决策，从纺织业务的失误读起，再看伯克希尔如何改变方向。',2014],
-['证券分析','Security Analysis','Benjamin Graham & David Dodd','价值投资','从资产、盈利能力与偿债能力入手，理解证券背后的企业。巴菲特在信中特别提到 1940 年版。',2012,20],
-['伯克希尔致股东信 · 2012','Berkshire Hathaway 2012',buffett,'企业经营','公司应该分红还是留存利润？从股东视角比较几种分配现金的方式。',2012],
-['长赢投资','The Little Book of Common Sense Investing','John C. Bogle','指数投资','如果每年多付一点管理费，几十年后会少留下多少收益？从成本理解指数投资。',2014,18],
-['投资文化之争','The Clash of the Cultures','John C. Bogle','市场周期','当交易越来越便利，金融机构和长期储蓄者的目标会在哪里发生分歧？',2012,21],
-['读懂管理层的言外之意','Investing Between the Lines','L. J. Rittenhouse','企业经营','逐句观察股东信里的承诺、数字和模糊措辞，寻找管理层是否坦诚的线索。',2012,21],
-['巴菲特的投资原则','Warren Buffett’s Ground Rules','Jeremy C. Miller','价值投资','从早期合伙人信件中梳理巴菲特如何设定业绩基准、解释结果和管理预期。',2015,27]
+['时代变了','Sea Change',marks,'市场周期','当持续数十年的利率顺风停下，过去奏效的投资经验还有多少可以沿用？',0,null,4,"适合复盘利率变化。把文中的历史阶段并排看，更容易辨认哪些收益来自市场环境。"],
+['金钱心理学','The Psychology of Money',housel,'行为心理','同一个价格，有人看到机会，有人只想逃离。理解一个人的选择，先看他经历过什么。',4,null,5,"适合从自己的经历入手。读完可以回想一次冲动交易，找出当时影响判断的情绪。"],
+['聪明的投资者','The Intelligent Investor','Benjamin Graham','价值投资','如果市场先生每天都来敲门报价，你可以选择什么时候开门。重点读第八章和第二十章。',2013,20,5,"第八章和第二十章可以对照读，一章讲如何面对报价，另一章讲如何为判断失误留余地。"],
+['黑天鹅的牧场','Black Swan Farming',graham,'创业投资','创业投资的回报高度集中。格雷厄姆解释了为什么看起来离谱的点子值得认真听完。',7,null,3,"适合研究早期创业项目时读。文中的反常案例能帮你检查自己的筛选标准会漏掉哪类公司。"],
+['伯克希尔致股东信 · 2013','Berkshire Hathaway 2013',buffett,'价值投资','一座农场和一处纽约房产，怎样帮助巴菲特思考股票的长期价值？',2013,null,5,"农场案例只需要几个简单数字，就能演示如何在看不到每日报价时判断一项资产。"],
+['商界局外人','The Outsiders','William N. Thorndike Jr.','企业经营','八位风格各异的 CEO 如何决定把现金用于并购、回购、还债或再投资？',2012,21,4,"把八位管理者放在一起比较，可以练习区分经营能力与分配利润的能力。"],
+['知识的幻觉','The Illusion of Knowledge',marks,'行为心理','预测宏观经济之前，先问问自己，哪些信息能够转化为判断优势？',2,null,4,"适合在读年度预测前重温。用文中的问题检查一项预测，看看它依赖多少个前提。"],
+['少数赢家决定结果','Tails, You Win',housel,'创业投资','从艺术收藏到股票组合，少数极端结果如何改变整个组合的表现？',5,null,5,"艺术品收藏的例子很直观，能解释为什么判断正确的次数和最终收益可能相差很远。"],
+['怎样选择成长股','Common Stocks and Uncommon Profits','Philip Fisher','企业经营','通过客户、供应商与竞争对手的不同视角，交叉了解一家企业的成长潜力。',2012,20,4,"适合准备企业调研时翻阅。把书里的问题改写成访谈提纲，能帮助你核对管理层的说法。"],
+['如何创造财富','How to Make Wealth',graham,'创业投资','格雷厄姆从创业者的角度拆解财富创造，以及小团队为何能放大个人贡献。',6,null,3,"从创业者的工作方式切入，适合理解小团队的产出为什么有时能超过大公司。"],
+['这是泡沫吗？','Is It a Bubble?',marks,'市场周期','一项技术可能改变世界，同时也可能被定价过高。马克斯用历史案例讨论 AI 热潮。',1,null,3,"适合关心 AI 产业的人。对照历史上的技术热潮，分别检验产品需求和市场预期。"],
+['鞋狗','Shoe Dog','Phil Knight','企业经营','耐克创始人回忆早年的现金危机与供应商谈判。销量增长为何反而会让资金更紧张？',2016,26,4,"用一家熟悉的公司理解营运资金。沿着订货、付款和回款的顺序读，现金缺口会变得很具体。"],
+['投资的规律','The Laws of Investing',housel,'行为心理','把注意力放到长期不变的人性上，重新审视耐心、运气和风险之间的关系。',3,null,4,"短小的分条结构适合定期复读，可以挑出最常被自己忽略的一条，写进复盘笔记。"],
+['伯克希尔致股东信 · 2014','Berkshire Hathaway 2014',buffett,'企业经营','回顾五十年的收购决策，从纺织业务的失误读起，再看伯克希尔如何改变方向。',2014,null,4,"巴菲特回顾早年收购时写出了当初的判断，适合练习在知道结局后还原决策现场。"],
+['证券分析','Security Analysis','Benjamin Graham & David Dodd','价值投资','从资产、盈利能力与偿债能力入手，理解证券背后的企业。巴菲特在信中特别提到 1940 年版。',2012,20,3,"适合已有财报基础的读者。把书里的债务分析与一份真实年报对照，练习判断偿付能力。"],
+['伯克希尔致股东信 · 2012','Berkshire Hathaway 2012',buffett,'企业经营','公司应该分红还是留存利润？从股东视角比较几种分配现金的方式。',2012,null,4,"信中用数字比较分红与留存收益，适合自己复算一次，再观察改变假设会怎样影响结果。"],
+['长赢投资','The Little Book of Common Sense Investing','John C. Bogle','指数投资','如果每年多付一点管理费，几十年后会少留下多少收益？从成本理解指数投资。',2014,18,5,"费用对长期结果的影响很难凭直觉估算。书中的对比能帮助新读者读懂基金费率表。"],
+['投资文化之争','The Clash of the Cultures','John C. Bogle','市场周期','当交易越来越便利，金融机构和长期储蓄者的目标会在哪里发生分歧？',2012,21,3,"适合对基金行业感兴趣的人，从机构的收入来源理解它和持有人之间的利益差异。"],
+['读懂管理层的言外之意','Investing Between the Lines','L. J. Rittenhouse','企业经营','逐句观察股东信里的承诺、数字和模糊措辞，寻找管理层是否坦诚的线索。',2012,21,3,"适合对照同一家企业连续两年的股东信阅读，检查去年承诺的目标今年是否有回应。"],
+['巴菲特的投资原则','Warren Buffett’s Ground Rules','Jeremy C. Miller','价值投资','从早期合伙人信件中梳理巴菲特如何设定业绩基准、解释结果和管理预期。',2015,27,4,"把零散的合伙人信按主题组织起来，方便追踪巴菲特怎样向合伙人解释表现落后的年份。"]
 ]
 const names={[buffett]:'Warren Buffett',[marks]:'Howard Marks',[housel]:'Morgan Housel',[graham]:'Paul Graham'}
-const data=rows.map(([title,en,author,topic,desc,n,page])=>({title,en,author,topic,desc,n,page,person:page?buffett:author,type:page?2:1,url:n>1000?letter(n)+(page?"#page="+page:""):urls[n]}))
+const data=rows.map(([title,en,author,topic,desc,n,page,score,reason])=>({title,en,author,topic,desc,n,page,score,reason,person:page?buffett:author,type:page?2:1,url:n>1000?letter(n)+(page?"#page="+page:""):urls[n]}))
 const mark='<svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg>'
 let saved=new Set(),tab=0,only=false,visible=[],last
 try{saved=new Set(JSON.parse(localStorage.getItem('investor.reads.v1')||'[]'))}catch{}
+const readKey='investor.read.v1'
+let read=new Set()
+try{read=new Set(JSON.parse(localStorage.getItem(readKey)||'[]'))}catch{}
+function rating(d){
+ return '<div class="rating"><span class="stars" aria-hidden="true">'+'★'.repeat(d.score)+'☆'.repeat(5-d.score)+'</span><span>编辑推荐 '+d.score+'/5</span></div>'
+}
+function readButton(d){
+ const done=read.has(d.en)
+ const action=done?'标为未读':'标为已读'
+ return '<button class="read" aria-pressed="'+done+'" title="'+action+'" aria-label="'+d.title+'，'+action+'">'+(done?'✓ 已读':'○ 未读')+'</button>'
+}
+function toggleRead(d){
+ if(read.has(d.en))read.delete(d.en);else read.add(d.en)
+ try{localStorage.setItem(readKey,JSON.stringify([...read]))}catch{$('#notice').textContent='无法保存阅读状态，本次页面关闭后将丢失。'}
+ render()
+}
+$('#status').onchange=$('#order').onchange=render
 function toggle(d){
  if(saved.has(d.en))saved.delete(d.en);else saved.add(d.en)
  try{localStorage.setItem('investor.reads.v1',JSON.stringify([...saved]))}catch{$('#notice').textContent='浏览器禁止存储，收藏只在本次打开时有效。'}
@@ -78,24 +108,27 @@ for(const key of ['person','topic']){
 function show(d){
  last=d
  $('#detail').innerHTML=`<small>${d.page?'INVESTORBOOKS':'INVESTORREADS'}　/　${d.topic}</small>
- <h2>${d.title}</h2><div class="en">${d.en}</div><p>${d.author}</p><h3>阅读线索</h3><p>${d.desc}</p>
+ <h2>${d.title}</h2><div class="en">${d.en}</div><p>${d.author}</p>${rating(d)}<h3>推荐理由</h3><p>${d.reason}</p><h3>阅读线索</h3><p>${d.desc}</p>
  <p>${d.page?'巴菲特在 '+d.n+' 年伯克希尔股东信中推荐或评价了这本书，见 PDF 第 '+d.page+' 页。':'作者原文 · '+names[d.author]}</p>
  <div class="line"><a class="primary" target="_blank" rel="noopener noreferrer" href="${d.url}">${d.page?'查看推荐出处 ↗':'阅读原文 ↗'}</a>
  ${d.page?'<a target="_blank" rel="noopener noreferrer" href="https://books.google.com/books?q='+encodeURIComponent(d.en+' '+d.author)+'">查找图书 ↗</a>':''}
- <button id="add">${saved.has(d.en)?'取消收藏':'加入收藏'}</button></div>`
+ ${readButton(d)}<button id="add">${saved.has(d.en)?'取消收藏':'加入收藏'}</button></div>`
+ $('#detail .read').onclick=()=>{toggleRead(d);show(d)}
  $('#add').onclick=()=>{toggle(d);show(d)}
  if(!$('dialog').open)$('dialog').showModal()
 }
 function render(){
  const q=$('input').value.toLowerCase().trim()
- const pool=data.filter(d=>(!only||saved.has(d.en))&&['person','topic'].every(k=>!$('#'+k).value||$('#'+k).value===d[k])&&[d.title,d.en,d.author,d.topic,d.desc,d.person,names[d.person]].join(' ').toLowerCase().includes(q))
+ const status=$("#status").value,order=$("#order").value
+ const pool=data.filter(d=>(!status||read.has(d.en)===(status==="read"))&&(!only||saved.has(d.en))&&['person','topic'].every(k=>!$('#'+k).value||$('#'+k).value===d[k])&&[d.title,d.en,d.author,d.topic,d.desc,d.reason,d.person,names[d.person]].join(' ').toLowerCase().includes(q))
  visible=pool.filter(d=>!tab||tab===d.type)
+ if(order)visible.sort((a,b)=>order==='desc'?b.score-a.score:a.score-b.score)
  $('#saved').innerHTML=mark+' 我的收藏 '+saved.size
  $('#saved').className=only?'primary':''
  $('#saved').setAttribute('aria-pressed',only)
  $('nav').innerHTML=['全部','InvestorReads','InvestorBooks'].map((name,i)=>`<button aria-pressed="${tab===i}">${name}<b>${pool.filter(d=>!i||d.type===i).length}</b></button>`).join('')
  Array.from($('nav').children).forEach((el,i)=>el.onclick=()=>{tab=i;render()})
- $('#total').textContent='共 '+visible.length+' 项'
+ $('#total').textContent='共 '+visible.length+' 项 · 已读 '+visible.filter(d=>read.has(d.en)).length+' 项'
  $('#empty').hidden=visible.length>0
  $('#random').disabled=!visible.length
  $('#random').textContent=(tab===2?'随机选一本':tab===1?'随机读一篇':'随便读读')+'　↗'
@@ -104,16 +137,17 @@ function render(){
  const el=document.createElement('article')
  el.style.setProperty('--ink',d.page?'#a54b24':'#24715d')
  el.innerHTML=`<div class="line"><span class="tag">${d.page?'书籍':d.n>1000?'股东信':d.author===marks?'备忘录':'文章'}　·　${d.topic}</span><button aria-label="收藏 ${d.title}" aria-pressed="${saved.has(d.en)}" class="save ${saved.has(d.en)?'on':''}">${mark}</button></div>
- <h2><button>${d.title}</button></h2><div class="en">${d.en}</div><p>${d.desc}</p>
- <div class="line by"><span>${d.page?'巴菲特荐读 · '+d.n:d.author}</span><span>→</span></div>`
+ <h2><button>${d.title}</button></h2><div class="en">${d.en}</div>${rating(d)}<p><strong>推荐理由</strong>　${d.reason}</p>
+ <div class="line by"><span>${d.page?'巴菲特荐读 · '+d.n:d.author}</span>${readButton(d)}</div>`
  el.querySelector('h2 button').onclick=()=>show(d)
+ el.querySelector('.read').onclick=()=>toggleRead(d)
  el.querySelector('.save').onclick=()=>toggle(d)
  $('#grid').append(el)
  }
 }
 $('input').oninput=render
 $('#saved').onclick=()=>{only=!only;clearFilters()}
-function clearFilters(){tab=0;$('input').value=$('#person').value=$('#topic').value='';render()}
+function clearFilters(){tab=0;$('input').value=$('#person').value=$('#topic').value=$('#status').value=$('#order').value='';render()}
 $('#reset').onclick=()=>{only=false;clearFilters()}
 $('#close').onclick=()=>$('dialog').close()
 $('#random').onclick=()=>{const options=visible.length>1?visible.filter(d=>d!==last):visible;show(options[Math.floor(Math.random()*options.length)])}
