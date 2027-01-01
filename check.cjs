@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict')
 const html=require('node:fs').readFileSync(__dirname+'/index.html','utf8')
 const entries={},memory=new Map()
-function element(){return {style:{setProperty(){}},value:'',children:[],add(){},setAttribute(){},append(x){this.children.push(x)},replaceChildren(){this.children=[]},showModal(){this.open=true}}}
+function element(){return {querySelector(){return null},style:{setProperty(){}},value:'',children:[],add(){},setAttribute(){},append(x){this.children.push(x)},replaceChildren(){this.children=[]},showModal(){this.open=true}}}
 const document={querySelector:s=>entries[s]??=element(),createElement:element}
 const Option=class{},localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}
 entries['#catalog']={textContent:html.split('id="catalog">')[1].split('</script>')[0]}
@@ -35,4 +35,20 @@ clearAll();$('input').value='The Psychology of Money';change();assert.equal(visi
 const one=visible[0];toggle(one,read);toggle(one,saved);$('#status').value='unread';change();assert.equal(visible.length,1);assert.notEqual(one.key,visible[0].key)
 assert(getSet('investor.read.v1').has(one.key));assert(getSet('investor.reads.v1').has(one.key))
 clearAll();$('#more').onclick();assert.equal($('#grid').children.length,48)
+assert.equal(courses.length,10)
+for(const c of courses){assert.equal(new Set(c.steps).size,5);assert(c.steps.every(byId))}
+for(const d of data){
+ assert(['A','B','C'].includes(d.grade))
+ for(const n of [5,15,30,60])assert.equal(fitsTime(d,String(n)),!d.book&&d.minutes<=n)
+ assert.equal(new Set(d.people).size,d.people.length)
+}
+assert(data.some(d=>d.score===3&&d.grade==='A'))
+switchMode('rank')
+assert(visible.length&&visible.every((d,i)=>d.book&&d.people.length>=2&&(!i||visible[i-1].people.length>=d.people.length)))
+console.log('Consensus books',visible.length)
+switchMode('paths');pathIndex=0;render()
+saveEntry(one,{note:'my note',stars:4})
+switchMode('mine','notes');assert(visible.includes(one))
+assert.equal(JSON.parse(localStorage.getItem(storeKey))[one.id].stars,4)
+saveEntry(one,{note:'',stars:0});render();assert(!visible.includes(one))
 `,{document,localStorage,Option,assert,URL,console})
