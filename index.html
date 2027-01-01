@@ -58,332 +58,389 @@ article .by{flex-wrap:nowrap}.rating{margin-top:10px}article p{margin-bottom:14p
 .network{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:5px;margin-top:8px}
 .network button{display:grid;grid-template-columns:9.5em 1fr 3em;align-items:center;font-size:13px;text-align:left;gap:6px;border-radius:4px;padding:8px}
 .network i{height:6px;background:#c67848;border-radius:4px}.network b{text-align:right}
+:root{--line:#d8ddd3;--pine:#174e42;--rust:#aa522b}
+body{background:#f8f8f3}
+header{height:72px}.hero{padding:30px 4.5%;border-radius:16px}.hero h1{font-size:clamp(28px,3.5vw,42px);margin:7px 0}.hero p{margin-bottom:12px}
+.primary,#saved,.bar label{border-radius:10px}
+.bar{margin:20px 0 14px;padding-bottom:9px;gap:10px}
+nav{gap:26px}nav button{font-size:16px}nav b{color:#75837c;font-family:inherit;font-size:12px;font-weight:500}
+nav [aria-pressed=true]:after{bottom:-12px;border-radius:5px}
+nav button:last-child{color:#9c4a27}
+nav button:last-child:after{background:var(--rust)}
+.bar label{font-size:14px;border-color:var(--line)}
+.bar label:focus-within,.picker[aria-expanded=true],button:focus-visible,summary:focus-visible{outline:3px solid #33796724;border-color:#48806e}
+input{outline:none}
+.filters{grid-template-columns:repeat(3,1fr) 1.17fr 1fr;gap:10px}
+.picker,#people .picker{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:#fffefa;border-radius:10px;min-width:0;padding:10px 14px;font-size:14px;line-height:1.55;color:#354f46;text-align:left;transition:background .16s,border-color .16s}
+.picker span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.picker svg{width:17px;height:17px;flex:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}
+.picker[aria-expanded=true] svg{transform:rotate(180deg)}
+.picker:hover,.picker.picked,#people .picker:hover,.picker[aria-expanded=true]{background:#edf4ed;color:var(--pine);border-color:#93b4a2}
+.options{position:fixed;z-index:20;background:#fffefa;border:1px solid #d9e1d7;box-shadow:0 12px 32px #0a30251a,0 2px 5px #12392c0a;padding:6px;border-radius:14px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b3c6ba transparent;outline:none;font-size:14px}
+.options [role=option]{padding:10px 30px 10px 12px;border-radius:8px;cursor:pointer;position:relative;color:#395249}
+.options .cursor,.options [role=option]:hover{background:#f1f3ec}
+.options [aria-selected=true]{color:#12503e;background:#e1ede3;font-weight:600}
+.options [aria-selected=true]:after{content:"";position:absolute;right:15px;top:13px;width:5px;height:10px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.tools{gap:8px;margin:12px 0 14px}.tools button{border-color:transparent;background:#eaeee6;color:#345a4c;padding:6px 13px}.tools button:hover{background:#e0e7dc}.tools #clear{background:none;text-decoration:none;color:#68796f}
+.strip{padding-top:3px;color:#68796f}.strip details{margin-bottom:14px}
+article{border-radius:14px;padding:17px 20px;transition:border-color .18s,box-shadow .18s}
+article:hover{box-shadow:0 5px 16px #263b2b0a}
+article h2{margin-top:10px}article .en{line-height:1.35}article p{line-height:1.8}
+.rating{font-size:12px;gap:5px}.stars{font-size:14px}
+.duration{display:inline-flex;align-items:center;gap:5px;color:#51695f;font-size:13px;font-weight:500}
+.duration svg{width:15px;height:15px;stroke-linecap:round}
+.rating .duration{margin-left:auto}
+#archive{background:#f1ede0;border-radius:14px;margin:0 0 16px;padding:20px 24px;border:1px solid #e4dfcf}
+#archive h2{margin:3px 0 4px;font-size:25px}#archive p{font-size:14px;margin-bottom:12px}
+#eras{gap:6px}#eras button{padding:6px 13px;border-radius:8px;font-size:13px;background:#fffdf6}
+#eras [aria-pressed=true]{color:white;background:var(--pine)}
+#grid.letters{grid-template-columns:1fr;gap:8px}
+.letters article{display:grid;grid-template-columns:90px 1fr auto;gap:15px;align-items:center;padding:16px 22px}
+.letters h2{margin:0;font:30px Georgia;color:#914420}
+.letters h2 button{font:inherit}
+.letters p{margin:0;color:#1d4139;font-weight:500;font-size:15px}
+.letters .rating{margin:4px 0 0;width:fit-content;gap:9px}
+#people .picker{min-width:190px}
+@media(max-width:870px){.filters{grid-template-columns:repeat(6,minmax(0,1fr))}.picker{grid-column:span 2}.filters #picker-order,.filters #picker-proof{grid-column:span 3}nav{gap:14px}.bar label{display:flex;align-items:center}.bar input{width:155px}}
+@media(max-width:750px){.bar input{width:90%}.bar{margin-top:14px}.hero{padding:20px 5% 70px}.tools{gap:4px}.tools button{padding:5px 9px}.tools #clear{margin-left:auto}nav{gap:8px;justify-content:space-between}nav button{font-size:14px}.letters article{grid-template-columns:1fr auto;padding:13px 16px;gap:6px}.letters .summary{grid-row:2;grid-column:1/-1}#archive{padding:16px}.letters h2 button{font-size:25px}}
+@media(max-width:540px){.filters{grid-template-columns:1fr 1fr;gap:8px}.filters .picker,.filters #picker-proof{grid-column:span 1}.filters #picker-order{grid-column:1/-1;grid-row:3}.picker{padding:10px 11px}.tools button{font-size:12px;padding:6px 8px}.tools #clear{padding-right:0}#people .picker{min-width:0;width:100%}.tools{row-gap:7px}.strip{font-size:12px}.strip details,#total{font-size:12px}.options [role=option]{padding-block:12px}.hero p{font-size:12px}#grid{gap:12px}.rating{flex-wrap:wrap}}
+.filters .picker span{margin:0;color:inherit;font-size:14px;display:block}
+.art{mask-image:linear-gradient(to right,transparent,#000 20%)}
+main:has(#archive:not([hidden])) .hero{display:none}
+main:has(#archive:not([hidden])) .bar{margin-top:2px}
+#archive:not([hidden])~.tools button:not(#clear){display:none}
+#archive:not([hidden])~.tools{margin:0}
+#archive:not([hidden])~.filters{grid-template-columns:repeat(2,minmax(0,220px));margin-bottom:4px}
+#archive:not([hidden])~.filters .picker{grid-row:auto;grid-column:auto}
+@media(min-width:640px){#archive:not([hidden])~.tools{margin:-42px 0 14px auto;width:max-content}}
+@media(max-width:540px){#eras{display:grid;grid-template-columns:repeat(3,1fr)}#eras button{padding:7px 2px}#eras button:first-child{grid-column:1/-1}}
 </style>
 <header><div class="logo"><svg style="width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 7l14 5 14-5v17l-14 5-14-5zM16 12v17M6 4l10 4 10-4M10 1l6 3 6-3"/></svg>InvestorReads</div><button id="saved"></button></header>
 <main>
-<section class="hero"><svg class="art" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMax slice" stroke="none" style="stroke:none"><circle cx="405" cy="104" r="57" fill="#d78050"/><g id="hills"></g></svg>
-<small>THE INVESTOR’S LIBRARY　/　VOL. 02</small><h1>读投资人的信与书</h1><p>200 篇文章 · 110 本书 · 21 位投资人</p>
+<section class="hero"><svg class="art" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMax slice" stroke="none" style="stroke:none"><circle cx="405" cy="122" r="45" fill="#d78050"/><g id="hills"></g></svg>
+<small>THE INVESTOR’S LIBRARY　/　VOL. 02</small><h1>读投资人的信与书</h1><p>152 篇文章 · 110 本书 · 48 封股东信</p>
 <button class="primary" id="random">随机读一篇　↗</button></section>
 <div class="bar"><nav aria-label="阅读类型"></nav><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索标题、作者、主题" aria-label="搜索"></label></div>
+<section id="archive" hidden><small>BERKSHIRE HATHAWAY　/　1977 — 2024</small><h2>伯克希尔致股东信</h2><p id="progress"></p><div id="eras" class="line"></div></section>
 <div class="line filters"><select aria-label="投资人" id="person"><option value="">全部投资人</option></select><select aria-label="主题" id="topic"><option value="">全部主题</option></select><select id="status" aria-label="阅读状态"><option value="">全部阅读状态</option><option value="unread">未读</option><option value="read">已读</option></select>
-<select id="order" aria-label="排序方式"><option value="">默认排序</option><option value="desc">推荐等级从高到低</option><option value="asc">推荐等级从低到高</option><option value="people">书单人数优先</option><option value="new">文章年份优先</option></select><select id="proof" aria-label="来源类型"><option value="">全部来源</option><option value="direct">原始荐书记录</option><option value="listed">仅二手书单</option><option value="choice">作者自选文章</option><option value="original">署名文章</option></select></div>
+<select id="order" aria-label="排序方式"><option value="">默认排序</option><option value="quick">用时最短</option><option value="long">用时最长</option><option value="desc">推荐等级从高到低</option><option value="asc">推荐等级从低到高</option><option value="people">书单人数优先</option><option value="new">文章年份优先</option></select><select id="proof" aria-label="来源类型"><option value="">全部来源</option><option value="direct">原始荐书记录</option><option value="listed">仅二手书单</option><option value="choice">作者自选文章</option><option value="original">署名文章</option></select></div>
 <div class="tools"><button id="directory">投资人索引</button><button id="compare">两人书单交集</button><button id="multi">3 人以上书单</button><button id="clear">重置筛选</button></div>
 <section id="people" hidden></section>
-<div class="strip"><details><summary>推荐等级说明 · 按证据评分</summary><p>星级只表示来源证据的丰富程度，不评价投资收益或作品质量。<br>图书基础三星。存在股东信、作者书单等直接资料加一星，出现在至少三人书单再加一星。二手书单涉及两人及以上为四星，最高四星。相同人物只计一次。<br>文章以作者原文为三星，另有作者亲选记录为四星。作者署名不计入他人推荐。Good Books 和 Farnam Street 提供二手线索，多人同列不代表独立核验。中文题名含意译，阅读理由是本站导读。</p></details><span id="total" aria-live="polite"></span></div>
+<div class="strip"><details><summary>推荐等级说明 · 阅读用时</summary><p>文章与股东信按英文原文每分钟 200 词估算，含表格、附录等提取误差。图书按篇幅分档预估全书用时，具体取决于版本和个人阅读习惯。<br>星级只表示来源证据的丰富程度，不评价投资收益或作品质量。<br>图书基础三星。存在股东信、作者书单等直接资料加一星，出现在至少三人书单再加一星。二手书单涉及两人及以上为四星，最高四星。相同人物只计一次。<br>文章以作者原文为三星，另有作者亲选记录为四星。作者署名不计入他人推荐。Good Books 和 Farnam Street 提供二手线索，多人同列不代表独立核验。中文题名含意译，阅读理由是本站导读。</p></details><span id="total" aria-live="polite"></span></div>
 <div id="notice" role="status"></div><div id="grid"></div><button id="more" class="primary" hidden></button><div id="empty" hidden>这里暂时没有读物。<br><button id="reset">查看全部 →</button></div>
 </main><footer><span>InvestorReads / InvestorBooks</span>仅供阅读交流，不构成投资建议</footer>
 <dialog><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
 <script type="application/json" id="catalog">
-{"persons":{"0":["沃伦·巴菲特","Warren Buffett","https://www.goodbooks.io/people/warren-buffett"],"1":["查理·芒格","Charlie Munger","https://www.goodbooks.io/people/charlie-munger"],"2":["霍华德·马克斯","Howard Marks","https://www.goodbooks.io/people/howard-marks"],"3":["摩根·豪瑟尔","Morgan Housel","https://www.goodbooks.io/people/morgan-housel"],"4":["保罗·格雷厄姆","Paul Graham","https://www.goodbooks.io/people/paul-graham"],"5":["纳瓦尔·拉维坎特","Naval Ravikant","https://www.goodbooks.io/people/naval-ravikant"],"6":["比尔·阿克曼","Bill Ackman","https://www.goodbooks.io/people/bill-ackman"],"7":["瑞·达利欧","Ray Dalio","https://www.goodbooks.io/people/ray-dalio"],"8":["彼得·蒂尔","Peter Thiel","https://www.goodbooks.io/people/peter-thiel"],"9":["马克·安德森","Marc Andreessen","https://www.goodbooks.io/people/marc-andreessen"],"10":["克里斯·迪克森","Chris Dixon","https://www.goodbooks.io/people/chris-dixon"],"13":["杰夫·贝索斯","Jeff Bezos","https://www.goodbooks.io/people/jeff-bezos"],"14":["本·霍洛维茨","Ben Horowitz","https://www.goodbooks.io/people/ben-horowitz"],"15":["马克·库班","Mark Cuban","https://www.goodbooks.io/people/mark-cuban"],"16":["蒂姆·费里斯","Tim Ferriss","https://www.goodbooks.io/people/tim-ferriss"],"17":["里德·霍夫曼","Reid Hoffman","https://www.goodbooks.io/people/reid-hoffman"],"18":["萨姆·奥尔特曼","Sam Altman","https://www.goodbooks.io/people/sam-altman"],"19":["帕特里克·奥肖内西","Patrick O'Shaughnessy","https://www.goodbooks.io/people/patrick-oshaughnessy"],"22":["莫尼什·帕伯莱","Mohnish Pabrai","https://www.goodbooks.io/people/mohnish-pabrai"],"25":["迈克尔·伯里","Michael Burry","https://www.goodbooks.io/people/michael-burry"],"27":["纳西姆·塔勒布","Nassim Nicholas Taleb","https://www.goodbooks.io/people/nassim-nicholas-taleb"]},"items":[{"id":"b14","title":"聪明的投资者","en":"The Intelligent Investor","author":"Benjamin Graham","topic":"价值","why":"对读第八章与第二十章，理解市场报价与安全边际","ps":[0,6,25],"extra":[[0,"2013 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2013ltr.pdf#page=20",1],[0,"2011 股东信 · PDF p.6","https://www.berkshirehathaway.com/letters/2011ltr.pdf#page=6",1],[0,"2012 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=20",1]],"note":"如果市场先生每天都来敲门报价，你可以选择什么时候开门。重点读第八章和第二十章。"},
-{"id":"oak26","title":"时代变了","en":"Sea Change","why":"区分投资能力和长期利率顺风","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/sea-change","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"note":"当持续数十年的利率顺风停下，过去奏效的投资经验还有多少可以沿用？"},
-{"id":"mo254","title":"金钱心理学","en":"The Psychology of Money","why":"从一次冲动交易中辨认个人经历的影响","topic":"心理","p":3,"year":2018,"url":"https://collabfund.com/blog/the-psychology-of-money/","extra":[],"note":"同一个价格，有人看到机会，有人只想逃离。理解一个人的选择，先看他经历过什么。"},
-{"id":"b16","title":"商界局外人","en":"The Outsiders","author":"William N. Thorndike","topic":"管理","why":"对照八位经理人的回购、并购与分红决策","ps":[0,1,19],"extra":[[0,"2012 股东信 · PDF p.21","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=21",1],[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"note":"八位风格各异的 CEO 如何决定把现金用于并购、回购、还债或再投资？"},
-{"id":"best7","title":"无法预测，可以准备","en":"You Can’t Predict. You Can Prepare.","why":"把单一预测换成多种情境下的应对计划","topic":"价值","p":2,"year":2001,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2001-11-20-you-cant-predict-you-can-prepare.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"pg92","title":"黑天鹅的牧场","en":"Black Swan Farming","why":"理解少数巨大成功如何左右整个基金的回报","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/swan.html","extra":[],"note":"创业投资的回报高度集中。格雷厄姆解释了为什么看起来离谱的点子值得认真听完。"},
-{"id":"b13","title":"鞋狗","en":"Shoe Dog","author":"Phil Knight","topic":"传记","why":"沿着订货和回款看耐克早年的现金缺口","ps":[0,3,19],"extra":[[0,"2016 股东信 · PDF p.26","https://www.berkshirehathaway.com/letters/2016ltr.pdf#page=26",1]],"note":"耐克创始人回忆早年的现金危机与供应商谈判。销量增长为何反而会让资金更紧张？"},
-{"id":"bf37","title":"伯克希尔致股东信 · 2013","en":"Berkshire Hathaway 2013","why":"跟着农场案例估算长期收益能力","topic":"股东信","p":0,"year":2013,"url":"https://www.berkshirehathaway.com/letters/2013ltr.pdf","extra":[],"note":"一座农场和一处纽约房产，怎样帮助巴菲特思考股票的长期价值？"},
-{"id":"mo90","title":"少数赢家决定结果","en":"Tails, You Win","why":"用收藏案例理解胜率与总收益的差别","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/tails-you-win/","extra":[],"note":"从艺术收藏到股票组合，少数极端结果如何改变整个组合的表现？"},
-{"id":"b7","title":"思考，快与慢","en":"Thinking, Fast and Slow","author":"Daniel Kahneman","topic":"心理","why":"练习在看到第一个报价后识别锚定效应","ps":[5,7,9,18],"extra":[]},
-{"id":"oak20","title":"不可或缺的风险","en":"The Indispensability of Risk","why":"分清避免永久损失与放弃一切不确定性","topic":"风险","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/the-indispensability-of-risk","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"pg91","title":"创业即增长","en":"Startup = Growth","why":"用增长速度区分初创企业与普通小生意","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/growth.html","extra":[]},
-{"id":"b456","title":"安全边际","en":"Margin of Safety","author":"Seth Klarman","topic":"价值","why":"先列出可能永久损失本金的情境再考虑收益","ps":[6],"extra":[]},
-{"id":"bf48","title":"伯克希尔致股东信 · 2024","en":"Berkshire Hathaway 2024","why":"核对管理层如何说明错误和纠正措施","topic":"股东信","p":0,"year":2024,"url":"https://www.berkshirehathaway.com/letters/2024ltr.pdf","extra":[]},
-{"id":"b0","title":"从零到一","en":"Zero to One","author":"Peter Thiel","topic":"创业","why":"用垄断与竞争的对照，追问新企业靠什么留住利润","ps":[9,10,14,17,18,19,27],"extra":[]},
-{"id":"mo76","title":"致富与守富","en":"Getting Wealthy vs. Staying Wealthy","why":"比较积累财富和保住财富所需的不同能力","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/getting-wealthy-vs-staying-wealthy/","extra":[]},
-{"id":"b37","title":"长赢投资","en":"The Little Book of Common Sense Investing","author":"John C. Bogle","topic":"价值","why":"用长期复利计算比较不同费率的结果","ps":[0,1],"extra":[[0,"2014 股东信 · PDF p.18","https://www.berkshirehathaway.com/letters/2014ltr.pdf#page=18",1]],"note":"如果每年多付一点管理费，几十年后会少留下多少收益？从成本理解指数投资。"},
-{"id":"best22","title":"波动加杠杆","en":"Volatility + Leverage = Dynamite","why":"沿着追缴保证金的过程理解被迫卖出","topic":"风险","p":2,"year":2008,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2008-12-17-volatility-leverage-dynamite.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"b4","title":"穷查理宝典","en":"Poor Charlie's Almanack","author":"Charles T. Munger · Peter D. Kaufman 编","topic":"心理","why":"用多个学科的视角反查同一个投资判断","ps":[0,5,9,16],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"pg85","title":"投资人的羊群行为","en":"Investor Herd Dynamics","why":"观察一笔承诺如何改变其他人的出价意愿","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/herd.html","extra":[]},
-{"id":"b35","title":"怎样选择成长股","en":"Common Stocks and Uncommon Profits","author":"Philip A. Fisher","topic":"价值","why":"用客户与供应商的说法交叉核验公司前景","ps":[0,25],"extra":[[0,"2012 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=20",1]],"note":"通过客户、供应商与竞争对手的不同视角，交叉了解一家企业的成长潜力。"},
-{"id":"b1","title":"影响力","en":"Influence","author":"Robert B. Cialdini, PhD","topic":"心理","why":"检查销量增长里有多少来自从众和稀缺感","ps":[0,1,5,8,19],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b2","title":"原则","en":"Principles","author":"Ray Dalio","topic":"管理","why":"把一次错误决策改写成下次能执行的检查规则","ps":[2,5,15,16,19],"extra":[]},
-{"id":"b3","title":"人类简史","en":"Sapiens","author":"Yuval Noah Harari","topic":"历史","why":"从共同信念理解货币与信用为什么被接受","ps":[5,7,17,19,22],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"b6","title":"富兰克林传","en":"Benjamin Franklin","author":"Walter Isaacson","topic":"传记","why":"从印刷事业观察个人信誉怎样转化为商业资源","ps":[4,7,16,22],"extra":[]},
-{"id":"b8","title":"反脆弱","en":"Antifragile","author":"Nassim Nicholas Taleb","topic":"风险","why":"试着找出哪些业务能从波动中获益","ps":[5,16,19,22],"extra":[]},
-{"id":"b9","title":"非对称风险","en":"Skin in the Game","author":"Nassim Nicholas Taleb","topic":"风险","why":"看清做决定与承担后果的人是否一致","ps":[5,9,10,14],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"b10","title":"阿特拉斯耸耸肩","en":"Atlas Shrugged","author":"Ayn Rand","topic":"历史","why":"以小说中的极端情境讨论企业家和制度的关系","ps":[8,15,16,25],"extra":[]},
-{"id":"b11","title":"精益创业","en":"The Lean Startup","author":"Eric Ries","topic":"创业","why":"观察最小规模的实验怎样验证付费意愿","ps":[9,10,14,15],"extra":[]},
-{"id":"b12","title":"创新者的窘境","en":"The Innovator's Dilemma","author":"Clayton M. Christensen","topic":"管理","why":"理解服务好老客户为何也可能错过新市场","ps":[10,13,14,15],"extra":[]},
-{"id":"b15","title":"探寻智慧","en":"Seeking Wisdom","author":"Peter Bevelin","topic":"心理","why":"把常见误判整理成分析企业前的自查清单","ps":[0,1,27],"extra":[]},
-{"id":"b17","title":"证券分析","en":"Security Analysis","author":"Benjamin Graham & David L. Dodd","topic":"价值","why":"对照财报练习分析企业偿债能力和盈利质量","ps":[0,6,25],"extra":[[0,"2012 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=20",1]],"note":"从资产、盈利能力与偿债能力入手，理解证券背后的企业。巴菲特在信中特别提到 1940 年版。"},
-{"id":"b18","title":"巴菲特致股东的信","en":"The Essays of Warren Buffett","author":"Warren Buffett & Lawrence A. Cunningham","topic":"价值","why":"按主题跨年追踪巴菲特对资本配置的解释","ps":[0,6,19],"extra":[]},
-{"id":"b19","title":"只有偏执狂才能生存","en":"Only the Paranoid Survive","author":"Andrew Grove","topic":"管理","why":"在英特尔转型中识别行业拐点的早期信号","ps":[1,9,14],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b20","title":"与天为敌","en":"Against the Gods","author":"Peter L. Bernstein","topic":"风险","why":"从概率史看哪些风险可以估算","ps":[2,19,25],"extra":[]},
-{"id":"b21","title":"物种起源","en":"The Origin of Species","author":"Charles Darwin","topic":"历史","why":"用自然选择作类比，思考竞争优势的环境条件","ps":[4,5,16],"extra":[]},
-{"id":"b22","title":"活出生命的意义","en":"Man's Search for Meaning","author":"Viktor E. Frankl","topic":"心理","why":"思考遭遇不可控事件时仍能自主决定的事","ps":[5,18,22],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b23","title":"黑天鹅","en":"The Black Swan","author":"Nassim Nicholas Taleb","topic":"风险","why":"观察历史样本如何漏掉影响巨大的极端事件","ps":[5,8,13],"extra":[]},
-{"id":"b25","title":"历史的教训","en":"The Lessons of History","author":"Will & Ariel Durant","topic":"历史","why":"在长周期里考察财富分配与制度变迁","ps":[5,7,16],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"b26","title":"主权个人","en":"The Sovereign Individual","author":"James Dale Davidson & William Rees-Mogg","topic":"宏观","why":"对照现实检验作者对技术和国家权力的预判","ps":[5,8,19],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"b27","title":"股市天才","en":"You Can Be a Stock Market Genius","author":"Joel Greenblatt","topic":"价值","why":"从分拆案例理解非自愿卖盘怎样造成错价","ps":[6,16,25],"extra":[]},
-{"id":"b28","title":"创业维艰","en":"The Hard Thing About Hard Things","author":"Ben Horowitz","topic":"创业","why":"从裁员与人事冲突看管理层面对坏消息的表现","ps":[9,10,14],"extra":[]},
-{"id":"b29","title":"狂热分子","en":"The True Believer","author":"Eric Hoffer","topic":"心理","why":"从群体认同理解市场叙事的传播","ps":[9,17,19],"extra":[]},
-{"id":"b30","title":"重来","en":"Rework","author":"Jason Fried & David Heinemeier Hansson","topic":"管理","why":"重新估计扩充团队带来的协调成本","ps":[13,15,16],"extra":[]},
-{"id":"b31","title":"人性的弱点","en":"How To Win Friends and Influence People","author":"Dale Carnegie","topic":"心理","why":"用提问技巧改进访谈，减少诱导性问题","ps":[0,4],"extra":[]},
-{"id":"b34","title":"查理·芒格的投资思想","en":"Charlie Munger","author":"Tren Griffin","topic":"价值","why":"把芒格的排除法用到企业筛选中","ps":[0,3],"extra":[]},
-{"id":"b36","title":"商业冒险","en":"Business Adventures","author":"John Brooks","topic":"管理","why":"在商业失误中寻找激励机制和信息传递的漏洞","ps":[0,22],"extra":[]},
-{"id":"b38","title":"坚定不移","en":"Keeping At It","author":"Paul A Volcker","topic":"宏观","why":"从沃尔克的经历看抑制通胀需要付出的代价","ps":[0,7],"extra":[]},
-{"id":"b39","title":"牛市！","en":"Bull!","author":"Maggie Mahar","topic":"历史","why":"还原繁荣时期媒体和投资者怎样彼此强化","ps":[0,27],"extra":[]},
-{"id":"b40","title":"投资最重要的事","en":"The Most Important Thing","author":"Howard Marks","topic":"价值","why":"用第二层思维检查市场价格已包含的预期","ps":[0,19],"extra":[]},
-{"id":"b41","title":"自私的基因","en":"The Selfish Gene","author":"Richard Dawkins","topic":"心理","why":"思考合作行为背后的激励与约束","ps":[1,4],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b42","title":"枪炮、病菌与钢铁","en":"Guns, Germs, and Steel","author":"Jared Diamond","topic":"历史","why":"从地理条件理解不同地区长期发展的差异","ps":[1,25],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b43","title":"富兰克林自传","en":"The Autobiography of Benjamin Franklin","author":"Benjamin Franklin","topic":"传记","why":"观察技能、信用与节俭如何在早期事业中累积","ps":[1,4],"extra":[]},
-{"id":"b44","title":"谈判力","en":"Getting to Yes","author":"Roger Fisher & William Ury","topic":"管理","why":"分清谈判对手的公开立场和实际利益","ps":[1,16],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b45","title":"走进谷歌","en":"In The Plex","author":"Steven Levy","topic":"创业","why":"追踪搜索技术转化成广告生意的过程","ps":[1,4],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b46","title":"基因组","en":"Genome","author":"Matt Ridley","topic":"历史","why":"练习区分先天条件与环境影响","ps":[1,5],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b47","title":"随机漫步的傻瓜","en":"Fooled by Randomness","author":"Nassim Nicholas Taleb","topic":"风险","why":"试着给一次成功投资写出其他可能的结局","ps":[2,5],"extra":[]},
-{"id":"b48","title":"巴菲特之道","en":"The Warren Buffett Way","author":"Robert G. Hagstrom","topic":"价值","why":"对照具体案例理解优质企业和合适价格的区别","ps":[2,6],"extra":[]},
-{"id":"b49","title":"一生的旅程","en":"The Ride of a Lifetime","author":"Robert Iger","topic":"传记","why":"复盘迪士尼收购时对品牌与人才的取舍","ps":[3,16],"extra":[]},
-{"id":"b51","title":"坚毅","en":"Endurance","author":"Alfred Lansing","topic":"传记","why":"观察资源受限时如何保存团队的行动能力","ps":[3,7],"extra":[]},
-{"id":"b55","title":"道德动物","en":"The Moral Animal","author":"Robert Wright","topic":"心理","why":"思考自利动机怎样影响我们对事实的解释","ps":[3,17],"extra":[]},
-{"id":"b56","title":"博伊德传","en":"Boyd","author":"Robert Coram","topic":"传记","why":"对比快速反馈和长期计划各自的适用条件","ps":[4,19],"extra":[]},
-{"id":"b60","title":"沉思录","en":"Meditations","author":"Marcus Aurelius","topic":"心理","why":"在市场剧烈变化时划清可控与不可控的边界","ps":[5,18],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"b66","title":"习惯的力量","en":"The Power of Habit","author":"Charles Duhigg","topic":"心理","why":"用触发线索识别反复查看行情的习惯","ps":[5,7],"extra":[]},
-{"id":"b67","title":"纳瓦尔宝典","en":"The Almanack of Naval Ravikant","author":"Eric Jorgenson","topic":"创业","why":"分辨时间投入与可复制产品两类收入来源","ps":[5,16],"extra":[]},
-{"id":"b69","title":"超级智能","en":"Superintelligence","author":"Nick Bostrom","topic":"创业","why":"讨论技术跃迁带来的长期不确定性","ps":[5,18],"extra":[]},
-{"id":"b70","title":"无穷的开始","en":"The Beginning of Infinity","author":"David Deutsch","topic":"心理","why":"用可解释性检验一个似乎合理的增长故事","ps":[5,18],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"b72","title":"理性乐观派","en":"The Rational Optimist","author":"Matt Ridley","topic":"宏观","why":"追踪分工与交换怎样改变生活成本","ps":[5,9],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]]},
-{"id":"b73","title":"国富论","en":"The Wealth of Nations","author":"Adam Smith","topic":"宏观","why":"从分工与市场规模理解生产效率的来源","ps":[5,22],"extra":[]},
-{"id":"b77","title":"塞涅卡书信集","en":"Letters from a Stoic","author":"Lucius Annaeus Seneca","topic":"心理","why":"重新审视自己对财富与时间的衡量标准","ps":[5,16],"extra":[]},
-{"id":"b78","title":"一课经济学","en":"Economics in One Lesson","author":"Henry Hazlitt","topic":"宏观","why":"追踪一项政策对非直接受益者的长期影响","ps":[5,9],"extra":[]},
-{"id":"b85","title":"一路骗到底","en":"Fooling Some of the People All of the Time","author":"David Einhorn","topic":"风险","why":"从做空者视角阅读企业披露和反驳材料","ps":[6,19],"extra":[]},
-{"id":"b86","title":"思维的发现","en":"The Undoing Project","author":"Michael Lewis","topic":"心理","why":"从两位学者的合作史理解判断偏差实验","ps":[7,15],"extra":[]},
-{"id":"b88","title":"只管去做","en":"Play Nice But Win","author":"Michael Dell","topic":"传记","why":"观察戴尔私有化与重返公开市场的取舍","ps":[7,9],"extra":[]},
-{"id":"b91","title":"创始人","en":"The Founders","author":"Jimmy Soni","topic":"创业","why":"从早期支付平台的竞争看网络效应如何形成","ps":[8,17],"extra":[]},
-{"id":"b93","title":"高产出管理","en":"High Output Management","author":"Andrew Grove","topic":"管理","why":"以团队产出为尺度衡量管理者的时间分配","ps":[9,14],"extra":[]},
-{"id":"b97","title":"高增长手册","en":"High Growth Handbook","author":"Elad Gil","topic":"创业","why":"识别企业快速扩张时需要改换的管理方法","ps":[10,17],"extra":[]},
-{"id":"b98","title":"美国大城市的死与生","en":"The Death and Life of Great American Cities","author":"Jane Jacobs","topic":"宏观","why":"观察街区多样性如何支持本地商业","ps":[10,18],"extra":[]},
-{"id":"b100","title":"富甲美国","en":"Sam Walton: Made in America","author":"Sam Walton","topic":"传记","why":"从门店选址与配送网络理解低价零售","ps":[13,22],"extra":[]},
-{"id":"b102","title":"创意公司","en":"Creativity, Inc.","author":"Ed Catmull","topic":"管理","why":"研究皮克斯如何让员工说出项目的缺陷","ps":[16,19],"extra":[]},
-{"id":"b107","title":"市场的错误行为","en":"The Misbehavior of Markets","author":"Benoit B. Mandelbrot & Richard L. Hudson","topic":"风险","why":"比较肥尾分布与常见波动假设的差异","ps":[19,27],"extra":[]},
-{"id":"b110","title":"客户的游艇在哪里","en":"Where Are the Customers' Yachts?","author":"Fred Schwed Jr.","topic":"价值","why":"从收费方式看金融中介和客户的利益差异","ps":[0],"extra":[]},
-{"id":"b111","title":"个人历史","en":"Personal History","author":"Katharine Graham","topic":"传记","why":"观察家族企业交接中的责任和治理问题","ps":[0],"extra":[]},
-{"id":"b112","title":"共同基金常识","en":"Common Sense on Mutual Funds","author":"John C. Bogle","topic":"价值","why":"用换手率与交易成本重新审视基金表现","ps":[0],"extra":[]},
-{"id":"b113","title":"压力测试","en":"Stress Test","author":"Timothy F. Geithner","topic":"宏观","why":"从危机决策者角度复盘流动性救助","ps":[0],"extra":[]},
-{"id":"b114","title":"芯片背后的人","en":"The Man Behind the Microchip","author":"Leslie Berlin","topic":"传记","why":"从诺伊斯的经历理解半导体创业环境","ps":[0],"extra":[]},
-{"id":"b115","title":"投资文化之争","en":"The Clash of the Cultures","author":"John C. Bogle","topic":"价值","why":"观察基金持有人的目标如何与交易激励冲突","ps":[0],"extra":[[0,"2012 股东信 · PDF p.21","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=21",1]],"note":"当交易越来越便利，金融机构和长期储蓄者的目标会在哪里发生分歧？"},
-{"id":"b116","title":"就业、利息和货币通论","en":"The General Theory of Employment, Interest, and Money","author":"John Maynard Keynes","topic":"宏观","why":"追踪预期变化怎样影响企业投资与就业","ps":[0],"extra":[]},
-{"id":"b121","title":"挑战华尔街","en":"Take on the Street","author":"Arthur Levitt & Paula Dwyer","topic":"风险","why":"检查分析师和中介机构可能存在的利益冲突","ps":[0],"extra":[]},
-{"id":"b122","title":"远大梦想","en":"Dream Big","author":"Cristiane Correa","topic":"管理","why":"拆解并购后成本控制与企业文化的关系","ps":[0],"extra":[]},
-{"id":"b124","title":"超级金钱","en":"Supermoney","author":"Adam Smith","topic":"历史","why":"在上世纪的市场故事里辨认今天熟悉的投机行为","ps":[0],"extra":[]},
-{"id":"b125","title":"消费金融的兴起","en":"A Piece of the Action","author":"Joe Nocera","topic":"历史","why":"回看信用卡与基金怎样走入普通家庭","ps":[0],"extra":[]},
-{"id":"b126","title":"击球的科学","en":"The Science of Hitting","author":"Ted Williams","topic":"心理","why":"通过击球区域理解耐心等待合适机会的意义","ps":[0],"extra":[]},
-{"id":"b127","title":"房间里最聪明的人","en":"The Smartest Guys in the Room","author":"Bethany McLean & Peter Elkind","topic":"风险","why":"从安然事件查找报表利润与现金流背离的信号","ps":[0],"extra":[]},
-{"id":"b130","title":"投资价值理论","en":"The Theory of Investment Value","author":"John Burr Williams","topic":"价值","why":"追溯现金流折现方法的基本假设","ps":[0],"extra":[]},
-{"id":"b132","title":"普通股致富之路","en":"Paths to Wealth Through Common Stocks","author":"Philip A. Fisher","topic":"价值","why":"对照不同成长阶段的企业考察长期盈利潜力","ps":[0],"extra":[]},
-{"id":"b135","title":"救火","en":"Firefighting","author":"Ben S. Bernanke et al.","topic":"宏观","why":"比较金融危机中不同政策工具的任务和局限","ps":[0],"extra":[]},
-{"id":"b137","title":"企业失败的十大法则","en":"The Ten Commandments for Business Failure","author":"Donald R. Keough","topic":"管理","why":"用反向清单排查组织中压制坏消息的习惯","ps":[0],"extra":[]},
-{"id":"b139","title":"不确定的世界","en":"In an Uncertain World","author":"Robert E. Rubin & Jacob Weisberg","topic":"风险","why":"观察政策制定者怎样权衡低概率的严重后果","ps":[0],"extra":[]},
-{"id":"b140","title":"劝说集","en":"Essays in Persuasion","author":"John Maynard Keynes","topic":"宏观","why":"结合当时的经济处境阅读凯恩斯的政策争论","ps":[0],"extra":[]},
-{"id":"b142","title":"读懂管理层的言外之意","en":"Investing Between the Lines","author":"L.J. Rittenhouse","topic":"管理","why":"对照连续两年的股东信追踪承诺是否兑现","ps":[0],"extra":[[0,"2012 股东信 · PDF p.21","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=21",1]],"note":"逐句观察股东信里的承诺、数字和模糊措辞，寻找管理层是否坦诚的线索。"},
-{"id":"b144","title":"洛克菲勒传","en":"Titan","author":"Ron Chernow","topic":"传记","why":"从炼油与铁路运输的结合观察规模优势","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b148","title":"国富国穷","en":"The Wealth and Poverty of Nations","author":"David S. Landes","topic":"历史","why":"比较制度、技术和文化对经济增长的不同解释","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b149","title":"管理决策中的判断","en":"Judgment in Managerial Decision Making","author":"Max H. Bazerman","topic":"心理","why":"识别团队决策中的过度自信和承诺升级","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b150","title":"安德鲁·卡内基","en":"Andrew Carnegie","author":"Joseph Frazier Wall","topic":"传记","why":"从钢铁企业扩张理解重资产行业的成本结构","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b152","title":"史上最伟大的交易","en":"The Greatest Trade Ever","author":"Gregory Zuckerman","topic":"风险","why":"探究看对方向后怎样应对等待期间的成本","ps":[1],"extra":[]},
-{"id":"b154","title":"华尔街的骗局","en":"Fiasco","author":"Frank Partnoy","topic":"风险","why":"理解复杂衍生品销售中的信息不对称","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b160","title":"巴菲特投资组合","en":"The Warren Buffett Portfolio","author":"Robert G. Hagstrom","topic":"价值","why":"讨论集中持股对研究深度提出的要求","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b162","title":"我生活的种种模式","en":"Models of My Life","author":"Herbert A. Simon","topic":"心理","why":"结合西蒙的决策经历理解有限理性","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]]},
-{"id":"b164","title":"金钱心理学（图书）","en":"The Psychology of Money","author":"Morgan Housel","topic":"心理","why":"对照个人经历检查自己对风险的直觉","ps":[2],"extra":[]},
-{"id":"b165","title":"事实","en":"Factfulness","author":"Hans Rosling","topic":"心理","why":"用基准数据校正对全球趋势的第一印象","ps":[2],"extra":[]},
-{"id":"b166","title":"金融狂热简史","en":"A Short History of Financial Euphoria","author":"John Kenneth Galbraith","topic":"历史","why":"比较不同泡沫中反复出现的杠杆和乐观情绪","ps":[2],"extra":[]},
-{"id":"b168","title":"逍遥法外的鲸鱼","en":"Billion Dollar Whale","author":"Tom Wright & Bradley Hope","topic":"风险","why":"追踪资金流向，识别治理与审计的盲区","ps":[3],"extra":[]},
-{"id":"b169","title":"疯狂的优步","en":"Super Pumped","author":"Mike Isaac","topic":"创业","why":"检视高速扩张背后的治理成本","ps":[3],"extra":[]},
-{"id":"b181","title":"风险投资史","en":"The Power Law: Venture Capital and the Making of the New Future","author":"Sebastian Mallaby","topic":"创业","why":"理解幂律回报如何改变风险资本的选择","ps":[4],"extra":[]},
-{"id":"b455","title":"彼得·林奇的成功投资","en":"One Up On Wall Street","author":"Peter Lynch","topic":"价值","why":"把日常观察转化成可用财报检验的假设","ps":[6],"extra":[]},
-{"id":"b458","title":"盈余质量","en":"Quality of Earnings","author":"Thornton L. O’glove","topic":"价值","why":"对照应收账款与存货变化检查利润成色","ps":[6],"extra":[]},
-{"id":"b459","title":"战胜华尔街","en":"Beating the Street","author":"Peter Lynch","topic":"价值","why":"看基金经理如何把行业研究落实到个股","ps":[6],"extra":[]},
-{"id":"b842","title":"当天才陨落","en":"When Genius Failed","author":"Roger Lowenstein","topic":"风险","why":"从长期资本管理公司的危机看杠杆和流动性","ps":[25],"extra":[]},
-{"id":"b119","title":"巴菲特的投资原则","en":"Warren Buffett’s Ground Rules","author":"Jeremy C. Miller","topic":"价值","why":"对照早期合伙人信观察巴菲特如何设定基准","ps":[0],"extra":[[0,"2015 股东信 · PDF p.27","https://www.berkshirehathaway.com/letters/2015ltr.pdf#page=27",1]],"note":"从早期合伙人信件中梳理巴菲特如何设定业绩基准、解释结果和管理预期。"},
-{"id":"h1","title":"音爆","en":"Sonic Boom","author":"Peter Ames Carlin","topic":"管理","why":"从唱片公司与艺人的关系看信任如何创造长期优势","ps":[],"extra":[[3,"A Few Good Books · 2022","https://collabfund.com/blog/a-few-good-books-2/",1]]},
-{"id":"h2","title":"读心之误","en":"Mindwise","author":"Nicholas Epley","topic":"心理","why":"检验自己猜测企业管理者动机时有多大把握","ps":[],"extra":[[3,"A Few Good Books · 2022","https://collabfund.com/blog/a-few-good-books-2/",1]]},
-{"id":"bf1","title":"伯克希尔致股东信 · 1977","en":"Berkshire Hathaway 1977","why":"用净资产收益率衡量年度经营","topic":"股东信","p":0,"year":1977,"url":"https://www.berkshirehathaway.com/letters/1977.html","extra":[]},
-{"id":"bf2","title":"伯克希尔致股东信 · 1978","en":"Berkshire Hathaway 1978","why":"把承保结果与投资收益分开看","topic":"股东信","p":0,"year":1978,"url":"https://www.berkshirehathaway.com/letters/1978.html","extra":[]},
-{"id":"bf3","title":"伯克希尔致股东信 · 1979","en":"Berkshire Hathaway 1979","why":"理解通胀怎样侵蚀股东的实际回报","topic":"股东信","p":0,"year":1979,"url":"https://www.berkshirehathaway.com/letters/1979.html","extra":[]},
-{"id":"bf4","title":"伯克希尔致股东信 · 1980","en":"Berkshire Hathaway 1980","why":"观察账面利润之外的留存收益","topic":"股东信","p":0,"year":1980,"url":"https://www.berkshirehathaway.com/letters/1980.html","extra":[]},
-{"id":"bf5","title":"伯克希尔致股东信 · 1981","en":"Berkshire Hathaway 1981","why":"对照通胀与企业提价能力","topic":"股东信","p":0,"year":1981,"url":"https://www.berkshirehathaway.com/letters/1981.html","extra":[]},
-{"id":"bf6","title":"伯克希尔致股东信 · 1982","en":"Berkshire Hathaway 1982","why":"看看收购标准怎样约束出价","topic":"股东信","p":0,"year":1982,"url":"https://www.berkshirehathaway.com/letters/1982.html","extra":[]},
-{"id":"bf7","title":"伯克希尔致股东信 · 1983","en":"Berkshire Hathaway 1983","why":"从喜诗糖果理解经济商誉","topic":"股东信","p":0,"year":1983,"url":"https://www.berkshirehathaway.com/letters/1983.html","extra":[]},
-{"id":"bf8","title":"伯克希尔致股东信 · 1984","en":"Berkshire Hathaway 1984","why":"检查分红与再投资的取舍","topic":"股东信","p":0,"year":1984,"url":"https://www.berkshirehathaway.com/letters/1984.html","extra":[]},
-{"id":"bf9","title":"伯克希尔致股东信 · 1985","en":"Berkshire Hathaway 1985","why":"从纺织业务退出看沉没成本","topic":"股东信","p":0,"year":1985,"url":"https://www.berkshirehathaway.com/letters/1985.html","extra":[]},
-{"id":"bf10","title":"伯克希尔致股东信 · 1986","en":"Berkshire Hathaway 1986","why":"用所有者收益重新审视折旧","topic":"股东信","p":0,"year":1986,"url":"https://www.berkshirehathaway.com/letters/1986.html","extra":[]},
-{"id":"bf11","title":"伯克希尔致股东信 · 1987","en":"Berkshire Hathaway 1987","why":"比较保险定价和承保纪律","topic":"股东信","p":0,"year":1987,"url":"https://www.berkshirehathaway.com/letters/1987.html","extra":[]},
-{"id":"bf12","title":"伯克希尔致股东信 · 1988","en":"Berkshire Hathaway 1988","why":"观察可口可乐进入持仓后的投资组合","topic":"股东信","p":0,"year":1988,"url":"https://www.berkshirehathaway.com/letters/1988.html","extra":[]},
-{"id":"bf13","title":"伯克希尔致股东信 · 1989","en":"Berkshire Hathaway 1989","why":"读收购错误与廉价企业的教训","topic":"股东信","p":0,"year":1989,"url":"https://www.berkshirehathaway.com/letters/1989.html","extra":[]},
-{"id":"bf14","title":"伯克希尔致股东信 · 1990","en":"Berkshire Hathaway 1990","why":"比较富国银行的市场价格和当时的担忧","topic":"股东信","p":0,"year":1990,"url":"https://www.berkshirehathaway.com/letters/1990.html","extra":[]},
-{"id":"bf15","title":"伯克希尔致股东信 · 1991","en":"Berkshire Hathaway 1991","why":"辨认特许经营权和普通生意的区别","topic":"股东信","p":0,"year":1991,"url":"https://www.berkshirehathaway.com/letters/1991.html","extra":[]},
-{"id":"bf16","title":"伯克希尔致股东信 · 1992","en":"Berkshire Hathaway 1992","why":"对照价值与成长两种常见标签","topic":"股东信","p":0,"year":1992,"url":"https://www.berkshirehathaway.com/letters/1992.html","extra":[]},
-{"id":"bf17","title":"伯克希尔致股东信 · 1993","en":"Berkshire Hathaway 1993","why":"从长期股权投资理解集中与分散","topic":"股东信","p":0,"year":1993,"url":"https://www.berkshirehathaway.com/letters/1993.html","extra":[]},
-{"id":"bf18","title":"伯克希尔致股东信 · 1994","en":"Berkshire Hathaway 1994","why":"看看利率变化如何影响企业估值","topic":"股东信","p":0,"year":1994,"url":"https://www.berkshirehathaway.com/letters/1994.html","extra":[]},
-{"id":"bf19","title":"伯克希尔致股东信 · 1995","en":"Berkshire Hathaway 1995","why":"研究全面收购盖可保险的逻辑","topic":"股东信","p":0,"year":1995,"url":"https://www.berkshirehathaway.com/letters/1995.html","extra":[]},
-{"id":"bf20","title":"伯克希尔致股东信 · 1996","en":"Berkshire Hathaway 1996","why":"理解能力圈如何缩小研究范围","topic":"股东信","p":0,"year":1996,"url":"https://www.berkshirehathaway.com/letters/1996.html","extra":[]},
-{"id":"bf21","title":"伯克希尔致股东信 · 1997","en":"Berkshire Hathaway 1997","why":"用买汉堡的例子理解低价对净买入者的意义","topic":"股东信","p":0,"year":1997,"url":"https://www.berkshirehathaway.com/letters/1997.html","extra":[]},
-{"id":"bf22","title":"伯克希尔致股东信 · 1998","en":"Berkshire Hathaway 1998","why":"观察通用再保险加入后的业务结构","topic":"股东信","p":0,"year":1998,"url":"https://www.berkshirehathaway.com/letters/1998.html","extra":[]},
-{"id":"bf23","title":"伯克希尔致股东信 · 1999","en":"Berkshire Hathaway 1999","why":"复盘科技股热潮中相对表现落后的解释","topic":"股东信","p":0,"year":1999,"url":"https://www.berkshirehathaway.com/letters/1999.html","extra":[]},
-{"id":"bf24","title":"伯克希尔致股东信 · 2000","en":"Berkshire Hathaway 2000","why":"观察传统行业收购与新经济热潮的反差","topic":"股东信","p":0,"year":2000,"url":"https://www.berkshirehathaway.com/letters/2000.html","extra":[]},
-{"id":"bf25","title":"伯克希尔致股东信 · 2001","en":"Berkshire Hathaway 2001","why":"从巨灾损失复盘保险风险边界","topic":"股东信","p":0,"year":2001,"url":"https://www.berkshirehathaway.com/letters/2001.html","extra":[]},
-{"id":"bf26","title":"伯克希尔致股东信 · 2002","en":"Berkshire Hathaway 2002","why":"检查衍生品合约的对手方风险","topic":"股东信","p":0,"year":2002,"url":"https://www.berkshirehathaway.com/letters/2002.html","extra":[]},
-{"id":"bf27","title":"伯克希尔致股东信 · 2003","en":"Berkshire Hathaway 2003","why":"理解外汇敞口与贸易不平衡的关系","topic":"股东信","p":0,"year":2003,"url":"https://www.berkshirehathaway.com/letters/2003.html","extra":[]},
-{"id":"bf28","title":"伯克希尔致股东信 · 2004","en":"Berkshire Hathaway 2004","why":"对照承保利润和浮存金成本","topic":"股东信","p":0,"year":2004,"url":"https://www.berkshirehathaway.com/letters/2004ltr.pdf","extra":[]},
-{"id":"bf29","title":"伯克希尔致股东信 · 2005","en":"Berkshire Hathaway 2005","why":"从飓风损失理解巨灾保险定价","topic":"股东信","p":0,"year":2005,"url":"https://www.berkshirehathaway.com/letters/2005ltr.pdf","extra":[]},
-{"id":"bf30","title":"伯克希尔致股东信 · 2006","en":"Berkshire Hathaway 2006","why":"观察管理层接班与投资权责安排","topic":"股东信","p":0,"year":2006,"url":"https://www.berkshirehathaway.com/letters/2006ltr.pdf","extra":[]},
-{"id":"bf31","title":"伯克希尔致股东信 · 2007","en":"Berkshire Hathaway 2007","why":"用好生意、一般生意和差生意比较资本需求","topic":"股东信","p":0,"year":2007,"url":"https://www.berkshirehathaway.com/letters/2007ltr.pdf","extra":[]},
-{"id":"bf32","title":"伯克希尔致股东信 · 2008","en":"Berkshire Hathaway 2008","why":"复盘金融危机里的流动性与犯错成本","topic":"股东信","p":0,"year":2008,"url":"https://www.berkshirehathaway.com/letters/2008ltr.pdf","extra":[]},
-{"id":"bf33","title":"伯克希尔致股东信 · 2009","en":"Berkshire Hathaway 2009","why":"理解铁路收购为什么需要长期资本","topic":"股东信","p":0,"year":2009,"url":"https://www.berkshirehathaway.com/letters/2009ltr.pdf","extra":[]},
-{"id":"bf34","title":"伯克希尔致股东信 · 2010","en":"Berkshire Hathaway 2010","why":"观察铁路与公用事业的再投资需求","topic":"股东信","p":0,"year":2010,"url":"https://www.berkshirehathaway.com/letters/2010ltr.pdf","extra":[]},
-{"id":"bf35","title":"伯克希尔致股东信 · 2011","en":"Berkshire Hathaway 2011","why":"用生产性资产和黄金对比不同的回报来源","topic":"股东信","p":0,"year":2011,"url":"https://www.berkshirehathaway.com/letters/2011ltr.pdf","extra":[]},
-{"id":"bf36","title":"伯克希尔致股东信 · 2012","en":"Berkshire Hathaway 2012","why":"复算留存收益和分红对股东的影响","topic":"股东信","p":0,"year":2012,"url":"https://www.berkshirehathaway.com/letters/2012ltr.pdf","extra":[],"note":"公司应该分红还是留存利润？从股东视角比较几种分配现金的方式。"},
-{"id":"bf38","title":"伯克希尔致股东信 · 2014","en":"Berkshire Hathaway 2014","why":"从五十年回顾识别早年收购中的错误","topic":"股东信","p":0,"year":2014,"url":"https://www.berkshirehathaway.com/letters/2014ltr.pdf","extra":[],"note":"回顾五十年的收购决策，从纺织业务的失误读起，再看伯克希尔如何改变方向。"},
-{"id":"bf39","title":"伯克希尔致股东信 · 2015","en":"Berkshire Hathaway 2015","why":"拆解大型工业收购的资本需求","topic":"股东信","p":0,"year":2015,"url":"https://www.berkshirehathaway.com/letters/2015ltr.pdf","extra":[]},
-{"id":"bf40","title":"伯克希尔致股东信 · 2016","en":"Berkshire Hathaway 2016","why":"从十年赌约看投资费用的累积影响","topic":"股东信","p":0,"year":2016,"url":"https://www.berkshirehathaway.com/letters/2016ltr.pdf","extra":[]},
-{"id":"bf41","title":"伯克希尔致股东信 · 2017","en":"Berkshire Hathaway 2017","why":"观察税制变化如何影响账面利润","topic":"股东信","p":0,"year":2017,"url":"https://www.berkshirehathaway.com/letters/2017ltr.pdf","extra":[]},
-{"id":"bf42","title":"伯克希尔致股东信 · 2018","en":"Berkshire Hathaway 2018","why":"理解会计规则怎样放大年度利润波动","topic":"股东信","p":0,"year":2018,"url":"https://www.berkshirehathaway.com/letters/2018ltr.pdf","extra":[]},
-{"id":"bf43","title":"伯克希尔致股东信 · 2019","en":"Berkshire Hathaway 2019","why":"区分营运收益与股票价格变化","topic":"股东信","p":0,"year":2019,"url":"https://www.berkshirehathaway.com/letters/2019ltr.pdf","extra":[]},
-{"id":"bf44","title":"伯克希尔致股东信 · 2020","en":"Berkshire Hathaway 2020","why":"分析回购怎样改变每股持有的资产","topic":"股东信","p":0,"year":2020,"url":"https://www.berkshirehathaway.com/letters/2020ltr.pdf","extra":[]},
-{"id":"bf45","title":"伯克希尔致股东信 · 2021","en":"Berkshire Hathaway 2021","why":"观察几项核心业务各自如何创造价值","topic":"股东信","p":0,"year":2021,"url":"https://www.berkshirehathaway.com/letters/2021ltr.pdf","extra":[]},
-{"id":"bf46","title":"伯克希尔致股东信 · 2022","en":"Berkshire Hathaway 2022","why":"估算少数成功决策对长期结果的贡献","topic":"股东信","p":0,"year":2022,"url":"https://www.berkshirehathaway.com/letters/2022ltr.pdf","extra":[]},
-{"id":"bf47","title":"伯克希尔致股东信 · 2023","en":"Berkshire Hathaway 2023","why":"从芒格对公司的影响看合伙关系","topic":"股东信","p":0,"year":2023,"url":"https://www.berkshirehathaway.com/letters/2023ltr.pdf","extra":[]},
-{"id":"best2","title":"通往业绩之路","en":"The Route to Performance","why":"比较稳定回报与大起大落的复利结果","topic":"价值","p":2,"year":1990,"url":"https://www.oaktreecapital.com/docs/default-source/memos/1990-10-12-the-route-to-performance.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best3","title":"第一季度业绩","en":"First Quarter Performance","why":"复盘极度悲观后的市场修复","topic":"价值","p":2,"year":1991,"url":"https://www.oaktreecapital.com/docs/default-source/memos/1991-04-11-first-quarter-client-performance.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best4","title":"投资这场游戏","en":"How the Game Should Be Played","why":"比较主动进攻和减少失误的长期效果","topic":"价值","p":2,"year":1995,"url":"https://www.oaktreecapital.com/docs/default-source/memos/1995-05-26-how-the-game-should-be-played.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best5","title":"互联网泡沫","en":"bubble.com","why":"回到当年检验网络公司的估值假设","topic":"宏观","p":2,"year":2000,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2000-01-02-bubble.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best6","title":"超额收益从何而来","en":"What’s It All About, Alpha?","why":"拆分市场上涨和管理人的真实贡献","topic":"价值","p":2,"year":2001,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2001-07-11-whats-it-all-about-alpha.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best8","title":"现实主义者的信条","en":"The Realist’s Creed","why":"检查自己的回报要求是否符合市场条件","topic":"价值","p":2,"year":2002,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2002-05-31-the-realists-creed.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best9","title":"回报从哪里来","en":"Returns and How They Get That Way","why":"追踪买入价格与未来回报的关系","topic":"价值","p":2,"year":2002,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2002-11-11-returns-and-how-they-get-that-way.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best10","title":"你的投资计划是什么","en":"What’s Your Game Plan?","why":"提前写下在不同环境下愿意承担的风险","topic":"价值","p":2,"year":2003,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2003-09-05-whats-your-game-plan.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best11","title":"我们和他们","en":"Us and Them","why":"对照依靠预测和承认未知的两种策略","topic":"价值","p":2,"year":2004,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2004-05-07-us-and-them.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best12","title":"对冲基金的警示","en":"Hedge Funds: A Case for Caution","why":"区分策略名称与实际风险敞口","topic":"风险","p":2,"year":2004,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2004-10-06-hedge-funds-a-case-for-caution.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best13","title":"风险","en":"Risk","why":"思考账面波动之外的永久损失","topic":"风险","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-01-19-risk.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best14","title":"敢于卓越","en":"Dare to Be Great","why":"衡量偏离共识需要承担的代价","topic":"价值","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-09-07-dare-to-be-great.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best15","title":"新范式","en":"The New Paradigm","why":"检查资产管理规模扩大后的激励变化","topic":"价值","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-10-19-the-new-paradigm.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best16","title":"苋菜与基金危机","en":"Pigweed","why":"从 Amaranth 的失败分析集中押注","topic":"风险","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-12-07-pigweed.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best17","title":"逐底竞争","en":"The Race to the Bottom","why":"观察争抢放贷机会怎样削弱合同保护","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-02-14-the-race-to-the-bottom.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best18","title":"一切都好吗","en":"It’s All Good","why":"重温信贷危机前夕的乐观预期","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-07-16-its-all-good.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best19","title":"真的一切都好吗","en":"It’s All Good… Really?","why":"与两周前的备忘录对比情绪变化","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-07-30-its-all-good-really.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best20","title":"现在全坏了吗","en":"Now It’s All Bad?","why":"复盘市场共识转向悲观的速度","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-09-10-now-its-all-bad.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best21","title":"悲观的限度","en":"The Limits to Negativism","why":"区分严峻现实和价格隐含的更坏情境","topic":"价值","p":2,"year":2008,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2008-10-15-the-limits-to-negativism.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best23","title":"闪亮的黄金","en":"All That Glitters","why":"梳理缺乏现金流的资产如何讨论价值","topic":"价值","p":2,"year":2010,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2010-12-17-all-that-glitters.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best24","title":"似曾相识","en":"Déjà Vu All Over Again","why":"找出不同市场狂热中重复出现的行为","topic":"价值","p":2,"year":2012,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2012-03-19-d%C3%A9j%C3%A0-vu-all-over-again.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best25","title":"错价的另一面","en":"It’s All a Big Mistake","why":"尝试解释卖方为什么愿意接受低价","topic":"价值","p":2,"year":2012,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2012-06-20-its-all-a-big-mistake.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best26","title":"股票的前景","en":"The Outlook for Equities","why":"把市场展望和起始估值放在一起读","topic":"价值","p":2,"year":2013,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2013-03-13-the-outlook-for-equities.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best27","title":"好运的作用","en":"Getting Lucky","why":"检查漂亮的历史业绩中有多少偶然性","topic":"价值","p":2,"year":2014,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2014-01-16-getting-lucky.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best28","title":"再谈敢于卓越","en":"Dare to Be Great II","why":"判断逆向选择是否有充分依据","topic":"价值","p":2,"year":2014,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2014-04-08-dare-to-be-great-ii.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best29","title":"再议风险","en":"Risk Revisited Again","why":"讨论风险为何难以用单一数字描述","topic":"风险","p":2,"year":2015,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2015-06-08-risk-revisited-again.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best30","title":"投资并不容易","en":"It’s Not Easy","why":"列出取得超额收益所需的判断条件","topic":"价值","p":2,"year":2015,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2015-09-09-its-not-easy.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best31","title":"市场心理诊室","en":"On the Couch","why":"从价格变动中识别情绪反馈","topic":"宏观","p":2,"year":2016,"url":"https://www.oaktreecapital.com/docs/default-source/memos/on-the-couch.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best32","title":"市场知道什么","en":"What Does the Market Know?","why":"分析什么时候应该质疑价格信号","topic":"宏观","p":2,"year":2016,"url":"https://www.oaktreecapital.com/docs/default-source/memos/what-does-the-market-know.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best33","title":"这次不一样","en":"This Time It’s Different","why":"检验支持高估值的理由是否真的新颖","topic":"价值","p":2,"year":2019,"url":"https://www.oaktreecapital.com/docs/default-source/memos/this-time-its-different.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best34","title":"决策如下注","en":"You Bet!","why":"区分好决策和碰巧出现的好结果","topic":"价值","p":2,"year":2020,"url":"https://www.oaktreecapital.com/docs/default-source/memos/you-bet.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best35","title":"不确定性","en":"Uncertainty","why":"从疫情初期的视角划清知识边界","topic":"风险","p":2,"year":2020,"url":"https://www.oaktreecapital.com/docs/default-source/memos/uncertainty.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"best36","title":"再谈不确定性","en":"Uncertainty II","why":"对照两篇疫情备忘录检查判断如何更新","topic":"风险","p":2,"year":2020,"url":"https://www.oaktreecapital.com/docs/default-source/memos/uncertainty-ii.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak2","title":"外行看人工智能","en":"A Layman Thinks About AI","why":"区分技术能做到什么和投资者能得到什么","topic":"价值","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/a-layman-thinks-about-ai","extra":[]},
-{"id":"oak3","title":"经济规律会失效吗（三）","en":"Shall We Repeal the Laws of Economics – Part III","why":"回顾哪些经济约束仍会影响定价","topic":"宏观","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/shall-we-repeal-the-laws-of-economics---part-iii","extra":[]},
-{"id":"oak4","title":"私人信贷怎么了","en":"What’s Going on in Private Credit?","why":"检查不常报价的资产如何暴露信用风险","topic":"风险","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/whats-going-on-in-private-credit","extra":[]},
-{"id":"oak5","title":"人工智能加速前行","en":"AI Hurtles Ahead","why":"拆解资本投入和商业兑现的时间差","topic":"价值","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/ai-hurtles-ahead","extra":[]},
-{"id":"oak6","title":"这是泡沫吗？","en":"Is It a Bubble?","why":"比较技术普及与资产定价的不同节奏","topic":"宏观","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/is-it-a-bubble","extra":[],"note":"一项技术可能改变世界，同时也可能被定价过高。马克斯用历史案例讨论 AI 热潮。"},
-{"id":"oak7","title":"煤矿里的警报","en":"Cockroaches in the Coal Mine","why":"分析个别信用事件何时值得警惕","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/cockroaches-in-the-coal-mine","extra":[]},
-{"id":"oak8","title":"打开引擎盖","en":"A Look Under the Hood","why":"练习穿透表面数字检查底层假设","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/a-look-under-the-hood","extra":[]},
-{"id":"oak10","title":"价值的计算","en":"The Calculus of Value","why":"拆分未来现金流与折现率对价格的影响","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/the-calculus-of-value","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak11","title":"再论经济规律","en":"More on Repealing the Laws of Economics","why":"比较短期政策与长期市场力量的作用","topic":"宏观","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/more-on-repealing-the-laws-of-economics","extra":[]},
-{"id":"oak12","title":"依然无人知晓","en":"Nobody Knows (Yet Again)","why":"回看突发事件发生时预测的局限","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/nobody-knows-yet-again","extra":[]},
-{"id":"oak13","title":"谈谈信贷","en":"Gimme Credit","why":"从债权人角度衡量上行空间和违约损失","topic":"风险","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/gimme-credit","extra":[]},
-{"id":"oak14","title":"观察泡沫","en":"On Bubble Watch","why":"用情绪和估值两条线评估市场热度","topic":"宏观","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/on-bubble-watch","extra":[]},
-{"id":"oak15","title":"资产配置随想","en":"Ruminating on Asset Allocation","why":"理解债权和股权在组合中承担的不同任务","topic":"价值","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/ruminating-on-asset-allocation","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak16","title":"经济规律会失效吗","en":"Shall We Repeal the Laws of Economics?","why":"检查政策能在多大程度上改变供需","topic":"宏观","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/shall-we-repeal-the-laws-of-economics","extra":[]},
-{"id":"oak17","title":"市场先生算错了","en":"Mr. Market Miscalculates","why":"寻找市场预期与现实偏离的条件","topic":"宏观","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/mr-market-miscalculates","extra":[]},
-{"id":"oak18","title":"确定性的陷阱","en":"The Folly of Certainty","why":"为最有把握的判断写一个反例","topic":"价值","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/the-folly-of-certainty","extra":[]},
-{"id":"oak19","title":"债务的影响","en":"The Impact of Debt","why":"对比同一资产在不同负债率下的损失","topic":"风险","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/the-impact-of-debt","extra":[]},
-{"id":"oak21","title":"宽松的钱","en":"Easy Money","why":"回顾低融资成本怎样改变投资纪律","topic":"价值","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/easy-money","extra":[]},
-{"id":"oak22","title":"再谈时代变了","en":"Further Thoughts on Sea Change","why":"与首篇对读，检查利率判断的变化","topic":"价值","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/further-thoughts-on-sea-change","extra":[]},
-{"id":"oak23","title":"少犯错还是多选赢家","en":"Fewer Losers, or More Winners?","why":"比较债券与股票需要的不同选取方法","topic":"价值","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/fewer-losers-or-more-winners","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak24","title":"测量市场温度","en":"Taking the Temperature","why":"寻找能观察的情绪信号","topic":"宏观","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/taking-the-temperature","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak25","title":"硅谷银行的教训","en":"Lessons from Silicon Valley Bank","why":"分析期限错配与提款压力如何相互作用","topic":"价值","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/lessons-from-silicon-valley-bank","extra":[]},
-{"id":"oak27","title":"真正重要的事","en":"What Really Matters?","why":"从每日资讯中挑出能影响长期价值的变量","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/what-really-matters","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak28","title":"知识的幻觉","en":"The Illusion of Knowledge","why":"列出一次宏观预测中最脆弱的假设","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/the-illusion-of-knowledge","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"note":"预测宏观经济之前，先问问自己，哪些信息能够转化为判断优势？"},
-{"id":"oak29","title":"我有不同看法","en":"I Beg to Differ","why":"判断非共识观点是否带来信息优势","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/i-beg-to-differ","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak30","title":"在潘缪尔庄园的对话","en":"Conversation at Panmure House","why":"把经济学原理放回现实市场检验","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/conversation-at-panmure-house","extra":[]},
-{"id":"oak31","title":"牛市的韵脚","en":"Bull Market Rhymes","why":"比较不同年份牛市叙事的共同特征","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/bull-market-rhymes","extra":[]},
-{"id":"oak32","title":"国际关系的钟摆","en":"The Pendulum in International Affairs","why":"讨论全球分工的效率与韧性","topic":"宏观","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/the-pendulum-in-international-affairs","extra":[]},
-{"id":"oak33","title":"何时卖出","en":"Selling Out","why":"区分价格上涨与投资依据失效","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/selling-out","extra":[]},
-{"id":"oak34","title":"变化之风","en":"The Winds of Change","why":"回看行业变化下投资框架如何调整","topic":"价值","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/the-winds-of-change","extra":[]},
-{"id":"oak35","title":"怎样看宏观","en":"Thinking About Macro","why":"评估预测经济数据对个股研究的实际帮助","topic":"宏观","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/thinking-about-macro","extra":[]},
-{"id":"oak36","title":"回望二〇二〇","en":"2020 in Review","why":"复盘市场和现实经济的不同步","topic":"价值","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/2020-in-review","extra":[]},
-{"id":"oak37","title":"价值的新视角","en":"Something of Value","why":"重估无形资产与长期成长的关系","topic":"价值","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/something-of-value","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]]},
-{"id":"oak38","title":"逐渐清晰","en":"Coming into Focus","why":"回到疫情初期分析可见信息如何增加","topic":"价值","p":2,"year":2020,"url":"https://www.oaktreecapital.com/insights/memo/coming-into-focus","extra":[]},
-{"id":"pg5","title":"如何浪费时间与金钱","en":"How to Lose Time and Money","why":"把财富损耗和注意力损耗放在一起衡量","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/selfindulgence.html","extra":[[4,"Essays · 作者导读","https://www.paulgraham.com/articles.html",3]]},
-{"id":"pg18","title":"创始人模式","en":"Founder Mode","why":"讨论企业扩张后创始人该保留哪些决策权","topic":"创业","p":4,"year":2024,"url":"https://www.paulgraham.com/foundermode.html","extra":[]},
-{"id":"pg40","title":"今天的人如何致富","en":"How People Get Rich Now","why":"比较不同年代富豪的财富来源","topic":"创业","p":4,"year":2021,"url":"https://www.paulgraham.com/richnow.html","extra":[]},
-{"id":"pg49","title":"财富税模型","en":"Modeling a Wealth Tax","why":"试算持续征收对长期持股比例的影响","topic":"创业","p":4,"year":2020,"url":"https://www.paulgraham.com/wtax.html","extra":[]},
-{"id":"pg64","title":"创业城市的形成","en":"How to Make Pittsburgh a Startup Hub","why":"辨认人才聚集和融资环境的相互作用","topic":"创业","p":4,"year":2016,"url":"https://www.paulgraham.com/pgh.html","extra":[]},
-{"id":"pg66","title":"经济不平等","en":"Economic Inequality","why":"区分创造新财富与重新分配财富","topic":"创业","p":4,"year":2016,"url":"https://www.paulgraham.com/ineq.html","extra":[]},
-{"id":"pg72","title":"善意与创业","en":"Why It's Safe for Founders to Be Nice","why":"观察长期合作如何影响创业者的声誉","topic":"创业","p":4,"year":2015,"url":"https://www.paulgraham.com/safe.html","extra":[]},
-{"id":"pg83","title":"创业之前","en":"Before the Startup","why":"识别外界对创业过程的常见误解","topic":"创业","p":4,"year":2014,"url":"https://www.paulgraham.com/before.html","extra":[]},
-{"id":"pg84","title":"怎样融资","en":"How to Raise Money","why":"从创始人视角还原一轮融资的节奏","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/fr.html","extra":[]},
-{"id":"pg86","title":"如何说服投资人","en":"How to Convince Investors","why":"把演示中的故事和可核验的事实分开","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/convince.html","extra":[]},
-{"id":"pg88","title":"创业投资趋势","en":"Startup Investing Trends","why":"回顾早期融资成本变化的影响","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/invtrend.html","extra":[]},
-{"id":"pg89","title":"怎样发现创业点子","en":"How to Get Startup Ideas","why":"从真实痛点检查一项产品需求","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/startupideas.html","extra":[]},
-{"id":"pg97","title":"雄心勃勃的创业点子","en":"Frighteningly Ambitious Startup Ideas","why":"对照今天的市场回看早年的大胆设想","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/ambitious.html","extra":[]},
-{"id":"pg101","title":"创业中心为何有效","en":"Why Startup Hubs Work","why":"思考交流密度如何改变创业成功机会","topic":"创业","p":4,"year":2011,"url":"https://www.paulgraham.com/hubs.html","extra":[]},
-{"id":"pg104","title":"创始人的控制权","en":"Founder Control","why":"拆分股权比例和董事会决策权","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/control.html","extra":[]},
-{"id":"pg106","title":"我们如何挑选创始人","en":"What We Look for in Founders","why":"从早期投资者角度了解团队评估","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/founders.html","extra":[]},
-{"id":"pg107","title":"新的融资格局","en":"The New Funding Landscape","why":"观察天使投资与机构资本的边界变化","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/superangels.html","extra":[]},
-{"id":"pg109","title":"更灵活的融资","en":"High Resolution Fundraising","why":"分析按不同条件逐笔融资的影响","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/hiresfund.html","extra":[]},
-{"id":"pg111","title":"创业融资的未来","en":"The Future of Startup Funding","why":"检查当年的预测有哪些得到印证","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/future.html","extra":[]},
-{"id":"pg114","title":"自然产生的创业想法","en":"Organic Startup Ideas","why":"辨认自用工具成为产品的条件","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/organic.html","extra":[]},
-{"id":"pg116","title":"创业的真实面貌","en":"What Startups Are Really Like","why":"对比创始人预想与实际遇到的问题","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/really.html","extra":[]},
-{"id":"pg123","title":"拉面盈利","en":"Ramen Profitable","why":"计算团队只覆盖基本开支时的生存期","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/ramenprofitable.html","extra":[]},
-{"id":"pg130","title":"如何做天使投资人","en":"How to Be an Angel Investor","why":"理解小额早期投资面对的信息缺口","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/angelinvesting.html","extra":[]},
-{"id":"pg134","title":"十三句话谈创业","en":"Startups in 13 Sentences","why":"提取评估初创团队时最值得追问的问题","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/13sentences.html","extra":[]},
-{"id":"pg140","title":"低迷时期创业","en":"Why to Start a Startup in a Bad Economy","why":"比较衰退期的人才成本和需求风险","topic":"创业","p":4,"year":2008,"url":"https://www.paulgraham.com/badeconomy.html","extra":[]},
-{"id":"pg141","title":"融资生存指南","en":"A Fundraising Survival Guide","why":"理解现金压力怎样影响谈判地位","topic":"创业","p":4,"year":2008,"url":"https://www.paulgraham.com/fundraising.html","extra":[]},
-{"id":"pg161","title":"股权方程式","en":"The Equity Equation","why":"估算出让股份后企业价值需要提高多少","topic":"创业","p":4,"year":2007,"url":"https://www.paulgraham.com/equity.html","extra":[]},
-{"id":"pg163","title":"创业者眼中的投资人","en":"The Hacker's Guide to Investors","why":"观察不同资金提供者的行为差异","topic":"创业","p":4,"year":2007,"url":"https://www.paulgraham.com/guidetoinvestors.html","extra":[]},
-{"id":"pg170","title":"创业失败的十八个原因","en":"The 18 Mistakes That Kill Startups","why":"把常见失误变成项目尽调清单","topic":"创业","p":4,"year":2006,"url":"https://www.paulgraham.com/startupmistakes.html","extra":[]},
-{"id":"pg172","title":"怎样向投资人展示","en":"How to Present to Investors","why":"练习把复杂生意压缩成清楚的演示","topic":"创业","p":4,"year":2006,"url":"https://www.paulgraham.com/investors.html","extra":[]},
-{"id":"pg178","title":"创业最难学的教训","en":"The Hardest Lessons for Startups to Learn","why":"看看经营现场为什么会推翻直觉","topic":"创业","p":4,"year":2006,"url":"https://www.paulgraham.com/startuplessons.html","extra":[]},
-{"id":"pg186","title":"创业公司怎样筹资","en":"How to Fund a Startup","why":"从早期融资实例理解股权稀释","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/startupfunding.html","extra":[]},
-{"id":"pg187","title":"风险资本的挤压","en":"The Venture Capital Squeeze","why":"讨论基金规模与创业资金需求的矛盾","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/vcsqueeze.html","extra":[]},
-{"id":"pg190","title":"不平等与风险","en":"Inequality and Risk","why":"检查风险承担与回报差异的联系","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/inequality.html","extra":[]},
-{"id":"pg200","title":"怎样创办公司","en":"How to Start a Startup","why":"按产品、团队与开支拆解初创企业","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/start.html","extra":[]},
-{"id":"pg206","title":"泡沫看对了什么","en":"What the Bubble Got Right","why":"把互联网泡沫中的技术判断和价格判断分开","topic":"创业","p":4,"year":2004,"url":"https://www.paulgraham.com/bubble.html","extra":[]},
-{"id":"pg211","title":"如何创造财富","en":"How to Make Wealth","why":"理解小团队怎样放大个人贡献","topic":"创业","p":4,"year":2004,"url":"https://www.paulgraham.com/wealth.html","extra":[],"note":"格雷厄姆从创业者的角度拆解财富创造，以及小团队为何能放大个人贡献。"},
-{"id":"mo7","title":"长期的钱","en":"Long-Term Money","why":"讨论投资期限如何改变对短期噪音的反应","topic":"心理","p":3,"year":2026,"url":"https://collabfund.com/blog/long-term-money/","extra":[]},
-{"id":"mo17","title":"关税、经济史与下跌","en":"My Thoughts on Tariffs, Economic History, and the Market Decline","why":"借历史比较检查对市场下跌的第一反应","topic":"宏观","p":3,"year":2025,"url":"https://collabfund.com/blog/my-thoughts-on-tariffs-economic-history-and-the-market-decline/","extra":[]},
-{"id":"mo18","title":"漂亮建议与实用建议","en":"Beautiful vs. Practical Advice","why":"分辨理论上正确和现实中能坚持的做法","topic":"心理","p":3,"year":2025,"url":"https://collabfund.com/blog/beautiful-vs-practical-advice/","extra":[]},
-{"id":"mo19","title":"真正的独立","en":"Pure Independence","why":"把自由时间也纳入财富的衡量","topic":"心理","p":3,"year":2025,"url":"https://collabfund.com/blog/pure-independence/","extra":[]},
-{"id":"mo20","title":"最低限度的压力","en":"Minimum Levels of Stress","why":"思考压力何时改善判断又何时妨碍判断","topic":"心理","p":3,"year":2025,"url":"https://collabfund.com/blog/minimum-levels-of-stress/","extra":[]},
-{"id":"mo22","title":"怀旧的偏差","en":"A Message From the Past (Thoughts on Nostalgia)","why":"比较回忆中的经济环境和当时的真实难题","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/a-message-from-the-past-thoughts-on-nostalgia/","extra":[]},
-{"id":"mo25","title":"累积性与周期性知识","en":"Cumulative vs. Cyclical Knowledge","why":"识别哪些投资教训需要每一代人重新学习","topic":"宏观","p":3,"year":2024,"url":"https://collabfund.com/blog/cumulative-vs-cyclical-knowledge/","extra":[]},
-{"id":"mo29","title":"被低估的能力","en":"Useful and Overlooked Skills","why":"重新审视研究工作里容易被忽视的习惯","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/useful-and-overlooked-skills/","extra":[]},
-{"id":"mo31","title":"如何看待债务","en":"How I Think About Debt","why":"把还款计划放到收入中断的情境中检查","topic":"风险","p":3,"year":2024,"url":"https://collabfund.com/blog/how-i-think-about-debt/","extra":[]},
-{"id":"mo32","title":"运气还是可复制的能力","en":"Lucky vs. Repeatable","why":"判断哪些成功经验可以迁移到下一次决策","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/lucky-vs-repeatable/","extra":[]},
-{"id":"mo34","title":"聪明人的盲点","en":"The Dumber Side of Smart People","why":"观察知识优势怎样转化为过度自信","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/the-dumber-side-of-smart-people/","extra":[]},
-{"id":"mo35","title":"花钱的几个想法","en":"A Few Thoughts on Spending Money","why":"比较实际效用与向他人展示财富的动机","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/a-few-thoughts-on-spending-money/","extra":[]},
-{"id":"mo37","title":"主动与被动学习","en":"Active vs. Passive Learning","why":"想想哪些教训只有亲身经历后才会记住","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/active-vs-passive-learning/","extra":[]},
-{"id":"mo39","title":"长期新闻","en":"Long-Term News","why":"试着找出十年后仍然重要的变化","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/long-term-news/","extra":[]},
-{"id":"mo40","title":"节俭与独立","en":"Frugal vs. Independent","why":"衡量降低固定开支对选择自由的影响","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/frugal-vs-independent/","extra":[]},
-{"id":"mo45","title":"致富的几条规律","en":"A Few Laws of Getting Rich","why":"提炼不同财富故事中反复出现的因素","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/a-few-laws-of-getting-rich/","extra":[]},
-{"id":"mo46","title":"勇敢与鲁莽的一线之隔","en":"The Thin Line Between Bold and Reckless","why":"用失败后的承受能力检验冒险的边界","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/the-thin-line-between-bold-and-reckless/","extra":[]},
-{"id":"mo52","title":"如何阅读","en":"How to Read: Lots of Inputs and a Strong Filter","why":"建立广泛输入后筛掉低价值信息的规则","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/how-to-read-lots-of-inputs-and-a-strong-filter/","extra":[]},
-{"id":"mo53","title":"万物皆有周期","en":"Everything Is Cyclical","why":"找出好结果怎样催生下一轮问题","topic":"宏观","p":3,"year":2023,"url":"https://collabfund.com/blog/everything-is-cyclical/","extra":[]},
-{"id":"mo56","title":"信念从何而来","en":"Why You Believe The Things You Do","why":"追问投资立场背后有哪些个人经历","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/why-you-believe-the-things-you-do/","extra":[]},
-{"id":"mo57","title":"乐观的复利","en":"Compounding Optimism","why":"比较长期渐进改善与突发坏消息的可见程度","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/compounding-optimism/","extra":[]},
-{"id":"mo59","title":"预期债务","en":"Expectations Debt","why":"理解过去的高增长如何抬高未来的门槛","topic":"风险","p":3,"year":2023,"url":"https://collabfund.com/blog/expectations-debt/","extra":[]},
-{"id":"mo60","title":"财务独立的不同阶段","en":"The Spectrum of Financial Dependence and Independence","why":"把抽象的自由目标拆成现实生活中的选择","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/the-spectrum-of-financial-dependence-and-independence/","extra":[]},
-{"id":"mo64","title":"思维的流动性","en":"Mental Liquidity","why":"练习在新证据出现后更新旧判断","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/mental-liquidity/","extra":[]},
-{"id":"mo69","title":"风险与后悔","en":"Risk and Regret","why":"同时衡量行动失败与放弃机会两类遗憾","topic":"风险","p":3,"year":2023,"url":"https://collabfund.com/blog/risk-and-regret/","extra":[]},
-{"id":"mo71","title":"害怕错过","en":"FOMO: The Worst Financial Trait","why":"复盘追涨冲动是怎样被他人的收益触发的","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/fomo-the-worst-financial-trait/","extra":[]},
-{"id":"mo72","title":"花钱的艺术与科学","en":"The Art and Science of Spending Money","why":"分清消费带来的短暂兴奋和持续满足","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/the-art-and-science-of-spending-money/","extra":[]},
-{"id":"mo73","title":"为乐观寻找依据","en":"Justifying Optimism","why":"讨论长期信心需要什么证据支撑","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/justifying-optimism/","extra":[]},
-{"id":"mo74","title":"竞争优势为何消失","en":"Why Competitive Advantages Die","why":"列出一家领先公司可能自我削弱的方式","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/why-competitive-advantages-die/","extra":[]},
-{"id":"mo80","title":"预期与现实","en":"Expectations and Reality","why":"检查收益满意度如何受起始目标影响","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/expectations-and-reality/","extra":[]},
-{"id":"mo81","title":"近期好书","en":"A Few Good Books","why":"顺着豪瑟尔的读书笔记寻找跨行业案例","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/a-few-good-books-2/","extra":[]},
-{"id":"mo83","title":"怎样读历史","en":"Engaging With History","why":"练习借鉴历史而不过度类比","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/engaging-with-history/","extra":[]},
-{"id":"mo85","title":"足够好","en":"Good Enough","why":"考虑进一步优化收益所付出的额外代价","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/good-enough/","extra":[]},
-{"id":"mo86","title":"影响世界的三股力量","en":"Three Big Things: The Most Important Forces Shaping the World","why":"把长期结构变化和短期经济消息放在一起看","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/three-big-things-the-most-important-forces-shaping-the-world/","extra":[]},
-{"id":"mo97","title":"持续的不确定性","en":"Endless Uncertainty","why":"检验决策是否依赖一个过于精确的未来","topic":"风险","p":3,"year":2022,"url":"https://collabfund.com/blog/endless-uncertainty/","extra":[]},
-{"id":"mo104","title":"人们怎样思考","en":"How People Think","why":"观察不同经历为什么会产生不同的风险认知","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/think/","extra":[]},
-{"id":"mo109","title":"事后回看","en":"After The Fact","why":"试着只用当时的信息重做一次判断","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/after-the-fact/","extra":[]},
-{"id":"mo199","title":"投资的规律","en":"The Laws of Investing","why":"从反复出现的人性特点整理复盘问题","topic":"心理","p":3,"year":2019,"url":"https://collabfund.com/blog/the-laws-of-investing/","extra":[],"note":"把注意力放到长期不变的人性上，重新审视耐心、运气和风险之间的关系。"}]}
+{"persons":{"0":["沃伦·巴菲特","Warren Buffett","https://www.goodbooks.io/people/warren-buffett"],"1":["查理·芒格","Charlie Munger","https://www.goodbooks.io/people/charlie-munger"],"2":["霍华德·马克斯","Howard Marks","https://www.goodbooks.io/people/howard-marks"],"3":["摩根·豪瑟尔","Morgan Housel","https://www.goodbooks.io/people/morgan-housel"],"4":["保罗·格雷厄姆","Paul Graham","https://www.goodbooks.io/people/paul-graham"],"5":["纳瓦尔·拉维坎特","Naval Ravikant","https://www.goodbooks.io/people/naval-ravikant"],"6":["比尔·阿克曼","Bill Ackman","https://www.goodbooks.io/people/bill-ackman"],"7":["瑞·达利欧","Ray Dalio","https://www.goodbooks.io/people/ray-dalio"],"8":["彼得·蒂尔","Peter Thiel","https://www.goodbooks.io/people/peter-thiel"],"9":["马克·安德森","Marc Andreessen","https://www.goodbooks.io/people/marc-andreessen"],"10":["克里斯·迪克森","Chris Dixon","https://www.goodbooks.io/people/chris-dixon"],"13":["杰夫·贝索斯","Jeff Bezos","https://www.goodbooks.io/people/jeff-bezos"],"14":["本·霍洛维茨","Ben Horowitz","https://www.goodbooks.io/people/ben-horowitz"],"15":["马克·库班","Mark Cuban","https://www.goodbooks.io/people/mark-cuban"],"16":["蒂姆·费里斯","Tim Ferriss","https://www.goodbooks.io/people/tim-ferriss"],"17":["里德·霍夫曼","Reid Hoffman","https://www.goodbooks.io/people/reid-hoffman"],"18":["萨姆·奥尔特曼","Sam Altman","https://www.goodbooks.io/people/sam-altman"],"19":["帕特里克·奥肖内西","Patrick O'Shaughnessy","https://www.goodbooks.io/people/patrick-oshaughnessy"],"22":["莫尼什·帕伯莱","Mohnish Pabrai","https://www.goodbooks.io/people/mohnish-pabrai"],"25":["迈克尔·伯里","Michael Burry","https://www.goodbooks.io/people/michael-burry"],"27":["纳西姆·塔勒布","Nassim Nicholas Taleb","https://www.goodbooks.io/people/nassim-nicholas-taleb"]},"items":[{"id":"b14","title":"聪明的投资者","en":"The Intelligent Investor","author":"Benjamin Graham","topic":"价值","why":"对读第八章与第二十章，理解市场报价与安全边际","ps":[0,6,25],"extra":[[0,"2013 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2013ltr.pdf#page=20",1],[0,"2011 股东信 · PDF p.6","https://www.berkshirehathaway.com/letters/2011ltr.pdf#page=6",1],[0,"2012 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=20",1]],"note":"如果市场先生每天都来敲门报价，你可以选择什么时候开门。重点读第八章和第二十章。","hours":9},
+{"id":"oak26","title":"时代变了","en":"Sea Change","why":"区分投资能力和长期利率顺风","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/sea-change","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"note":"当持续数十年的利率顺风停下，过去奏效的投资经验还有多少可以沿用？","words":4960},
+{"id":"mo254","title":"金钱心理学","en":"The Psychology of Money","why":"从一次冲动交易中辨认个人经历的影响","topic":"心理","p":3,"year":2018,"url":"https://collabfund.com/blog/the-psychology-of-money/","extra":[],"note":"同一个价格，有人看到机会，有人只想逃离。理解一个人的选择，先看他经历过什么。","words":7839},
+{"id":"b16","title":"商界局外人","en":"The Outsiders","author":"William N. Thorndike","topic":"管理","why":"对照八位经理人的回购、并购与分红决策","ps":[0,1,19],"extra":[[0,"2012 股东信 · PDF p.21","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=21",1],[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"note":"八位风格各异的 CEO 如何决定把现金用于并购、回购、还债或再投资？","hours":4},
+{"id":"best7","title":"无法预测，可以准备","en":"You Can’t Predict. You Can Prepare.","why":"把单一预测换成多种情境下的应对计划","topic":"价值","p":2,"year":2001,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2001-11-20-you-cant-predict-you-can-prepare.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5549},
+{"id":"pg92","title":"黑天鹅的牧场","en":"Black Swan Farming","why":"理解少数巨大成功如何左右整个基金的回报","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/swan.html","extra":[],"note":"创业投资的回报高度集中。格雷厄姆解释了为什么看起来离谱的点子值得认真听完。","words":2134},
+{"id":"b13","title":"鞋狗","en":"Shoe Dog","author":"Phil Knight","topic":"传记","why":"沿着订货和回款看耐克早年的现金缺口","ps":[0,3,19],"extra":[[0,"2016 股东信 · PDF p.26","https://www.berkshirehathaway.com/letters/2016ltr.pdf#page=26",1]],"note":"耐克创始人回忆早年的现金危机与供应商谈判。销量增长为何反而会让资金更紧张？","hours":9},
+{"id":"bf37","title":"伯克希尔致股东信 · 2013","en":"Berkshire Hathaway 2013","why":"跟着农场案例估算长期收益能力","topic":"股东信","p":0,"year":2013,"url":"https://www.berkshirehathaway.com/letters/2013ltr.pdf","extra":[],"note":"一座农场和一处纽约房产，怎样帮助巴菲特思考股票的长期价值？","words":12494},
+{"id":"mo90","title":"少数赢家决定结果","en":"Tails, You Win","why":"用收藏案例理解胜率与总收益的差别","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/tails-you-win/","extra":[],"note":"从艺术收藏到股票组合，少数极端结果如何改变整个组合的表现？","words":1133},
+{"id":"b7","title":"思考，快与慢","en":"Thinking, Fast and Slow","author":"Daniel Kahneman","topic":"心理","why":"练习在看到第一个报价后识别锚定效应","ps":[5,7,9,18],"extra":[],"hours":9},
+{"id":"oak20","title":"不可或缺的风险","en":"The Indispensability of Risk","why":"分清避免永久损失与放弃一切不确定性","topic":"风险","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/the-indispensability-of-risk","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":1765},
+{"id":"pg91","title":"创业即增长","en":"Startup = Growth","why":"用增长速度区分初创企业与普通小生意","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/growth.html","extra":[],"words":5304},
+{"id":"b456","title":"安全边际","en":"Margin of Safety","author":"Seth Klarman","topic":"价值","why":"先列出可能永久损失本金的情境再考虑收益","ps":[6],"extra":[],"hours":4},
+{"id":"bf48","title":"伯克希尔致股东信 · 2024","en":"Berkshire Hathaway 2024","why":"核对管理层如何说明错误和纠正措施","topic":"股东信","p":0,"year":2024,"url":"https://www.berkshirehathaway.com/letters/2024ltr.pdf","extra":[],"words":5198},
+{"id":"b0","title":"从零到一","en":"Zero to One","author":"Peter Thiel","topic":"创业","why":"用垄断与竞争的对照，追问新企业靠什么留住利润","ps":[9,10,14,17,18,19,27],"extra":[],"hours":4},
+{"id":"mo76","title":"致富与守富","en":"Getting Wealthy vs. Staying Wealthy","why":"比较积累财富和保住财富所需的不同能力","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/getting-wealthy-vs-staying-wealthy/","extra":[],"words":2663},
+{"id":"b37","title":"长赢投资","en":"The Little Book of Common Sense Investing","author":"John C. Bogle","topic":"价值","why":"用长期复利计算比较不同费率的结果","ps":[0,1],"extra":[[0,"2014 股东信 · PDF p.18","https://www.berkshirehathaway.com/letters/2014ltr.pdf#page=18",1]],"note":"如果每年多付一点管理费，几十年后会少留下多少收益？从成本理解指数投资。","hours":4},
+{"id":"best22","title":"波动加杠杆","en":"Volatility + Leverage = Dynamite","why":"沿着追缴保证金的过程理解被迫卖出","topic":"风险","p":2,"year":2008,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2008-12-17-volatility-leverage-dynamite.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5350},
+{"id":"b4","title":"穷查理宝典","en":"Poor Charlie's Almanack","author":"Charles T. Munger · Peter D. Kaufman 编","topic":"心理","why":"用多个学科的视角反查同一个投资判断","ps":[0,5,9,16],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":9},
+{"id":"pg85","title":"投资人的羊群行为","en":"Investor Herd Dynamics","why":"观察一笔承诺如何改变其他人的出价意愿","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/herd.html","extra":[],"words":1099},
+{"id":"b35","title":"怎样选择成长股","en":"Common Stocks and Uncommon Profits","author":"Philip A. Fisher","topic":"价值","why":"用客户与供应商的说法交叉核验公司前景","ps":[0,25],"extra":[[0,"2012 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=20",1]],"note":"通过客户、供应商与竞争对手的不同视角，交叉了解一家企业的成长潜力。","hours":6},
+{"id":"b1","title":"影响力","en":"Influence","author":"Robert B. Cialdini, PhD","topic":"心理","why":"检查销量增长里有多少来自从众和稀缺感","ps":[0,1,5,8,19],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":9},
+{"id":"b2","title":"原则","en":"Principles","author":"Ray Dalio","topic":"管理","why":"把一次错误决策改写成下次能执行的检查规则","ps":[2,5,15,16,19],"extra":[],"hours":14},
+{"id":"b3","title":"人类简史","en":"Sapiens","author":"Yuval Noah Harari","topic":"历史","why":"从共同信念理解货币与信用为什么被接受","ps":[5,7,17,19,22],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":9},
+{"id":"b6","title":"富兰克林传","en":"Benjamin Franklin","author":"Walter Isaacson","topic":"传记","why":"从印刷事业观察个人信誉怎样转化为商业资源","ps":[4,7,16,22],"extra":[],"hours":14},
+{"id":"b8","title":"反脆弱","en":"Antifragile","author":"Nassim Nicholas Taleb","topic":"风险","why":"试着找出哪些业务能从波动中获益","ps":[5,16,19,22],"extra":[],"hours":9},
+{"id":"b9","title":"非对称风险","en":"Skin in the Game","author":"Nassim Nicholas Taleb","topic":"风险","why":"看清做决定与承担后果的人是否一致","ps":[5,9,10,14],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":4},
+{"id":"b10","title":"阿特拉斯耸耸肩","en":"Atlas Shrugged","author":"Ayn Rand","topic":"历史","why":"以小说中的极端情境讨论企业家和制度的关系","ps":[8,15,16,25],"extra":[],"hours":14},
+{"id":"b11","title":"精益创业","en":"The Lean Startup","author":"Eric Ries","topic":"创业","why":"观察最小规模的实验怎样验证付费意愿","ps":[9,10,14,15],"extra":[],"hours":6},
+{"id":"b12","title":"创新者的窘境","en":"The Innovator's Dilemma","author":"Clayton M. Christensen","topic":"管理","why":"理解服务好老客户为何也可能错过新市场","ps":[10,13,14,15],"extra":[],"hours":6},
+{"id":"b15","title":"探寻智慧","en":"Seeking Wisdom","author":"Peter Bevelin","topic":"心理","why":"把常见误判整理成分析企业前的自查清单","ps":[0,1,27],"extra":[],"hours":6},
+{"id":"b17","title":"证券分析","en":"Security Analysis","author":"Benjamin Graham & David L. Dodd","topic":"价值","why":"对照财报练习分析企业偿债能力和盈利质量","ps":[0,6,25],"extra":[[0,"2012 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=20",1]],"note":"从资产、盈利能力与偿债能力入手，理解证券背后的企业。巴菲特在信中特别提到 1940 年版。","hours":14},
+{"id":"b18","title":"巴菲特致股东的信","en":"The Essays of Warren Buffett","author":"Warren Buffett & Lawrence A. Cunningham","topic":"价值","why":"按主题跨年追踪巴菲特对资本配置的解释","ps":[0,6,19],"extra":[],"hours":9},
+{"id":"b19","title":"只有偏执狂才能生存","en":"Only the Paranoid Survive","author":"Andrew Grove","topic":"管理","why":"在英特尔转型中识别行业拐点的早期信号","ps":[1,9,14],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":4},
+{"id":"b20","title":"与天为敌","en":"Against the Gods","author":"Peter L. Bernstein","topic":"风险","why":"从概率史看哪些风险可以估算","ps":[2,19,25],"extra":[],"hours":9},
+{"id":"b21","title":"物种起源","en":"The Origin of Species","author":"Charles Darwin","topic":"历史","why":"用自然选择作类比，思考竞争优势的环境条件","ps":[4,5,16],"extra":[],"hours":9},
+{"id":"b22","title":"活出生命的意义","en":"Man's Search for Meaning","author":"Viktor E. Frankl","topic":"心理","why":"思考遭遇不可控事件时仍能自主决定的事","ps":[5,18,22],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":2},
+{"id":"b23","title":"黑天鹅","en":"The Black Swan","author":"Nassim Nicholas Taleb","topic":"风险","why":"观察历史样本如何漏掉影响巨大的极端事件","ps":[5,8,13],"extra":[],"hours":9},
+{"id":"b25","title":"历史的教训","en":"The Lessons of History","author":"Will & Ariel Durant","topic":"历史","why":"在长周期里考察财富分配与制度变迁","ps":[5,7,16],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":2},
+{"id":"b26","title":"主权个人","en":"The Sovereign Individual","author":"James Dale Davidson & William Rees-Mogg","topic":"宏观","why":"对照现实检验作者对技术和国家权力的预判","ps":[5,8,19],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":9},
+{"id":"b27","title":"股市天才","en":"You Can Be a Stock Market Genius","author":"Joel Greenblatt","topic":"价值","why":"从分拆案例理解非自愿卖盘怎样造成错价","ps":[6,16,25],"extra":[],"hours":4},
+{"id":"b28","title":"创业维艰","en":"The Hard Thing About Hard Things","author":"Ben Horowitz","topic":"创业","why":"从裁员与人事冲突看管理层面对坏消息的表现","ps":[9,10,14],"extra":[],"hours":6},
+{"id":"b29","title":"狂热分子","en":"The True Believer","author":"Eric Hoffer","topic":"心理","why":"从群体认同理解市场叙事的传播","ps":[9,17,19],"extra":[],"hours":4},
+{"id":"b30","title":"重来","en":"Rework","author":"Jason Fried & David Heinemeier Hansson","topic":"管理","why":"重新估计扩充团队带来的协调成本","ps":[13,15,16],"extra":[],"hours":2},
+{"id":"b31","title":"人性的弱点","en":"How To Win Friends and Influence People","author":"Dale Carnegie","topic":"心理","why":"用提问技巧改进访谈，减少诱导性问题","ps":[0,4],"extra":[],"hours":6},
+{"id":"b34","title":"查理·芒格的投资思想","en":"Charlie Munger","author":"Tren Griffin","topic":"价值","why":"把芒格的排除法用到企业筛选中","ps":[0,3],"extra":[],"hours":4},
+{"id":"b36","title":"商业冒险","en":"Business Adventures","author":"John Brooks","topic":"管理","why":"在商业失误中寻找激励机制和信息传递的漏洞","ps":[0,22],"extra":[],"hours":9},
+{"id":"b38","title":"坚定不移","en":"Keeping At It","author":"Paul A Volcker","topic":"宏观","why":"从沃尔克的经历看抑制通胀需要付出的代价","ps":[0,7],"extra":[],"hours":6},
+{"id":"b39","title":"牛市！","en":"Bull!","author":"Maggie Mahar","topic":"历史","why":"还原繁荣时期媒体和投资者怎样彼此强化","ps":[0,27],"extra":[],"hours":9},
+{"id":"b40","title":"投资最重要的事","en":"The Most Important Thing","author":"Howard Marks","topic":"价值","why":"用第二层思维检查市场价格已包含的预期","ps":[0,19],"extra":[],"hours":4},
+{"id":"b41","title":"自私的基因","en":"The Selfish Gene","author":"Richard Dawkins","topic":"心理","why":"思考合作行为背后的激励与约束","ps":[1,4],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":9},
+{"id":"b42","title":"枪炮、病菌与钢铁","en":"Guns, Germs, and Steel","author":"Jared Diamond","topic":"历史","why":"从地理条件理解不同地区长期发展的差异","ps":[1,25],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":9},
+{"id":"b43","title":"富兰克林自传","en":"The Autobiography of Benjamin Franklin","author":"Benjamin Franklin","topic":"传记","why":"观察技能、信用与节俭如何在早期事业中累积","ps":[1,4],"extra":[],"hours":4},
+{"id":"b44","title":"谈判力","en":"Getting to Yes","author":"Roger Fisher & William Ury","topic":"管理","why":"分清谈判对手的公开立场和实际利益","ps":[1,16],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":4},
+{"id":"b45","title":"走进谷歌","en":"In The Plex","author":"Steven Levy","topic":"创业","why":"追踪搜索技术转化成广告生意的过程","ps":[1,4],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":9},
+{"id":"b46","title":"基因组","en":"Genome","author":"Matt Ridley","topic":"历史","why":"练习区分先天条件与环境影响","ps":[1,5],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":6},
+{"id":"b47","title":"随机漫步的傻瓜","en":"Fooled by Randomness","author":"Nassim Nicholas Taleb","topic":"风险","why":"试着给一次成功投资写出其他可能的结局","ps":[2,5],"extra":[],"hours":6},
+{"id":"b48","title":"巴菲特之道","en":"The Warren Buffett Way","author":"Robert G. Hagstrom","topic":"价值","why":"对照具体案例理解优质企业和合适价格的区别","ps":[2,6],"extra":[],"hours":6},
+{"id":"b49","title":"一生的旅程","en":"The Ride of a Lifetime","author":"Robert Iger","topic":"传记","why":"复盘迪士尼收购时对品牌与人才的取舍","ps":[3,16],"extra":[],"hours":6},
+{"id":"b51","title":"坚毅","en":"Endurance","author":"Alfred Lansing","topic":"传记","why":"观察资源受限时如何保存团队的行动能力","ps":[3,7],"extra":[],"hours":6},
+{"id":"b55","title":"道德动物","en":"The Moral Animal","author":"Robert Wright","topic":"心理","why":"思考自利动机怎样影响我们对事实的解释","ps":[3,17],"extra":[],"hours":9},
+{"id":"b56","title":"博伊德传","en":"Boyd","author":"Robert Coram","topic":"传记","why":"对比快速反馈和长期计划各自的适用条件","ps":[4,19],"extra":[],"hours":9},
+{"id":"b60","title":"沉思录","en":"Meditations","author":"Marcus Aurelius","topic":"心理","why":"在市场剧烈变化时划清可控与不可控的边界","ps":[5,18],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":4},
+{"id":"b66","title":"习惯的力量","en":"The Power of Habit","author":"Charles Duhigg","topic":"心理","why":"用触发线索识别反复查看行情的习惯","ps":[5,7],"extra":[],"hours":6},
+{"id":"b67","title":"纳瓦尔宝典","en":"The Almanack of Naval Ravikant","author":"Eric Jorgenson","topic":"创业","why":"分辨时间投入与可复制产品两类收入来源","ps":[5,16],"extra":[],"hours":4},
+{"id":"b69","title":"超级智能","en":"Superintelligence","author":"Nick Bostrom","topic":"创业","why":"讨论技术跃迁带来的长期不确定性","ps":[5,18],"extra":[],"hours":9},
+{"id":"b70","title":"无穷的开始","en":"The Beginning of Infinity","author":"David Deutsch","topic":"心理","why":"用可解释性检验一个似乎合理的增长故事","ps":[5,18],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":9},
+{"id":"b72","title":"理性乐观派","en":"The Rational Optimist","author":"Matt Ridley","topic":"宏观","why":"追踪分工与交换怎样改变生活成本","ps":[5,9],"extra":[[5,"Naval’s Recommended Reading","https://www.navalmanack.com/navals-recommended-reading",2]],"hours":9},
+{"id":"b73","title":"国富论","en":"The Wealth of Nations","author":"Adam Smith","topic":"宏观","why":"从分工与市场规模理解生产效率的来源","ps":[5,22],"extra":[],"hours":14},
+{"id":"b77","title":"塞涅卡书信集","en":"Letters from a Stoic","author":"Lucius Annaeus Seneca","topic":"心理","why":"重新审视自己对财富与时间的衡量标准","ps":[5,16],"extra":[],"hours":6},
+{"id":"b78","title":"一课经济学","en":"Economics in One Lesson","author":"Henry Hazlitt","topic":"宏观","why":"追踪一项政策对非直接受益者的长期影响","ps":[5,9],"extra":[],"hours":4},
+{"id":"b85","title":"一路骗到底","en":"Fooling Some of the People All of the Time","author":"David Einhorn","topic":"风险","why":"从做空者视角阅读企业披露和反驳材料","ps":[6,19],"extra":[],"hours":9},
+{"id":"b86","title":"思维的发现","en":"The Undoing Project","author":"Michael Lewis","topic":"心理","why":"从两位学者的合作史理解判断偏差实验","ps":[7,15],"extra":[],"hours":6},
+{"id":"b88","title":"只管去做","en":"Play Nice But Win","author":"Michael Dell","topic":"传记","why":"观察戴尔私有化与重返公开市场的取舍","ps":[7,9],"extra":[],"hours":6},
+{"id":"b91","title":"创始人","en":"The Founders","author":"Jimmy Soni","topic":"创业","why":"从早期支付平台的竞争看网络效应如何形成","ps":[8,17],"extra":[],"hours":9},
+{"id":"b93","title":"高产出管理","en":"High Output Management","author":"Andrew Grove","topic":"管理","why":"以团队产出为尺度衡量管理者的时间分配","ps":[9,14],"extra":[],"hours":4},
+{"id":"b97","title":"高增长手册","en":"High Growth Handbook","author":"Elad Gil","topic":"创业","why":"识别企业快速扩张时需要改换的管理方法","ps":[10,17],"extra":[],"hours":6},
+{"id":"b98","title":"美国大城市的死与生","en":"The Death and Life of Great American Cities","author":"Jane Jacobs","topic":"宏观","why":"观察街区多样性如何支持本地商业","ps":[10,18],"extra":[],"hours":9},
+{"id":"b100","title":"富甲美国","en":"Sam Walton: Made in America","author":"Sam Walton","topic":"传记","why":"从门店选址与配送网络理解低价零售","ps":[13,22],"extra":[],"hours":6},
+{"id":"b102","title":"创意公司","en":"Creativity, Inc.","author":"Ed Catmull","topic":"管理","why":"研究皮克斯如何让员工说出项目的缺陷","ps":[16,19],"extra":[],"hours":6},
+{"id":"b107","title":"市场的错误行为","en":"The Misbehavior of Markets","author":"Benoit B. Mandelbrot & Richard L. Hudson","topic":"风险","why":"比较肥尾分布与常见波动假设的差异","ps":[19,27],"extra":[],"hours":6},
+{"id":"b110","title":"客户的游艇在哪里","en":"Where Are the Customers' Yachts?","author":"Fred Schwed Jr.","topic":"价值","why":"从收费方式看金融中介和客户的利益差异","ps":[0],"extra":[],"hours":2},
+{"id":"b111","title":"个人历史","en":"Personal History","author":"Katharine Graham","topic":"传记","why":"观察家族企业交接中的责任和治理问题","ps":[0],"extra":[],"hours":14},
+{"id":"b112","title":"共同基金常识","en":"Common Sense on Mutual Funds","author":"John C. Bogle","topic":"价值","why":"用换手率与交易成本重新审视基金表现","ps":[0],"extra":[],"hours":9},
+{"id":"b113","title":"压力测试","en":"Stress Test","author":"Timothy F. Geithner","topic":"宏观","why":"从危机决策者角度复盘流动性救助","ps":[0],"extra":[],"hours":9},
+{"id":"b114","title":"芯片背后的人","en":"The Man Behind the Microchip","author":"Leslie Berlin","topic":"传记","why":"从诺伊斯的经历理解半导体创业环境","ps":[0],"extra":[],"hours":6},
+{"id":"b115","title":"投资文化之争","en":"The Clash of the Cultures","author":"John C. Bogle","topic":"价值","why":"观察基金持有人的目标如何与交易激励冲突","ps":[0],"extra":[[0,"2012 股东信 · PDF p.21","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=21",1]],"note":"当交易越来越便利，金融机构和长期储蓄者的目标会在哪里发生分歧？","hours":4},
+{"id":"b116","title":"就业、利息和货币通论","en":"The General Theory of Employment, Interest, and Money","author":"John Maynard Keynes","topic":"宏观","why":"追踪预期变化怎样影响企业投资与就业","ps":[0],"extra":[],"hours":9},
+{"id":"b121","title":"挑战华尔街","en":"Take on the Street","author":"Arthur Levitt & Paula Dwyer","topic":"风险","why":"检查分析师和中介机构可能存在的利益冲突","ps":[0],"extra":[],"hours":6},
+{"id":"b122","title":"远大梦想","en":"Dream Big","author":"Cristiane Correa","topic":"管理","why":"拆解并购后成本控制与企业文化的关系","ps":[0],"extra":[],"hours":4},
+{"id":"b124","title":"超级金钱","en":"Supermoney","author":"Adam Smith","topic":"历史","why":"在上世纪的市场故事里辨认今天熟悉的投机行为","ps":[0],"extra":[],"hours":6},
+{"id":"b125","title":"消费金融的兴起","en":"A Piece of the Action","author":"Joe Nocera","topic":"历史","why":"回看信用卡与基金怎样走入普通家庭","ps":[0],"extra":[],"hours":6},
+{"id":"b126","title":"击球的科学","en":"The Science of Hitting","author":"Ted Williams","topic":"心理","why":"通过击球区域理解耐心等待合适机会的意义","ps":[0],"extra":[],"hours":2},
+{"id":"b127","title":"房间里最聪明的人","en":"The Smartest Guys in the Room","author":"Bethany McLean & Peter Elkind","topic":"风险","why":"从安然事件查找报表利润与现金流背离的信号","ps":[0],"extra":[],"hours":9},
+{"id":"b130","title":"投资价值理论","en":"The Theory of Investment Value","author":"John Burr Williams","topic":"价值","why":"追溯现金流折现方法的基本假设","ps":[0],"extra":[],"hours":9},
+{"id":"b132","title":"普通股致富之路","en":"Paths to Wealth Through Common Stocks","author":"Philip A. Fisher","topic":"价值","why":"对照不同成长阶段的企业考察长期盈利潜力","ps":[0],"extra":[],"hours":4},
+{"id":"b135","title":"救火","en":"Firefighting","author":"Ben S. Bernanke et al.","topic":"宏观","why":"比较金融危机中不同政策工具的任务和局限","ps":[0],"extra":[],"hours":2},
+{"id":"b137","title":"企业失败的十大法则","en":"The Ten Commandments for Business Failure","author":"Donald R. Keough","topic":"管理","why":"用反向清单排查组织中压制坏消息的习惯","ps":[0],"extra":[],"hours":2},
+{"id":"b139","title":"不确定的世界","en":"In an Uncertain World","author":"Robert E. Rubin & Jacob Weisberg","topic":"风险","why":"观察政策制定者怎样权衡低概率的严重后果","ps":[0],"extra":[],"hours":9},
+{"id":"b140","title":"劝说集","en":"Essays in Persuasion","author":"John Maynard Keynes","topic":"宏观","why":"结合当时的经济处境阅读凯恩斯的政策争论","ps":[0],"extra":[],"hours":6},
+{"id":"b142","title":"读懂管理层的言外之意","en":"Investing Between the Lines","author":"L.J. Rittenhouse","topic":"管理","why":"对照连续两年的股东信追踪承诺是否兑现","ps":[0],"extra":[[0,"2012 股东信 · PDF p.21","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=21",1]],"note":"逐句观察股东信里的承诺、数字和模糊措辞，寻找管理层是否坦诚的线索。","hours":6},
+{"id":"b144","title":"洛克菲勒传","en":"Titan","author":"Ron Chernow","topic":"传记","why":"从炼油与铁路运输的结合观察规模优势","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":14},
+{"id":"b148","title":"国富国穷","en":"The Wealth and Poverty of Nations","author":"David S. Landes","topic":"历史","why":"比较制度、技术和文化对经济增长的不同解释","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":9},
+{"id":"b149","title":"管理决策中的判断","en":"Judgment in Managerial Decision Making","author":"Max H. Bazerman","topic":"心理","why":"识别团队决策中的过度自信和承诺升级","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":6},
+{"id":"b150","title":"安德鲁·卡内基","en":"Andrew Carnegie","author":"Joseph Frazier Wall","topic":"传记","why":"从钢铁企业扩张理解重资产行业的成本结构","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":14},
+{"id":"b152","title":"史上最伟大的交易","en":"The Greatest Trade Ever","author":"Gregory Zuckerman","topic":"风险","why":"探究看对方向后怎样应对等待期间的成本","ps":[1],"extra":[],"hours":6},
+{"id":"b154","title":"华尔街的骗局","en":"Fiasco","author":"Frank Partnoy","topic":"风险","why":"理解复杂衍生品销售中的信息不对称","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":6},
+{"id":"b160","title":"巴菲特投资组合","en":"The Warren Buffett Portfolio","author":"Robert G. Hagstrom","topic":"价值","why":"讨论集中持股对研究深度提出的要求","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":4},
+{"id":"b162","title":"我生活的种种模式","en":"Models of My Life","author":"Herbert A. Simon","topic":"心理","why":"结合西蒙的决策经历理解有限理性","ps":[1],"extra":[[1,"Farnam Street","https://fs.blog/charlie-munger-recommended-books/",0]],"hours":6},
+{"id":"b164","title":"金钱心理学（图书）","en":"The Psychology of Money","author":"Morgan Housel","topic":"心理","why":"对照个人经历检查自己对风险的直觉","ps":[2],"extra":[],"hours":4},
+{"id":"b165","title":"事实","en":"Factfulness","author":"Hans Rosling","topic":"心理","why":"用基准数据校正对全球趋势的第一印象","ps":[2],"extra":[],"hours":6},
+{"id":"b166","title":"金融狂热简史","en":"A Short History of Financial Euphoria","author":"John Kenneth Galbraith","topic":"历史","why":"比较不同泡沫中反复出现的杠杆和乐观情绪","ps":[2],"extra":[],"hours":2},
+{"id":"b168","title":"逍遥法外的鲸鱼","en":"Billion Dollar Whale","author":"Tom Wright & Bradley Hope","topic":"风险","why":"追踪资金流向，识别治理与审计的盲区","ps":[3],"extra":[],"hours":9},
+{"id":"b169","title":"疯狂的优步","en":"Super Pumped","author":"Mike Isaac","topic":"创业","why":"检视高速扩张背后的治理成本","ps":[3],"extra":[],"hours":6},
+{"id":"b181","title":"风险投资史","en":"The Power Law: Venture Capital and the Making of the New Future","author":"Sebastian Mallaby","topic":"创业","why":"理解幂律回报如何改变风险资本的选择","ps":[4],"extra":[],"hours":9},
+{"id":"b455","title":"彼得·林奇的成功投资","en":"One Up On Wall Street","author":"Peter Lynch","topic":"价值","why":"把日常观察转化成可用财报检验的假设","ps":[6],"extra":[],"hours":6},
+{"id":"b458","title":"盈余质量","en":"Quality of Earnings","author":"Thornton L. O’glove","topic":"价值","why":"对照应收账款与存货变化检查利润成色","ps":[6],"extra":[],"hours":4},
+{"id":"b459","title":"战胜华尔街","en":"Beating the Street","author":"Peter Lynch","topic":"价值","why":"看基金经理如何把行业研究落实到个股","ps":[6],"extra":[],"hours":9},
+{"id":"b842","title":"当天才陨落","en":"When Genius Failed","author":"Roger Lowenstein","topic":"风险","why":"从长期资本管理公司的危机看杠杆和流动性","ps":[25],"extra":[],"hours":6},
+{"id":"b119","title":"巴菲特的投资原则","en":"Warren Buffett’s Ground Rules","author":"Jeremy C. Miller","topic":"价值","why":"对照早期合伙人信观察巴菲特如何设定基准","ps":[0],"extra":[[0,"2015 股东信 · PDF p.27","https://www.berkshirehathaway.com/letters/2015ltr.pdf#page=27",1]],"note":"从早期合伙人信件中梳理巴菲特如何设定业绩基准、解释结果和管理预期。","hours":4},
+{"id":"h1","title":"音爆","en":"Sonic Boom","author":"Peter Ames Carlin","topic":"管理","why":"从唱片公司与艺人的关系看信任如何创造长期优势","ps":[],"extra":[[3,"A Few Good Books · 2022","https://collabfund.com/blog/a-few-good-books-2/",1]],"hours":6},
+{"id":"h2","title":"读心之误","en":"Mindwise","author":"Nicholas Epley","topic":"心理","why":"检验自己猜测企业管理者动机时有多大把握","ps":[],"extra":[[3,"A Few Good Books · 2022","https://collabfund.com/blog/a-few-good-books-2/",1]],"hours":4},
+{"id":"bf1","title":"伯克希尔致股东信 · 1977","en":"Berkshire Hathaway 1977","why":"用净资产收益率衡量年度经营","topic":"股东信","p":0,"year":1977,"url":"https://www.berkshirehathaway.com/letters/1977.html","extra":[],"words":2889},
+{"id":"bf2","title":"伯克希尔致股东信 · 1978","en":"Berkshire Hathaway 1978","why":"把承保结果与投资收益分开看","topic":"股东信","p":0,"year":1978,"url":"https://www.berkshirehathaway.com/letters/1978.html","extra":[],"words":4035},
+{"id":"bf3","title":"伯克希尔致股东信 · 1979","en":"Berkshire Hathaway 1979","why":"理解通胀怎样侵蚀股东的实际回报","topic":"股东信","p":0,"year":1979,"url":"https://www.berkshirehathaway.com/letters/1979.html","extra":[],"words":6331},
+{"id":"bf4","title":"伯克希尔致股东信 · 1980","en":"Berkshire Hathaway 1980","why":"观察账面利润之外的留存收益","topic":"股东信","p":0,"year":1980,"url":"https://www.berkshirehathaway.com/letters/1980.html","extra":[],"words":7068},
+{"id":"bf5","title":"伯克希尔致股东信 · 1981","en":"Berkshire Hathaway 1981","why":"对照通胀与企业提价能力","topic":"股东信","p":0,"year":1981,"url":"https://www.berkshirehathaway.com/letters/1981.html","extra":[],"words":6187},
+{"id":"bf6","title":"伯克希尔致股东信 · 1982","en":"Berkshire Hathaway 1982","why":"看看收购标准怎样约束出价","topic":"股东信","p":0,"year":1982,"url":"https://www.berkshirehathaway.com/letters/1982.html","extra":[],"words":7454},
+{"id":"bf7","title":"伯克希尔致股东信 · 1983","en":"Berkshire Hathaway 1983","why":"从喜诗糖果理解经济商誉","topic":"股东信","p":0,"year":1983,"url":"https://www.berkshirehathaway.com/letters/1983.html","extra":[],"words":10807},
+{"id":"bf8","title":"伯克希尔致股东信 · 1984","en":"Berkshire Hathaway 1984","why":"检查分红与再投资的取舍","topic":"股东信","p":0,"year":1984,"url":"https://www.berkshirehathaway.com/letters/1984.html","extra":[],"words":11966},
+{"id":"bf9","title":"伯克希尔致股东信 · 1985","en":"Berkshire Hathaway 1985","why":"从纺织业务退出看沉没成本","topic":"股东信","p":0,"year":1985,"url":"https://www.berkshirehathaway.com/letters/1985.html","extra":[],"words":13134},
+{"id":"bf10","title":"伯克希尔致股东信 · 1986","en":"Berkshire Hathaway 1986","why":"用所有者收益重新审视折旧","topic":"股东信","p":0,"year":1986,"url":"https://www.berkshirehathaway.com/letters/1986.html","extra":[],"words":12938},
+{"id":"bf11","title":"伯克希尔致股东信 · 1987","en":"Berkshire Hathaway 1987","why":"比较保险定价和承保纪律","topic":"股东信","p":0,"year":1987,"url":"https://www.berkshirehathaway.com/letters/1987.html","extra":[],"words":11974},
+{"id":"bf12","title":"伯克希尔致股东信 · 1988","en":"Berkshire Hathaway 1988","why":"观察可口可乐进入持仓后的投资组合","topic":"股东信","p":0,"year":1988,"url":"https://www.berkshirehathaway.com/letters/1988.html","extra":[],"words":11268},
+{"id":"bf13","title":"伯克希尔致股东信 · 1989","en":"Berkshire Hathaway 1989","why":"读收购错误与廉价企业的教训","topic":"股东信","p":0,"year":1989,"url":"https://www.berkshirehathaway.com/letters/1989.html","extra":[],"words":13734},
+{"id":"bf14","title":"伯克希尔致股东信 · 1990","en":"Berkshire Hathaway 1990","why":"比较富国银行的市场价格和当时的担忧","topic":"股东信","p":0,"year":1990,"url":"https://www.berkshirehathaway.com/letters/1990.html","extra":[],"words":14540},
+{"id":"bf15","title":"伯克希尔致股东信 · 1991","en":"Berkshire Hathaway 1991","why":"辨认特许经营权和普通生意的区别","topic":"股东信","p":0,"year":1991,"url":"https://www.berkshirehathaway.com/letters/1991.html","extra":[],"words":8342},
+{"id":"bf16","title":"伯克希尔致股东信 · 1992","en":"Berkshire Hathaway 1992","why":"对照价值与成长两种常见标签","topic":"股东信","p":0,"year":1992,"url":"https://www.berkshirehathaway.com/letters/1992.html","extra":[],"words":10391},
+{"id":"bf17","title":"伯克希尔致股东信 · 1993","en":"Berkshire Hathaway 1993","why":"从长期股权投资理解集中与分散","topic":"股东信","p":0,"year":1993,"url":"https://www.berkshirehathaway.com/letters/1993.html","extra":[],"words":10310},
+{"id":"bf18","title":"伯克希尔致股东信 · 1994","en":"Berkshire Hathaway 1994","why":"看看利率变化如何影响企业估值","topic":"股东信","p":0,"year":1994,"url":"https://www.berkshirehathaway.com/letters/1994.html","extra":[],"words":8821},
+{"id":"bf19","title":"伯克希尔致股东信 · 1995","en":"Berkshire Hathaway 1995","why":"研究全面收购盖可保险的逻辑","topic":"股东信","p":0,"year":1995,"url":"https://www.berkshirehathaway.com/letters/1995.html","extra":[],"words":11171},
+{"id":"bf20","title":"伯克希尔致股东信 · 1996","en":"Berkshire Hathaway 1996","why":"理解能力圈如何缩小研究范围","topic":"股东信","p":0,"year":1996,"url":"https://www.berkshirehathaway.com/letters/1996.html","extra":[],"words":10917},
+{"id":"bf21","title":"伯克希尔致股东信 · 1997","en":"Berkshire Hathaway 1997","why":"用买汉堡的例子理解低价对净买入者的意义","topic":"股东信","p":0,"year":1997,"url":"https://www.berkshirehathaway.com/letters/1997.html","extra":[],"words":10894},
+{"id":"bf22","title":"伯克希尔致股东信 · 1998","en":"Berkshire Hathaway 1998","why":"观察通用再保险加入后的业务结构","topic":"股东信","p":0,"year":1998,"url":"https://www.berkshirehathaway.com/letters/1998pdf.pdf","extra":[],"words":10782},
+{"id":"bf23","title":"伯克希尔致股东信 · 1999","en":"Berkshire Hathaway 1999","why":"复盘科技股热潮中相对表现落后的解释","topic":"股东信","p":0,"year":1999,"url":"https://www.berkshirehathaway.com/letters/final1999pdf.pdf","extra":[],"words":11704},
+{"id":"bf24","title":"伯克希尔致股东信 · 2000","en":"Berkshire Hathaway 2000","why":"观察传统行业收购与新经济热潮的反差","topic":"股东信","p":0,"year":2000,"url":"https://www.berkshirehathaway.com/letters/2000pdf.pdf","extra":[],"words":12579},
+{"id":"bf25","title":"伯克希尔致股东信 · 2001","en":"Berkshire Hathaway 2001","why":"从巨灾损失复盘保险风险边界","topic":"股东信","p":0,"year":2001,"url":"https://www.berkshirehathaway.com/letters/2001pdf.pdf","extra":[],"words":11553},
+{"id":"bf26","title":"伯克希尔致股东信 · 2002","en":"Berkshire Hathaway 2002","why":"检查衍生品合约的对手方风险","topic":"股东信","p":0,"year":2002,"url":"https://www.berkshirehathaway.com/letters/2002pdf.pdf","extra":[],"words":13770},
+{"id":"bf27","title":"伯克希尔致股东信 · 2003","en":"Berkshire Hathaway 2003","why":"理解外汇敞口与贸易不平衡的关系","topic":"股东信","p":0,"year":2003,"url":"https://www.berkshirehathaway.com/letters/2003ltr.pdf","extra":[],"words":12197},
+{"id":"bf28","title":"伯克希尔致股东信 · 2004","en":"Berkshire Hathaway 2004","why":"对照承保利润和浮存金成本","topic":"股东信","p":0,"year":2004,"url":"https://www.berkshirehathaway.com/letters/2004ltr.pdf","extra":[],"words":13467},
+{"id":"bf29","title":"伯克希尔致股东信 · 2005","en":"Berkshire Hathaway 2005","why":"从飓风损失理解巨灾保险定价","topic":"股东信","p":0,"year":2005,"url":"https://www.berkshirehathaway.com/letters/2005ltr.pdf","extra":[],"words":12295},
+{"id":"bf30","title":"伯克希尔致股东信 · 2006","en":"Berkshire Hathaway 2006","why":"观察管理层接班与投资权责安排","topic":"股东信","p":0,"year":2006,"url":"https://www.berkshirehathaway.com/letters/2006ltr.pdf","extra":[],"words":13354},
+{"id":"bf31","title":"伯克希尔致股东信 · 2007","en":"Berkshire Hathaway 2007","why":"用好生意、一般生意和差生意比较资本需求","topic":"股东信","p":0,"year":2007,"url":"https://www.berkshirehathaway.com/letters/2007ltr.pdf","extra":[],"words":11180},
+{"id":"bf32","title":"伯克希尔致股东信 · 2008","en":"Berkshire Hathaway 2008","why":"复盘金融危机里的流动性与犯错成本","topic":"股东信","p":0,"year":2008,"url":"https://www.berkshirehathaway.com/letters/2008ltr.pdf","extra":[],"words":12456},
+{"id":"bf33","title":"伯克希尔致股东信 · 2009","en":"Berkshire Hathaway 2009","why":"理解铁路收购为什么需要长期资本","topic":"股东信","p":0,"year":2009,"url":"https://www.berkshirehathaway.com/letters/2009ltr.pdf","extra":[],"words":10643},
+{"id":"bf34","title":"伯克希尔致股东信 · 2010","en":"Berkshire Hathaway 2010","why":"观察铁路与公用事业的再投资需求","topic":"股东信","p":0,"year":2010,"url":"https://www.berkshirehathaway.com/letters/2010ltr.pdf","extra":[],"words":13937},
+{"id":"bf35","title":"伯克希尔致股东信 · 2011","en":"Berkshire Hathaway 2011","why":"用生产性资产和黄金对比不同的回报来源","topic":"股东信","p":0,"year":2011,"url":"https://www.berkshirehathaway.com/letters/2011ltr.pdf","extra":[],"words":13143},
+{"id":"bf36","title":"伯克希尔致股东信 · 2012","en":"Berkshire Hathaway 2012","why":"复算留存收益和分红对股东的影响","topic":"股东信","p":0,"year":2012,"url":"https://www.berkshirehathaway.com/letters/2012ltr.pdf","extra":[],"note":"公司应该分红还是留存利润？从股东视角比较几种分配现金的方式。","words":13145},
+{"id":"bf38","title":"伯克希尔致股东信 · 2014","en":"Berkshire Hathaway 2014","why":"从五十年回顾识别早年收购中的错误","topic":"股东信","p":0,"year":2014,"url":"https://www.berkshirehathaway.com/letters/2014ltr.pdf","extra":[],"note":"回顾五十年的收购决策，从纺织业务的失误读起，再看伯克希尔如何改变方向。","words":22442},
+{"id":"bf39","title":"伯克希尔致股东信 · 2015","en":"Berkshire Hathaway 2015","why":"拆解大型工业收购的资本需求","topic":"股东信","p":0,"year":2015,"url":"https://www.berkshirehathaway.com/letters/2015ltr.pdf","extra":[],"words":15757},
+{"id":"bf40","title":"伯克希尔致股东信 · 2016","en":"Berkshire Hathaway 2016","why":"从十年赌约看投资费用的累积影响","topic":"股东信","p":0,"year":2016,"url":"https://www.berkshirehathaway.com/letters/2016ltr.pdf","extra":[],"words":14924},
+{"id":"bf41","title":"伯克希尔致股东信 · 2017","en":"Berkshire Hathaway 2017","why":"观察税制变化如何影响账面利润","topic":"股东信","p":0,"year":2017,"url":"https://www.berkshirehathaway.com/letters/2017ltr.pdf","extra":[],"words":8305},
+{"id":"bf42","title":"伯克希尔致股东信 · 2018","en":"Berkshire Hathaway 2018","why":"理解会计规则怎样放大年度利润波动","topic":"股东信","p":0,"year":2018,"url":"https://www.berkshirehathaway.com/letters/2018ltr.pdf","extra":[],"words":6780},
+{"id":"bf43","title":"伯克希尔致股东信 · 2019","en":"Berkshire Hathaway 2019","why":"区分营运收益与股票价格变化","topic":"股东信","p":0,"year":2019,"url":"https://www.berkshirehathaway.com/letters/2019ltr.pdf","extra":[],"words":6767},
+{"id":"bf44","title":"伯克希尔致股东信 · 2020","en":"Berkshire Hathaway 2020","why":"分析回购怎样改变每股持有的资产","topic":"股东信","p":0,"year":2020,"url":"https://www.berkshirehathaway.com/letters/2020ltr.pdf","extra":[],"words":6708},
+{"id":"bf45","title":"伯克希尔致股东信 · 2021","en":"Berkshire Hathaway 2021","why":"观察几项核心业务各自如何创造价值","topic":"股东信","p":0,"year":2021,"url":"https://www.berkshirehathaway.com/letters/2021ltr.pdf","extra":[],"words":4761},
+{"id":"bf46","title":"伯克希尔致股东信 · 2022","en":"Berkshire Hathaway 2022","why":"估算少数成功决策对长期结果的贡献","topic":"股东信","p":0,"year":2022,"url":"https://www.berkshirehathaway.com/letters/2022ltr.pdf","extra":[],"words":3305},
+{"id":"bf47","title":"伯克希尔致股东信 · 2023","en":"Berkshire Hathaway 2023","why":"从芒格对公司的影响看合伙关系","topic":"股东信","p":0,"year":2023,"url":"https://www.berkshirehathaway.com/letters/2023ltr.pdf","extra":[],"words":6390},
+{"id":"best2","title":"通往业绩之路","en":"The Route to Performance","why":"比较稳定回报与大起大落的复利结果","topic":"价值","p":2,"year":1990,"url":"https://www.oaktreecapital.com/docs/default-source/memos/1990-10-12-the-route-to-performance.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":1069},
+{"id":"best3","title":"第一季度业绩","en":"First Quarter Performance","why":"复盘极度悲观后的市场修复","topic":"价值","p":2,"year":1991,"url":"https://www.oaktreecapital.com/docs/default-source/memos/1991-04-11-first-quarter-client-performance.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":832},
+{"id":"best4","title":"投资这场游戏","en":"How the Game Should Be Played","why":"比较主动进攻和减少失误的长期效果","topic":"价值","p":2,"year":1995,"url":"https://www.oaktreecapital.com/docs/default-source/memos/1995-05-26-how-the-game-should-be-played.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":1111},
+{"id":"best5","title":"互联网泡沫","en":"bubble.com","why":"回到当年检验网络公司的估值假设","topic":"宏观","p":2,"year":2000,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2000-01-02-bubble.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6158},
+{"id":"best6","title":"超额收益从何而来","en":"What’s It All About, Alpha?","why":"拆分市场上涨和管理人的真实贡献","topic":"价值","p":2,"year":2001,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2001-07-11-whats-it-all-about-alpha.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4760},
+{"id":"best8","title":"现实主义者的信条","en":"The Realist’s Creed","why":"检查自己的回报要求是否符合市场条件","topic":"价值","p":2,"year":2002,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2002-05-31-the-realists-creed.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5641},
+{"id":"best9","title":"回报从哪里来","en":"Returns and How They Get That Way","why":"追踪买入价格与未来回报的关系","topic":"价值","p":2,"year":2002,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2002-11-11-returns-and-how-they-get-that-way.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6323},
+{"id":"best10","title":"你的投资计划是什么","en":"What’s Your Game Plan?","why":"提前写下在不同环境下愿意承担的风险","topic":"价值","p":2,"year":2003,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2003-09-05-whats-your-game-plan.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":3557},
+{"id":"best11","title":"我们和他们","en":"Us and Them","why":"对照依靠预测和承认未知的两种策略","topic":"价值","p":2,"year":2004,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2004-05-07-us-and-them.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4097},
+{"id":"best12","title":"对冲基金的警示","en":"Hedge Funds: A Case for Caution","why":"区分策略名称与实际风险敞口","topic":"风险","p":2,"year":2004,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2004-10-06-hedge-funds-a-case-for-caution.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6369},
+{"id":"best13","title":"风险","en":"Risk","why":"思考账面波动之外的永久损失","topic":"风险","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-01-19-risk.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5731},
+{"id":"best14","title":"敢于卓越","en":"Dare to Be Great","why":"衡量偏离共识需要承担的代价","topic":"价值","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-09-07-dare-to-be-great.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6214},
+{"id":"best15","title":"新范式","en":"The New Paradigm","why":"检查资产管理规模扩大后的激励变化","topic":"价值","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-10-19-the-new-paradigm.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6231},
+{"id":"best16","title":"苋菜与基金危机","en":"Pigweed","why":"从 Amaranth 的失败分析集中押注","topic":"风险","p":2,"year":2006,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2006-12-07-pigweed.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":7171},
+{"id":"best17","title":"逐底竞争","en":"The Race to the Bottom","why":"观察争抢放贷机会怎样削弱合同保护","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-02-14-the-race-to-the-bottom.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4723},
+{"id":"best18","title":"一切都好吗","en":"It’s All Good","why":"重温信贷危机前夕的乐观预期","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-07-16-its-all-good.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":7351},
+{"id":"best19","title":"真的一切都好吗","en":"It’s All Good… Really?","why":"与两周前的备忘录对比情绪变化","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-07-30-its-all-good-really.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4067},
+{"id":"best20","title":"现在全坏了吗","en":"Now It’s All Bad?","why":"复盘市场共识转向悲观的速度","topic":"价值","p":2,"year":2007,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2007-09-10-now-its-all-bad.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6758},
+{"id":"best21","title":"悲观的限度","en":"The Limits to Negativism","why":"区分严峻现实和价格隐含的更坏情境","topic":"价值","p":2,"year":2008,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2008-10-15-the-limits-to-negativism.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4147},
+{"id":"best23","title":"闪亮的黄金","en":"All That Glitters","why":"梳理缺乏现金流的资产如何讨论价值","topic":"价值","p":2,"year":2010,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2010-12-17-all-that-glitters.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5337},
+{"id":"best24","title":"似曾相识","en":"Déjà Vu All Over Again","why":"找出不同市场狂热中重复出现的行为","topic":"价值","p":2,"year":2012,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2012-03-19-d%C3%A9j%C3%A0-vu-all-over-again.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5565},
+{"id":"best25","title":"错价的另一面","en":"It’s All a Big Mistake","why":"尝试解释卖方为什么愿意接受低价","topic":"价值","p":2,"year":2012,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2012-06-20-its-all-a-big-mistake.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4671},
+{"id":"best26","title":"股票的前景","en":"The Outlook for Equities","why":"把市场展望和起始估值放在一起读","topic":"价值","p":2,"year":2013,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2013-03-13-the-outlook-for-equities.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5550},
+{"id":"best27","title":"好运的作用","en":"Getting Lucky","why":"检查漂亮的历史业绩中有多少偶然性","topic":"价值","p":2,"year":2014,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2014-01-16-getting-lucky.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":7300},
+{"id":"best28","title":"再谈敢于卓越","en":"Dare to Be Great II","why":"判断逆向选择是否有充分依据","topic":"价值","p":2,"year":2014,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2014-04-08-dare-to-be-great-ii.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4806},
+{"id":"best29","title":"再议风险","en":"Risk Revisited Again","why":"讨论风险为何难以用单一数字描述","topic":"风险","p":2,"year":2015,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2015-06-08-risk-revisited-again.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":12606},
+{"id":"best30","title":"投资并不容易","en":"It’s Not Easy","why":"列出取得超额收益所需的判断条件","topic":"价值","p":2,"year":2015,"url":"https://www.oaktreecapital.com/docs/default-source/memos/2015-09-09-its-not-easy.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":8176},
+{"id":"best31","title":"市场心理诊室","en":"On the Couch","why":"从价格变动中识别情绪反馈","topic":"宏观","p":2,"year":2016,"url":"https://www.oaktreecapital.com/docs/default-source/memos/on-the-couch.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":8672},
+{"id":"best32","title":"市场知道什么","en":"What Does the Market Know?","why":"分析什么时候应该质疑价格信号","topic":"宏观","p":2,"year":2016,"url":"https://www.oaktreecapital.com/docs/default-source/memos/what-does-the-market-know.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":4595},
+{"id":"best33","title":"这次不一样","en":"This Time It’s Different","why":"检验支持高估值的理由是否真的新颖","topic":"价值","p":2,"year":2019,"url":"https://www.oaktreecapital.com/docs/default-source/memos/this-time-its-different.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6966},
+{"id":"best34","title":"决策如下注","en":"You Bet!","why":"区分好决策和碰巧出现的好结果","topic":"价值","p":2,"year":2020,"url":"https://www.oaktreecapital.com/docs/default-source/memos/you-bet.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":7869},
+{"id":"best35","title":"不确定性","en":"Uncertainty","why":"从疫情初期的视角划清知识边界","topic":"风险","p":2,"year":2020,"url":"https://www.oaktreecapital.com/docs/default-source/memos/uncertainty.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6051},
+{"id":"best36","title":"再谈不确定性","en":"Uncertainty II","why":"对照两篇疫情备忘录检查判断如何更新","topic":"风险","p":2,"year":2020,"url":"https://www.oaktreecapital.com/docs/default-source/memos/uncertainty-ii.pdf","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":3230},
+{"id":"oak2","title":"外行看人工智能","en":"A Layman Thinks About AI","why":"区分技术能做到什么和投资者能得到什么","topic":"价值","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/a-layman-thinks-about-ai","extra":[],"words":5937},
+{"id":"oak3","title":"经济规律会失效吗（三）","en":"Shall We Repeal the Laws of Economics – Part III","why":"回顾哪些经济约束仍会影响定价","topic":"宏观","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/shall-we-repeal-the-laws-of-economics---part-iii","extra":[],"words":3836},
+{"id":"oak4","title":"私人信贷怎么了","en":"What’s Going on in Private Credit?","why":"检查不常报价的资产如何暴露信用风险","topic":"风险","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/whats-going-on-in-private-credit","extra":[],"words":6222},
+{"id":"oak5","title":"人工智能加速前行","en":"AI Hurtles Ahead","why":"拆解资本投入和商业兑现的时间差","topic":"价值","p":2,"year":2026,"url":"https://www.oaktreecapital.com/insights/memo/ai-hurtles-ahead","extra":[],"words":6528},
+{"id":"oak6","title":"这是泡沫吗？","en":"Is It a Bubble?","why":"比较技术普及与资产定价的不同节奏","topic":"宏观","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/is-it-a-bubble","extra":[],"note":"一项技术可能改变世界，同时也可能被定价过高。马克斯用历史案例讨论 AI 热潮。","words":9362},
+{"id":"oak7","title":"煤矿里的警报","en":"Cockroaches in the Coal Mine","why":"分析个别信用事件何时值得警惕","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/cockroaches-in-the-coal-mine","extra":[],"words":3506},
+{"id":"oak8","title":"打开引擎盖","en":"A Look Under the Hood","why":"练习穿透表面数字检查底层假设","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/a-look-under-the-hood","extra":[],"words":4246},
+{"id":"oak10","title":"价值的计算","en":"The Calculus of Value","why":"拆分未来现金流与折现率对价格的影响","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/the-calculus-of-value","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5942},
+{"id":"oak11","title":"再论经济规律","en":"More on Repealing the Laws of Economics","why":"比较短期政策与长期市场力量的作用","topic":"宏观","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/more-on-repealing-the-laws-of-economics","extra":[],"words":5342},
+{"id":"oak12","title":"依然无人知晓","en":"Nobody Knows (Yet Again)","why":"回看突发事件发生时预测的局限","topic":"价值","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/nobody-knows-yet-again","extra":[],"words":5178},
+{"id":"oak13","title":"谈谈信贷","en":"Gimme Credit","why":"从债权人角度衡量上行空间和违约损失","topic":"风险","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/gimme-credit","extra":[],"words":4037},
+{"id":"oak14","title":"观察泡沫","en":"On Bubble Watch","why":"用情绪和估值两条线评估市场热度","topic":"宏观","p":2,"year":2025,"url":"https://www.oaktreecapital.com/insights/memo/on-bubble-watch","extra":[],"words":4952},
+{"id":"oak15","title":"资产配置随想","en":"Ruminating on Asset Allocation","why":"理解债权和股权在组合中承担的不同任务","topic":"价值","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/ruminating-on-asset-allocation","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":3571},
+{"id":"oak16","title":"经济规律会失效吗","en":"Shall We Repeal the Laws of Economics?","why":"检查政策能在多大程度上改变供需","topic":"宏观","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/shall-we-repeal-the-laws-of-economics","extra":[],"words":7640},
+{"id":"oak17","title":"市场先生算错了","en":"Mr. Market Miscalculates","why":"寻找市场预期与现实偏离的条件","topic":"宏观","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/mr-market-miscalculates","extra":[],"words":3539},
+{"id":"oak18","title":"确定性的陷阱","en":"The Folly of Certainty","why":"为最有把握的判断写一个反例","topic":"价值","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/the-folly-of-certainty","extra":[],"words":2645},
+{"id":"oak19","title":"债务的影响","en":"The Impact of Debt","why":"对比同一资产在不同负债率下的损失","topic":"风险","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/the-impact-of-debt","extra":[],"words":2249},
+{"id":"oak21","title":"宽松的钱","en":"Easy Money","why":"回顾低融资成本怎样改变投资纪律","topic":"价值","p":2,"year":2024,"url":"https://www.oaktreecapital.com/insights/memo/easy-money","extra":[],"words":7986},
+{"id":"oak22","title":"再谈时代变了","en":"Further Thoughts on Sea Change","why":"与首篇对读，检查利率判断的变化","topic":"价值","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/further-thoughts-on-sea-change","extra":[],"words":4774},
+{"id":"oak23","title":"少犯错还是多选赢家","en":"Fewer Losers, or More Winners?","why":"比较债券与股票需要的不同选取方法","topic":"价值","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/fewer-losers-or-more-winners","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":5190},
+{"id":"oak24","title":"测量市场温度","en":"Taking the Temperature","why":"寻找能观察的情绪信号","topic":"宏观","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/taking-the-temperature","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":7161},
+{"id":"oak25","title":"硅谷银行的教训","en":"Lessons from Silicon Valley Bank","why":"分析期限错配与提款压力如何相互作用","topic":"价值","p":2,"year":2023,"url":"https://www.oaktreecapital.com/insights/memo/lessons-from-silicon-valley-bank","extra":[],"words":6227},
+{"id":"oak27","title":"真正重要的事","en":"What Really Matters?","why":"从每日资讯中挑出能影响长期价值的变量","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/what-really-matters","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":7514},
+{"id":"oak28","title":"知识的幻觉","en":"The Illusion of Knowledge","why":"列出一次宏观预测中最脆弱的假设","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/the-illusion-of-knowledge","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"note":"预测宏观经济之前，先问问自己，哪些信息能够转化为判断优势？","words":7502},
+{"id":"oak29","title":"我有不同看法","en":"I Beg to Differ","why":"判断非共识观点是否带来信息优势","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/i-beg-to-differ","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":6581},
+{"id":"oak30","title":"在潘缪尔庄园的对话","en":"Conversation at Panmure House","why":"把经济学原理放回现实市场检验","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/conversation-at-panmure-house","extra":[],"words":7749},
+{"id":"oak31","title":"牛市的韵脚","en":"Bull Market Rhymes","why":"比较不同年份牛市叙事的共同特征","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/bull-market-rhymes","extra":[],"words":5969},
+{"id":"oak32","title":"国际关系的钟摆","en":"The Pendulum in International Affairs","why":"讨论全球分工的效率与韧性","topic":"宏观","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/the-pendulum-in-international-affairs","extra":[],"words":3733},
+{"id":"oak33","title":"何时卖出","en":"Selling Out","why":"区分价格上涨与投资依据失效","topic":"价值","p":2,"year":2022,"url":"https://www.oaktreecapital.com/insights/memo/selling-out","extra":[],"words":5042},
+{"id":"oak34","title":"变化之风","en":"The Winds of Change","why":"回看行业变化下投资框架如何调整","topic":"价值","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/the-winds-of-change","extra":[],"words":8863},
+{"id":"oak35","title":"怎样看宏观","en":"Thinking About Macro","why":"评估预测经济数据对个股研究的实际帮助","topic":"宏观","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/thinking-about-macro","extra":[],"words":7352},
+{"id":"oak36","title":"回望二〇二〇","en":"2020 in Review","why":"复盘市场和现实经济的不同步","topic":"价值","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/2020-in-review","extra":[],"words":4449},
+{"id":"oak37","title":"价值的新视角","en":"Something of Value","why":"重估无形资产与长期成长的关系","topic":"价值","p":2,"year":2021,"url":"https://www.oaktreecapital.com/insights/memo/something-of-value","extra":[[2,"The Best of … · 2025","https://www.oaktreecapital.com/insights/memo/the-best-of",3]],"words":10614},
+{"id":"oak38","title":"逐渐清晰","en":"Coming into Focus","why":"回到疫情初期分析可见信息如何增加","topic":"价值","p":2,"year":2020,"url":"https://www.oaktreecapital.com/insights/memo/coming-into-focus","extra":[],"words":8673},
+{"id":"pg5","title":"如何浪费时间与金钱","en":"How to Lose Time and Money","why":"把财富损耗和注意力损耗放在一起衡量","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/selfindulgence.html","extra":[[4,"Essays · 作者导读","https://www.paulgraham.com/articles.html",3]],"words":680},
+{"id":"pg18","title":"创始人模式","en":"Founder Mode","why":"讨论企业扩张后创始人该保留哪些决策权","topic":"创业","p":4,"year":2024,"url":"https://www.paulgraham.com/foundermode.html","extra":[],"words":1233},
+{"id":"pg40","title":"今天的人如何致富","en":"How People Get Rich Now","why":"比较不同年代富豪的财富来源","topic":"创业","p":4,"year":2021,"url":"https://www.paulgraham.com/richnow.html","extra":[],"words":2479},
+{"id":"pg49","title":"财富税模型","en":"Modeling a Wealth Tax","why":"试算持续征收对长期持股比例的影响","topic":"创业","p":4,"year":2020,"url":"https://www.paulgraham.com/wtax.html","extra":[],"words":393},
+{"id":"pg64","title":"创业城市的形成","en":"How to Make Pittsburgh a Startup Hub","why":"辨认人才聚集和融资环境的相互作用","topic":"创业","p":4,"year":2016,"url":"https://www.paulgraham.com/pgh.html","extra":[],"words":2618},
+{"id":"pg66","title":"经济不平等","en":"Economic Inequality","why":"区分创造新财富与重新分配财富","topic":"创业","p":4,"year":2016,"url":"https://www.paulgraham.com/ineq.html","extra":[],"words":3399},
+{"id":"pg72","title":"善意与创业","en":"Why It's Safe for Founders to Be Nice","why":"观察长期合作如何影响创业者的声誉","topic":"创业","p":4,"year":2015,"url":"https://www.paulgraham.com/safe.html","extra":[],"words":773},
+{"id":"pg83","title":"创业之前","en":"Before the Startup","why":"识别外界对创业过程的常见误解","topic":"创业","p":4,"year":2014,"url":"https://www.paulgraham.com/before.html","extra":[],"words":4569},
+{"id":"pg84","title":"怎样融资","en":"How to Raise Money","why":"从创始人视角还原一轮融资的节奏","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/fr.html","extra":[],"words":10570},
+{"id":"pg86","title":"如何说服投资人","en":"How to Convince Investors","why":"把演示中的故事和可核验的事实分开","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/convince.html","extra":[],"words":3649},
+{"id":"pg88","title":"创业投资趋势","en":"Startup Investing Trends","why":"回顾早期融资成本变化的影响","topic":"创业","p":4,"year":2013,"url":"https://www.paulgraham.com/invtrend.html","extra":[],"words":2915},
+{"id":"pg89","title":"怎样发现创业点子","en":"How to Get Startup Ideas","why":"从真实痛点检查一项产品需求","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/startupideas.html","extra":[],"words":7173},
+{"id":"pg97","title":"雄心勃勃的创业点子","en":"Frighteningly Ambitious Startup Ideas","why":"对照今天的市场回看早年的大胆设想","topic":"创业","p":4,"year":2012,"url":"https://www.paulgraham.com/ambitious.html","extra":[],"words":3754},
+{"id":"pg101","title":"创业中心为何有效","en":"Why Startup Hubs Work","why":"思考交流密度如何改变创业成功机会","topic":"创业","p":4,"year":2011,"url":"https://www.paulgraham.com/hubs.html","extra":[],"words":1801},
+{"id":"pg104","title":"创始人的控制权","en":"Founder Control","why":"拆分股权比例和董事会决策权","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/control.html","extra":[],"words":779},
+{"id":"pg106","title":"我们如何挑选创始人","en":"What We Look for in Founders","why":"从早期投资者角度了解团队评估","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/founders.html","extra":[],"words":799},
+{"id":"pg107","title":"新的融资格局","en":"The New Funding Landscape","why":"观察天使投资与机构资本的边界变化","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/superangels.html","extra":[],"words":3551},
+{"id":"pg109","title":"更灵活的融资","en":"High Resolution Fundraising","why":"分析按不同条件逐笔融资的影响","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/hiresfund.html","extra":[],"words":714},
+{"id":"pg111","title":"创业融资的未来","en":"The Future of Startup Funding","why":"检查当年的预测有哪些得到印证","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/future.html","extra":[],"words":3843},
+{"id":"pg114","title":"自然产生的创业想法","en":"Organic Startup Ideas","why":"辨认自用工具成为产品的条件","topic":"创业","p":4,"year":2010,"url":"https://www.paulgraham.com/organic.html","extra":[],"words":996},
+{"id":"pg116","title":"创业的真实面貌","en":"What Startups Are Really Like","why":"对比创始人预想与实际遇到的问题","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/really.html","extra":[],"words":5052},
+{"id":"pg123","title":"拉面盈利","en":"Ramen Profitable","why":"计算团队只覆盖基本开支时的生存期","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/ramenprofitable.html","extra":[],"words":1822},
+{"id":"pg130","title":"如何做天使投资人","en":"How to Be an Angel Investor","why":"理解小额早期投资面对的信息缺口","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/angelinvesting.html","extra":[],"words":3909},
+{"id":"pg134","title":"十三句话谈创业","en":"Startups in 13 Sentences","why":"提取评估初创团队时最值得追问的问题","topic":"创业","p":4,"year":2009,"url":"https://www.paulgraham.com/13sentences.html","extra":[],"words":1304},
+{"id":"pg140","title":"低迷时期创业","en":"Why to Start a Startup in a Bad Economy","why":"比较衰退期的人才成本和需求风险","topic":"创业","p":4,"year":2008,"url":"https://www.paulgraham.com/badeconomy.html","extra":[],"words":1120},
+{"id":"pg141","title":"融资生存指南","en":"A Fundraising Survival Guide","why":"理解现金压力怎样影响谈判地位","topic":"创业","p":4,"year":2008,"url":"https://www.paulgraham.com/fundraising.html","extra":[],"words":4799},
+{"id":"pg161","title":"股权方程式","en":"The Equity Equation","why":"估算出让股份后企业价值需要提高多少","topic":"创业","p":4,"year":2007,"url":"https://www.paulgraham.com/equity.html","extra":[],"words":1071},
+{"id":"pg163","title":"创业者眼中的投资人","en":"The Hacker's Guide to Investors","why":"观察不同资金提供者的行为差异","topic":"创业","p":4,"year":2007,"url":"https://www.paulgraham.com/guidetoinvestors.html","extra":[],"words":6191},
+{"id":"pg170","title":"创业失败的十八个原因","en":"The 18 Mistakes That Kill Startups","why":"把常见失误变成项目尽调清单","topic":"创业","p":4,"year":2006,"url":"https://www.paulgraham.com/startupmistakes.html","extra":[],"words":5552},
+{"id":"pg172","title":"怎样向投资人展示","en":"How to Present to Investors","why":"练习把复杂生意压缩成清楚的演示","topic":"创业","p":4,"year":2006,"url":"https://www.paulgraham.com/investors.html","extra":[],"words":2823},
+{"id":"pg178","title":"创业最难学的教训","en":"The Hardest Lessons for Startups to Learn","why":"看看经营现场为什么会推翻直觉","topic":"创业","p":4,"year":2006,"url":"https://www.paulgraham.com/startuplessons.html","extra":[],"words":4810},
+{"id":"pg186","title":"创业公司怎样筹资","en":"How to Fund a Startup","why":"从早期融资实例理解股权稀释","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/startupfunding.html","extra":[],"words":8864},
+{"id":"pg187","title":"风险资本的挤压","en":"The Venture Capital Squeeze","why":"讨论基金规模与创业资金需求的矛盾","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/vcsqueeze.html","extra":[],"words":1574},
+{"id":"pg190","title":"不平等与风险","en":"Inequality and Risk","why":"检查风险承担与回报差异的联系","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/inequality.html","extra":[],"words":2814},
+{"id":"pg200","title":"怎样创办公司","en":"How to Start a Startup","why":"按产品、团队与开支拆解初创企业","topic":"创业","p":4,"year":2005,"url":"https://www.paulgraham.com/start.html","extra":[],"words":9713},
+{"id":"pg206","title":"泡沫看对了什么","en":"What the Bubble Got Right","why":"把互联网泡沫中的技术判断和价格判断分开","topic":"创业","p":4,"year":2004,"url":"https://www.paulgraham.com/bubble.html","extra":[],"words":3704},
+{"id":"pg211","title":"如何创造财富","en":"How to Make Wealth","why":"理解小团队怎样放大个人贡献","topic":"创业","p":4,"year":2004,"url":"https://www.paulgraham.com/wealth.html","extra":[],"note":"格雷厄姆从创业者的角度拆解财富创造，以及小团队为何能放大个人贡献。","words":8913},
+{"id":"mo7","title":"长期的钱","en":"Long-Term Money","why":"讨论投资期限如何改变对短期噪音的反应","topic":"心理","p":3,"year":2026,"url":"https://collabfund.com/blog/long-term-money/","extra":[],"words":954},
+{"id":"mo17","title":"关税、经济史与下跌","en":"My Thoughts on Tariffs, Economic History, and the Market Decline","why":"借历史比较检查对市场下跌的第一反应","topic":"宏观","p":3,"year":2025,"url":"https://collabfund.com/blog/my-thoughts-on-tariffs-economic-history-and-the-market-decline/","extra":[],"words":5195},
+{"id":"mo18","title":"漂亮建议与实用建议","en":"Beautiful vs. Practical Advice","why":"分辨理论上正确和现实中能坚持的做法","topic":"心理","p":3,"year":2025,"url":"https://collabfund.com/blog/beautiful-vs-practical-advice/","extra":[],"words":819},
+{"id":"mo19","title":"真正的独立","en":"Pure Independence","why":"把自由时间也纳入财富的衡量","topic":"心理","p":3,"year":2025,"url":"https://collabfund.com/blog/pure-independence/","extra":[],"words":2372},
+{"id":"mo20","title":"最低限度的压力","en":"Minimum Levels of Stress","why":"思考压力何时改善判断又何时妨碍判断","topic":"心理","p":3,"year":2025,"url":"https://collabfund.com/blog/minimum-levels-of-stress/","extra":[],"words":650},
+{"id":"mo22","title":"怀旧的偏差","en":"A Message From the Past (Thoughts on Nostalgia)","why":"比较回忆中的经济环境和当时的真实难题","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/a-message-from-the-past-thoughts-on-nostalgia/","extra":[],"words":1406},
+{"id":"mo25","title":"累积性与周期性知识","en":"Cumulative vs. Cyclical Knowledge","why":"识别哪些投资教训需要每一代人重新学习","topic":"宏观","p":3,"year":2024,"url":"https://collabfund.com/blog/cumulative-vs-cyclical-knowledge/","extra":[],"words":1182},
+{"id":"mo29","title":"被低估的能力","en":"Useful and Overlooked Skills","why":"重新审视研究工作里容易被忽视的习惯","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/useful-and-overlooked-skills/","extra":[],"words":921},
+{"id":"mo31","title":"如何看待债务","en":"How I Think About Debt","why":"把还款计划放到收入中断的情境中检查","topic":"风险","p":3,"year":2024,"url":"https://collabfund.com/blog/how-i-think-about-debt/","extra":[],"words":517},
+{"id":"mo32","title":"运气还是可复制的能力","en":"Lucky vs. Repeatable","why":"判断哪些成功经验可以迁移到下一次决策","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/lucky-vs-repeatable/","extra":[],"words":693},
+{"id":"mo34","title":"聪明人的盲点","en":"The Dumber Side of Smart People","why":"观察知识优势怎样转化为过度自信","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/the-dumber-side-of-smart-people/","extra":[],"words":1222},
+{"id":"mo35","title":"花钱的几个想法","en":"A Few Thoughts on Spending Money","why":"比较实际效用与向他人展示财富的动机","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/a-few-thoughts-on-spending-money/","extra":[],"words":768},
+{"id":"mo37","title":"主动与被动学习","en":"Active vs. Passive Learning","why":"想想哪些教训只有亲身经历后才会记住","topic":"心理","p":3,"year":2024,"url":"https://collabfund.com/blog/active-vs-passive-learning/","extra":[],"words":1135},
+{"id":"mo39","title":"长期新闻","en":"Long-Term News","why":"试着找出十年后仍然重要的变化","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/long-term-news/","extra":[],"words":600},
+{"id":"mo40","title":"节俭与独立","en":"Frugal vs. Independent","why":"衡量降低固定开支对选择自由的影响","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/frugal-vs-independent/","extra":[],"words":758},
+{"id":"mo45","title":"致富的几条规律","en":"A Few Laws of Getting Rich","why":"提炼不同财富故事中反复出现的因素","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/a-few-laws-of-getting-rich/","extra":[],"words":2448},
+{"id":"mo46","title":"勇敢与鲁莽的一线之隔","en":"The Thin Line Between Bold and Reckless","why":"用失败后的承受能力检验冒险的边界","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/the-thin-line-between-bold-and-reckless/","extra":[],"words":1000},
+{"id":"mo52","title":"如何阅读","en":"How to Read: Lots of Inputs and a Strong Filter","why":"建立广泛输入后筛掉低价值信息的规则","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/how-to-read-lots-of-inputs-and-a-strong-filter/","extra":[],"words":562},
+{"id":"mo53","title":"万物皆有周期","en":"Everything Is Cyclical","why":"找出好结果怎样催生下一轮问题","topic":"宏观","p":3,"year":2023,"url":"https://collabfund.com/blog/everything-is-cyclical/","extra":[],"words":1320},
+{"id":"mo56","title":"信念从何而来","en":"Why You Believe The Things You Do","why":"追问投资立场背后有哪些个人经历","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/why-you-believe-the-things-you-do/","extra":[],"words":1151},
+{"id":"mo57","title":"乐观的复利","en":"Compounding Optimism","why":"比较长期渐进改善与突发坏消息的可见程度","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/compounding-optimism/","extra":[],"words":1103},
+{"id":"mo59","title":"预期债务","en":"Expectations Debt","why":"理解过去的高增长如何抬高未来的门槛","topic":"风险","p":3,"year":2023,"url":"https://collabfund.com/blog/expectations-debt/","extra":[],"words":690},
+{"id":"mo60","title":"财务独立的不同阶段","en":"The Spectrum of Financial Dependence and Independence","why":"把抽象的自由目标拆成现实生活中的选择","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/the-spectrum-of-financial-dependence-and-independence/","extra":[],"words":844},
+{"id":"mo64","title":"思维的流动性","en":"Mental Liquidity","why":"练习在新证据出现后更新旧判断","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/mental-liquidity/","extra":[],"words":879},
+{"id":"mo69","title":"风险与后悔","en":"Risk and Regret","why":"同时衡量行动失败与放弃机会两类遗憾","topic":"风险","p":3,"year":2023,"url":"https://collabfund.com/blog/risk-and-regret/","extra":[],"words":515},
+{"id":"mo71","title":"害怕错过","en":"FOMO: The Worst Financial Trait","why":"复盘追涨冲动是怎样被他人的收益触发的","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/fomo-the-worst-financial-trait/","extra":[],"words":393},
+{"id":"mo72","title":"花钱的艺术与科学","en":"The Art and Science of Spending Money","why":"分清消费带来的短暂兴奋和持续满足","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/the-art-and-science-of-spending-money/","extra":[],"words":3941},
+{"id":"mo73","title":"为乐观寻找依据","en":"Justifying Optimism","why":"讨论长期信心需要什么证据支撑","topic":"心理","p":3,"year":2023,"url":"https://collabfund.com/blog/justifying-optimism/","extra":[],"words":1222},
+{"id":"mo74","title":"竞争优势为何消失","en":"Why Competitive Advantages Die","why":"列出一家领先公司可能自我削弱的方式","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/why-competitive-advantages-die/","extra":[],"words":865},
+{"id":"mo80","title":"预期与现实","en":"Expectations and Reality","why":"检查收益满意度如何受起始目标影响","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/expectations-and-reality/","extra":[],"words":1222},
+{"id":"mo81","title":"近期好书","en":"A Few Good Books","why":"顺着豪瑟尔的读书笔记寻找跨行业案例","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/a-few-good-books-2/","extra":[],"words":347},
+{"id":"mo83","title":"怎样读历史","en":"Engaging With History","why":"练习借鉴历史而不过度类比","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/engaging-with-history/","extra":[],"words":1111},
+{"id":"mo85","title":"足够好","en":"Good Enough","why":"考虑进一步优化收益所付出的额外代价","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/good-enough/","extra":[],"words":869},
+{"id":"mo86","title":"影响世界的三股力量","en":"Three Big Things: The Most Important Forces Shaping the World","why":"把长期结构变化和短期经济消息放在一起看","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/three-big-things-the-most-important-forces-shaping-the-world/","extra":[],"words":4326},
+{"id":"mo97","title":"持续的不确定性","en":"Endless Uncertainty","why":"检验决策是否依赖一个过于精确的未来","topic":"风险","p":3,"year":2022,"url":"https://collabfund.com/blog/endless-uncertainty/","extra":[],"words":756},
+{"id":"mo104","title":"人们怎样思考","en":"How People Think","why":"观察不同经历为什么会产生不同的风险认知","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/think/","extra":[],"words":4240},
+{"id":"mo109","title":"事后回看","en":"After The Fact","why":"试着只用当时的信息重做一次判断","topic":"心理","p":3,"year":2022,"url":"https://collabfund.com/blog/after-the-fact/","extra":[],"words":587},
+{"id":"mo199","title":"投资的规律","en":"The Laws of Investing","why":"从反复出现的人性特点整理复盘问题","topic":"心理","p":3,"year":2019,"url":"https://collabfund.com/blog/the-laws-of-investing/","extra":[],"note":"把注意力放到长期不变的人性上，重新审视耐心、运气和风险之间的关系。","words":4283}]}
 </script>
 <script>
 const $=s=>document.querySelector(s)
@@ -401,12 +458,14 @@ const data=items.map(d=>{
  const label=book?(direct?'原始荐书记录':'二手书单'):(d.extra.length?'作者自选':'作者原文')
  const key=d.id==='b164'?'book:'+d.en:d.en
  const search=[d.title,d.en,d.why,d.note,d.author,d.topic,d.year,...people.flatMap(p=>persons[p].slice(0,2))].join(' ').toLowerCase()
- return {...d,book,key,people,proof,score,search,label,type:book?2:1}
+ const minutes=book?(d.hours+({2:1,4:1,6:1.5,9:2,14:3}[d.hours]||0))*60:Math.ceil(d.words/200)
+ return {...d,minutes,book,key,people,proof,score,search,label,type:book?2:d.p===0?3:1}
 })
 function getSet(key){
  try{return new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{return new Set()}
 }
 const saved=getSet('investor.reads.v1'),read=getSet('investor.read.v1')
+let era=0
 let tab=0,only=false,multi=false,pair=null,directory=false,visible=[],limit=24,last
 function toggle(d,set){
  if(set.has(d.key))set.delete(d.key);else set.add(d.key)
@@ -414,8 +473,12 @@ function toggle(d,set){
  catch{$('#notice').textContent='当前浏览器无法保存，本次修改只在此页有效。'}
  render()
 }
+function duration(d){
+ const t=d.book?({2:'2–4',4:'4–6',6:'6–9',9:'9–13',14:'14+'}[d.hours]+' 小时'):(d.minutes>=60?Math.floor(d.minutes/60)+' 小时 '+(d.minutes%60?d.minutes%60+' 分钟':''):d.minutes+' 分钟')
+ return '<span class="duration" title="'+(d.book?'全书按篇幅估计，版本不一':'约 '+d.words+' 个英文词，按每分钟 200 词估算')+'"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>约 '+t+'</span>'
+}
 function rating(d){
- return '<div class="rating"><span class="stars" aria-hidden="true">'+'★'.repeat(d.score)+'☆'.repeat(5-d.score)+'</span>推荐等级 '+d.score+'/5</div>'
+ return '<div class="rating"><span class="stars" aria-hidden="true">'+'★'.repeat(d.score)+'☆'.repeat(5-d.score)+'</span>推荐等级 '+d.score+'/5'+duration(d)+'</div>'
 }
 function readButton(d){
  const done=read.has(d.key),action=done?'标为未读':'标为已读'
@@ -441,7 +504,7 @@ function show(d){
  <h2>${esc(d.title)}</h2><div class="en">${esc(d.en)}</div><p>${esc(author)}</p>
  <div class="line"><a class="primary" href="${esc(action)}" target="_blank" rel="noopener noreferrer">${d.book?'查找图书':'阅读原文'} ↗</a>${readButton(d)}<button id="add">${saved.has(d.key)?'取消收藏':'加入收藏'}</button></div>
  <h3>推荐理由 · 本站导读</h3><p>${esc(d.why)}。${esc(d.note||'')}</p>
- ${rating(d)}<p>${d.book?d.people.length+' 人书单 · '+d.label+' · 同一人只计一次。二手记录可在来源页检索英文书名。':d.label+' · 署名仅表明作者身份。'}</p>
+ ${rating(d)}<p>${d.book?'全书用时按篇幅预估，随版本变化。':'约 '+d.words+' 个英文词，按每分钟 200 词估算。'}<br>${d.book?d.people.length+' 人书单 · '+d.label+' · 同一人只计一次。二手记录可在来源页检索英文书名。':d.label+' · 署名仅表明作者身份。'}</p>
  <h3>来源与人物</h3>${evidence}`
  $('#detail .read').onclick=()=>{toggle(d,read);show(d)}
  $('#add').onclick=()=>{toggle(d,saved);show(d)}
@@ -452,6 +515,7 @@ const books=p=>data.filter(d=>d.book&&d.people.includes(p))
 const common=(a,b)=>books(a).filter(d=>d.people.includes(b)).length
 function change(){limit=24;render()}
 function reset(){
+ era=0
  tab=0;only=false;multi=false;pair=null;directory=false
  $('input').value=''
  for(const id of ['person','topic','status','order','proof'])$('#'+id).value=''
@@ -478,22 +542,50 @@ function profile(){
   <strong>共同书目</strong>　点击人物对比两份书单<div class="network">${neighbors.map(i=>'<button data-pair="'+i+'"><span>'+personName(i)+'</span><i style="width:'+100*common(p,i)/common(p,neighbors[0])+'%"></i><b>'+common(p,i)+' 本</b></button>').join('')||'暂无交集'}</div>`
  }
 }
+const letters=data.filter(d=>d.type===3)
+function archive(){
+ $('#archive').hidden=tab!==3
+ $('#grid').className=tab===3?'letters':''
+ if(tab!==3)return
+ $('#progress').textContent='全系列 '+letters.length+' 封 · 已读 '+letters.filter(d=>read.has(d.key)).length+' 封　按年代回看巴菲特的投资判断。'
+ const periods=[0,...new Set(letters.map(d=>Math.floor(d.year/10)*10).sort())]
+ $('#eras').innerHTML=periods.map(y=>`<button aria-pressed="${y===era}">${y?Math.max(y,1977)+'–'+Math.min(y+9,2024):'全部年份'}</button>`).join('')
+ Array.from($('#eras').children).forEach((b,i)=>b.onclick=()=>{era=periods[i];change()})
+}
 function render(){
  const q=$('input').value.trim().toLowerCase(),person=value('person'),topic=value('topic'),status=value('status'),order=value('order'),proof=value('proof')
  const pool=data.filter(d=>(!only||saved.has(d.key))&&(!status||read.has(d.key)===(status==='read'))&&(!person||d.people.includes(+person))&&(!topic||topic===d.topic)&&(!proof||proof===d.proof)&&(!multi||d.book&&d.people.length>=3)&&(!pair||pair[0]!==pair[1]&&d.book&&d.people.includes(pair[1]))&&d.search.includes(q))
- visible=pool.filter(d=>!tab||tab===d.type)
- const sorts={asc:(a,b)=>a.score-b.score,desc:(a,b)=>b.score-a.score,people:(a,b)=>(b.book?b.people.length:0)-(a.book?a.people.length:0),new:(a,b)=>(b.year||0)-(a.year||0)}
+ const includeLetters=only||!!q||topic==='股东信'||person==='0'
+ const matches=(d,i)=>i?d.type===i:d.type!==3||includeLetters
+ visible=pool.filter(d=>matches(d,tab)&&(tab!==3||!era||Math.floor(d.year/10)*10===era))
+ if(tab===3)visible.sort((a,b)=>b.year-a.year)
+ const sorts={quick:(a,b)=>a.minutes-b.minutes,long:(a,b)=>b.minutes-a.minutes,asc:(a,b)=>a.score-b.score,desc:(a,b)=>b.score-a.score,people:(a,b)=>(b.book?b.people.length:0)-(a.book?a.people.length:0),new:(a,b)=>tab===3?a.year-b.year:(b.year||0)-(a.year||0)}
  if(sorts[order])visible.sort(sorts[order])
  $('#saved').innerHTML=mark+' 我的收藏 '+saved.size
  $('#saved').className=only?'primary':''
  for(const [id,on] of Object.entries({saved:only,multi,compare:!!pair,directory}))$('#'+id).setAttribute('aria-pressed',on)
- $('nav').innerHTML=['全部','InvestorReads','InvestorBooks'].map((name,i)=>`<button aria-pressed="${tab===i}">${name}<b>${pool.filter(d=>!i||d.type===i).length}</b></button>`).join('')
- Array.from($('nav').children).forEach((el,i)=>el.onclick=()=>{if(i===1){pair=null;multi=false;if(['listed','direct'].includes(proof))$('#proof').value=''}if(i===2&&['choice','original'].includes(proof))$('#proof').value='';tab=i;change()})
+ $('nav').innerHTML=[only?'收藏':includeLetters?'全部':'精选','文章','图书','股东信专题'].map((name,i)=>`<button aria-pressed="${tab===i}">${name}<b>${pool.filter(d=>matches(d,i)).length}</b></button>`).join('')
+ Array.from($('nav').children).forEach((el,i)=>el.onclick=()=>{
+  if(i===3){reset();tab=3}
+  else{
+   if(tab===3){era=0;$('#topic').value=''}
+   if(i===1){pair=null;multi=false;if(['listed','direct'].includes(proof))$('#proof').value=''}
+   if(i===2&&['choice','original'].includes(proof))$('#proof').value=''
+   tab=i
+  }
+  change()
+ })
+ archive()
  profile()
+ syncPickers()
+ for(const id of ['person','proof','topic']){
+  const b=$('#picker-'+id)
+  if(b)b.hidden=tab===3
+ }
  $('#total').textContent='共 '+visible.length+' 项 · 已读 '+visible.filter(d=>read.has(d.key)).length+' 项'
  $('#empty').hidden=visible.length>0
  $('#random').disabled=!visible.length
- $('#random').textContent=(tab===2?'随机选一本':tab===1?'随机读一篇':'随便读读')+'　↗'
+ $('#random').textContent=(tab===2?'随机选一本':tab===3?'随机读一封':tab===1?'随机读一篇':'随便读读')+'　↗'
  $('#grid').replaceChildren()
  for(const d of visible.slice(0,limit)){
   const el=document.createElement('article')
@@ -503,6 +595,11 @@ function render(){
   <button aria-label="收藏 ${esc(d.title)}" aria-pressed="${saved.has(d.key)}" class="save ${saved.has(d.key)?'on':''}">${mark}</button></div>
   <h2><button>${esc(d.title)}</button></h2><div class="en">${esc(d.en)}</div>${rating(d)}<p><strong>推荐理由</strong>　${esc(d.why)}。</p>
   <div class="line by"><span>${by}</span>${readButton(d)}</div>`
+  if(tab===3){
+   el.innerHTML=`<h2><button aria-label="阅读 ${d.year} 年股东信">${d.year}</button></h2>
+   <div class="summary"><p>${esc(d.why)}</p>${rating(d)}</div>
+   <div class="line"><button aria-label="收藏 ${d.year} 年股东信" aria-pressed="${saved.has(d.key)}" class="save ${saved.has(d.key)?'on':''}">${mark}</button>${readButton(d)}</div>`
+  }
   el.onclick=e=>{if(e.target.closest('.read'))toggle(d,read);else if(e.target.closest('.save'))toggle(d,saved);else show(d)}
   $('#grid').append(el)
  }
@@ -512,8 +609,9 @@ function render(){
 function clearAll(){reset();change()}
 for(const p of ids)$('#person').add(new Option(personName(p),p))
 for(const t of new Set(data.map(d=>d.topic)))$('#topic').add(new Option(t,t))
-for(const id of ['order','topic','status'])$('#'+id).onchange=change
-$('#person').onchange=()=>{directory=false;pair=null;change()}
+for(const id of ['order','status'])$('#'+id).onchange=change
+$('#topic').onchange=()=>{if(value('topic')==='股东信'){reset();tab=3}change()}
+$('#person').onchange=()=>{directory=false;pair=null;if(value('person')==='0'&&tab===1)tab=0;change()}
 $('#proof').onchange=()=>{if(['choice','original'].includes(value('proof'))){pair=null;multi=false;tab=1}else if(value('proof'))tab=2;else tab=0;change()}
 $('input').oninput=change
 $('#saved').onclick=()=>{const on=!only;reset();only=on;change()}
@@ -530,6 +628,101 @@ $('#more').onclick=()=>{limit+=24;render()}
 $('#clear').onclick=$('#reset').onclick=clearAll
 $('#close').onclick=()=>$('dialog').close()
 $('#random').onclick=()=>{const list=visible.length>1?visible.filter(d=>d!==last):visible;show(list[Math.floor(Math.random()*list.length)])}
+// Keep each select as the state source. Render the same picker for filters and comparisons.
+let activePicker=null
+function dismiss(focus=false){
+ if(!activePicker)return
+ const {btn,menu}=activePicker
+ activePicker=null
+ menu.remove()
+ btn.setAttribute('aria-expanded','false')
+ if(focus&&btn.isConnected)btn.focus({preventScroll:true})
+}
+function openPicker(s,btn){
+ if(activePicker?.btn===btn){dismiss(true);return}
+ dismiss()
+ const menu=document.createElement('div')
+ menu.id='options-'+s.id
+ menu.className='options'
+ menu.setAttribute('role','listbox')
+ menu.setAttribute('aria-label',s.getAttribute('aria-label'))
+ menu.tabIndex=-1
+ const options=Array.from(s.options).filter(op=>!op.hidden)
+ let cursor=options.indexOf(s.selectedOptions[0])
+ const nodes=options.map((op,i)=>{
+  const n=document.createElement('div')
+  n.id=menu.id+'-'+i
+  n.setAttribute('role','option')
+  n.setAttribute('aria-selected',op.selected)
+  n.textContent=op.text
+  n.onclick=()=>choose(i)
+  menu.append(n)
+  return n
+ })
+ function move(i){
+  cursor=(i+nodes.length)%nodes.length
+  nodes.forEach((node,j)=>node.classList.toggle('cursor',j===cursor))
+  menu.setAttribute('aria-activedescendant',nodes[cursor].id)
+  nodes[cursor].scrollIntoView({block:'nearest'})
+ }
+ function choose(i){
+  const changed=options[i].index!==s.selectedIndex
+  s.selectedIndex=options[i].index
+  dismiss(true)
+  if(changed)s.dispatchEvent(new Event('change',{bubbles:true}))
+  document.getElementById('picker-'+s.id)?.focus({preventScroll:true})
+ }
+ document.body.append(menu)
+ btn.setAttribute('aria-expanded','true')
+ activePicker={menu,btn}
+ const r=btn.getBoundingClientRect()
+ const w=Math.min(innerWidth-24,Math.max(r.width,210))
+ const up=innerHeight-r.bottom<Math.min(menu.scrollHeight,312)+22&&r.top>innerHeight-r.bottom
+ Object.assign(menu.style,{width:w+'px',left:Math.max(12,Math.min(r.left,innerWidth-w-12))+'px',
+  maxHeight:Math.min(312,(up?r.top:innerHeight-r.bottom)-20)+'px',
+  [up?'bottom':'top']:(up?innerHeight-r.top:r.bottom)+7+'px'})
+ menu.focus({preventScroll:true})
+ move(cursor)
+ menu.onkeydown=e=>{
+  const k=e.key
+  if(k==='Tab'){dismiss(true);return}
+  if(k==='Escape')dismiss(true)
+  else if(k==='Enter'||k===' ')choose(cursor)
+  else if(k==='ArrowDown'||k==='ArrowUp')move(cursor+(k==='ArrowDown'?1:-1))
+  else if(k==='Home'||k==='End')move(k==='Home'?0:nodes.length-1)
+  else return
+  e.preventDefault()
+ }
+}
+function syncPickers(){
+ if(!document.querySelectorAll)return
+ document.querySelectorAll('select').forEach(s=>{
+  if(s.id==='order')for(const op of s.options){op.hidden=tab===3&&['people','asc','desc'].includes(op.value);if(!op.value)op.text=tab===3?'年份从新到旧':'默认排序';if(op.value==='new')op.text=tab===3?'年份从旧到新':'文章年份优先'}
+  let btn=document.getElementById('picker-'+s.id)
+  if(!btn){
+   s.hidden=true
+   btn=document.createElement('button')
+   btn.className='picker'
+   btn.id='picker-'+s.id
+   btn.setAttribute('aria-haspopup','listbox')
+   btn.setAttribute('aria-expanded','false')
+   btn.onclick=()=>openPicker(s,btn)
+   btn.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();openPicker(s,btn)}}
+   s.after(btn)
+  }
+  const text=s.selectedOptions[0]?.text||''
+  btn.classList.toggle('picked',!!s.value)
+  btn.setAttribute('aria-label',s.getAttribute('aria-label')+'，'+text)
+  btn.innerHTML='<span>'+esc(text)+'</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>'
+ })
+}
+if(document.addEventListener){
+ document.addEventListener('pointerdown',e=>{
+  if(activePicker&&![activePicker.btn,activePicker.menu].some(n=>n.contains(e.target)))dismiss()
+ })
+ window.addEventListener('resize',()=>dismiss())
+ window.addEventListener('scroll',()=>dismiss(),{passive:true})
+}
 for(let i=0;i<5;i++){
  let path='M0 320'
  for(let x=0;x<=610;x+=2){
