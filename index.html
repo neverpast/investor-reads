@@ -114,21 +114,110 @@ main:has(#archive:not([hidden])) .bar{margin-top:2px}
 #archive:not([hidden])~.filters .picker{grid-row:auto;grid-column:auto}
 @media(min-width:640px){#archive:not([hidden])~.tools{margin:-42px 0 14px auto;width:max-content}}
 @media(max-width:540px){#eras{display:grid;grid-template-columns:repeat(3,1fr)}#eras button{padding:7px 2px}#eras button:first-child{grid-column:1/-1}}
+body{background:#f6f5ef;color:#14392f}
+main,header,footer{width:min(1180px,92%)}
+#top{height:78px}.logo{padding:0}.topnav,.row{display:flex;align-items:center;gap:18px}.topnav button{color:#62726a;font-weight:500;position:relative}.topnav [aria-pressed=true]{color:#133e33;font-weight:bold}.topnav [aria-pressed=true]:after{content:'';position:absolute;bottom:0;height:3px;left:28%;right:28%;background:#b1602e;border-radius:5px}
+.row{justify-content:space-between;flex-wrap:wrap;gap:10px}
+#saved{font-size:14px;background:#e2e9de;padding:9px 15px;border-radius:40px}#saved svg{width:16px;margin-right:4px}
+#start{background:#14493f;color:#fff9e8;border-radius:18px;padding:35px 4.5%}
+#start small,#start p{color:#d9e5d5}#start small{color:#efd39d}
+#start h1{font-size:clamp(31px,3.8vw,48px);letter-spacing:2px;margin:8px 0 2px}
+#start p{margin-bottom:17px}
+#start .primary{background:#ffedc6;color:#133d34;border-radius:9px}
+#start .primary:hover{background:white}
+#guide{margin-left:8px;color:#f3eddc}
+#land{position:absolute;right:0;bottom:0;width:60%;height:100%;z-index:-1;stroke:none;mask-image:linear-gradient(to right,transparent,#000 36%)}
+.bar{margin-top:22px}.bar label{padding:8px 15px;border-radius:24px}
+#library .filters{grid-template-columns:repeat(6,minmax(0,1fr))}
+.filters .picker{background:#fffefa;border-radius:9px;grid-column:auto;grid-row:auto}
+.filters .picker.picked{background:#e3eee4}
+#library #archive:not([hidden])~.filters{grid-template-columns:repeat(3,minmax(0,190px))}
+article{border-color:#e1e3da;background:#fffefa;box-shadow:0 3px 10px #2d422505;padding:18px 22px}
+article .tag{font-weight:500;letter-spacing:.5px}
+article h2{margin-top:9px;font-size:23px}
+article p{margin-bottom:16px}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;font-size:12px}
+.source,.myrate{background:#eaf1e9;color:#336051;padding:3px 8px;border-radius:5px}
+.gB{background:#e6edf0;color:#355363}.gC{background:#efefe8;color:#555c52}.myrate{color:#9d521f;background:#fff2d8}
+#hub{margin:15px auto 26px}
+#hub h1{font-size:36px;margin:3px 0 9px}
+#hub p{max-width:900px;font-size:14px;line-height:1.9}
+.segments{display:flex;gap:8px;flex-wrap:wrap}
+.segments button,.back{border-radius:22px;background:#e7ebe2;font-size:14px;padding:8px 15px}
+.segments [aria-pressed=true]{background:#16493b;color:white}
+.stats,.paths{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px auto 24px}
+.stats>div,.course{background:white;border:1px solid #e1e4da;border-radius:14px;padding:20px}
+.stats>div{font-size:14px;color:#52645b}.stats strong{font-size:22px;color:#174638;display:block}
+.paths{grid-template-columns:repeat(2,1fr)}
+.course{background:#fffefa;display:flex;flex-direction:column}
+.course:nth-child(4n+1),.course:nth-child(4n){background:#e8efe5}
+.course h2 button,.steps h2 button{font:inherit;text-align:left;padding:0}
+.course h2{margin:8px 0 3px}
+progress{width:100%;height:8px;accent-color:#296552;margin:auto 0 15px}
+.course .row{font-size:13px}.course .chip{background:#fffef9;border-color:#b9cabe}
+.steps{display:grid;gap:10px;margin:20px 0}
+.steps article{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;cursor:auto}
+.steps article.current{border-color:#63927c;background:#ecf3e9}
+.steps h2,.steps p{margin:0}.steps small,.position{font:italic 28px Georgia;color:#97623b}
+#grid.ranking{grid-template-columns:1fr;gap:10px}
+.ranking article{display:grid;align-items:center;grid-template-columns:56px 1fr 180px 116px;gap:12px}
+.ranking h2{margin:0;font-size:21px}.ranking p{margin:6px 0 2px}
+.rankcount{font-size:13px;color:#53665b}.rankcount strong{font-size:21px;color:#194b3e;margin-right:5px}
+.rank #picker-time,.rank nav,.rank #picker-order,.rank .tools,.mine .tools,.mine nav{display:none}
+#library.rank .filters{grid-template-columns:repeat(3,1fr)}
+.rank .bar,.mine .bar{border:none;margin:0;padding:0 0 15px}
+.rank .strip,.mine .strip{margin-top:12px}
+.journal{margin-top:18px;border-radius:12px;background:#edf1e9;padding:13px 16px;font-size:14px}
+.journal label{display:block;padding:0;background:transparent;border:none;font-weight:bold}
+#stars button{color:#74837c;padding:0 3px;font-size:22px;line-height:1.6}
+#stars button.lit{color:#ac571b}
+#stars button:last-child,#erase,#message{font-size:12px;color:#5a695e}
+#erase{padding:2px 0;color:#984122}
+textarea{resize:vertical;width:100%;height:98px;margin:6px 0;border-radius:7px;border:1px solid #cbd6c9;background:#fffefb;color:inherit;outline-color:#4d8569;font:inherit;padding:10px}
+.snippet{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;padding:6px 10px;border-left:2px solid #76a18c;background:#edf1e9}
+dialog{border-radius:18px}#close{z-index:3}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:1050px){#library .filters{grid-template-columns:repeat(3,1fr)}.topnav{gap:4px}#top{gap:8px}.rating{flex-wrap:wrap}.rating .duration{font-size:12px}.hero #land{width:55%}}
+@media(max-width:800px){#top{flex-wrap:wrap;height:auto;padding:14px 0 12px}.topnav{order:3;width:100%;justify-content:space-between}.topnav button{padding:8px 10px}.stats{grid-template-columns:1fr 1fr}.ranking article{grid-template-columns:42px 1fr 130px}.ranking article .line{grid-column:3}.rankcount{grid-row:1;grid-column:3}.ranktext,.position{grid-row:1/3}#start{padding:30px 4%}#guide{font-size:13px;padding:7px}.rank .bar,.mine .bar{align-items:stretch}}
+@media(max-width:650px){
+ #start{padding:23px 20px 85px}#start small{font-size:10px}#start p{margin-bottom:8px}#start h1{font-size:29px}#start #land{width:100%;height:65%;mask-image:linear-gradient(0deg,black 48%,transparent 96%)}#start .primary{padding:9px 12px}#guide{background:#103e34bd;border-radius:9px}
+ #library .filters,#library.rank .filters,#library #archive:not([hidden])~.filters{grid-template-columns:1fr 1fr}
+ #library .filters .picker{grid-column:auto;grid-row:auto;padding:10px}
+ #library #archive:not([hidden])~.filters #picker-order{grid-column:1/-1}
+ .paths{grid-template-columns:1fr}.stats,.paths{gap:9px}.stats>div{padding:12px;font-size:12px}.stats strong{font-size:17px}
+ .steps article{gap:8px;padding:14px;grid-template-columns:1fr auto}.steps article>div{grid-column:1/-1;grid-row:2}.steps h2{font-size:19px}
+ .ranking article{grid-template-columns:1fr auto;gap:6px;padding:15px}
+ .ranking .ranktext{grid-column:1/-1;grid-row:2}.position{grid-row:1;font-size:23px}.rankcount{grid-column:1;grid-row:3;font-size:12px}.ranking article .line{grid-row:1;grid-column:2}
+ .rankcount div{display:inline;margin-left:8px}.rankcount strong{font-size:16px}
+ #hub{margin-top:8px}#hub h1{font-size:29px}#hub .segments button{font-size:13px;padding:6px 10px}
+ .journal{padding:10px}.journal textarea{font-size:16px}
+ .bar{margin-top:14px}#saved{padding:6px 10px}.topnav button{padding:7px;font-size:14px}
+}
+.rank .tools,.mine .tools{display:flex;margin:0}.rank .tools button:not(#clear),.mine .tools button:not(#clear){display:none}
+@media(max-width:650px){#start #land{width:100%;height:52%;mask-image:linear-gradient(0deg,black 66%,transparent 98%)}#start{padding-bottom:105px}}
 </style>
-<header><div class="logo"><svg style="width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 7l14 5 14-5v17l-14 5-14-5zM16 12v17M6 4l10 4 10-4M10 1l6 3 6-3"/></svg>InvestorReads</div><button id="saved"></button></header>
+<header id="top"><button data-mode="home" class="logo"><svg style="width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 7l14 5 14-5v17l-14 5-14-5zM16 12v17M6 4l10 4 10-4M10 1l6 3 6-3"/></svg>InvestorReads</button><div class="topnav"><button data-mode="home">发现</button><button data-mode="rank">共识榜</button><button data-mode="paths">阅读路径</button><button data-mode="mine">我的阅读</button></div><button id="saved"></button></header>
 <main>
-<section class="hero"><svg class="art" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMax slice" stroke="none" style="stroke:none"><circle cx="405" cy="122" r="45" fill="#d78050"/><g id="hills"></g></svg>
-<small>THE INVESTOR’S LIBRARY　/　VOL. 02</small><h1>读投资人的信与书</h1><p>152 篇文章 · 110 本书 · 48 封股东信</p>
-<button class="primary" id="random">随机读一篇　↗</button></section>
+<section id="hub" hidden></section>
+<div id="library">
+<section class="hero" id="start">
+<small>INVESTORREADS　 /　 VOL. 03</small><h1>投资人的阅读室</h1><p>152 篇文章 · 110 本书 · 48 封股东信</p>
+<button class="primary" id="random">随便读读 ↗</button><button id="guide">探索专题路径　→</button>
+<svg id="land" viewBox="0 0 700 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#14493f"/><stop offset="1" stop-color="#6b9681"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe4a3"/><stop offset="1" stop-color="#e59659"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H700V280H0Z"/>
+<g fill="none" stroke="#efcf89" stroke-opacity=".25" stroke-width=".7"><circle cx="417" cy="125" r="90"/><circle cx="417" cy="125" r="117"/><circle cx="417" cy="125" r="149"/></g>
+<circle cx="417" cy="125" r="67" fill="url(#sun)"/>
+<g id="ridges"></g></svg></section>
 <div class="bar"><nav aria-label="阅读类型"></nav><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索标题、作者、主题" aria-label="搜索"></label></div>
 <section id="archive" hidden><small>BERKSHIRE HATHAWAY　/　1977 — 2024</small><h2>伯克希尔致股东信</h2><p id="progress"></p><div id="eras" class="line"></div></section>
-<div class="line filters"><select aria-label="投资人" id="person"><option value="">全部投资人</option></select><select aria-label="主题" id="topic"><option value="">全部主题</option></select><select id="status" aria-label="阅读状态"><option value="">全部阅读状态</option><option value="unread">未读</option><option value="read">已读</option></select>
-<select id="order" aria-label="排序方式"><option value="">默认排序</option><option value="quick">用时最短</option><option value="long">用时最长</option><option value="desc">推荐等级从高到低</option><option value="asc">推荐等级从低到高</option><option value="people">书单人数优先</option><option value="new">文章年份优先</option></select><select id="proof" aria-label="来源类型"><option value="">全部来源</option><option value="direct">原始荐书记录</option><option value="listed">仅二手书单</option><option value="choice">作者自选文章</option><option value="original">署名文章</option></select></div>
+<div class="line filters"><select aria-label="阅读时间" id="time"><option value="">不限时长</option><option value="5">5 分钟内</option><option value="15">15 分钟内</option><option value="30">30 分钟内</option><option value="60">60 分钟内</option><option value="long">超过 1 小时的文章与信件</option><option value="book">整本书</option></select><select aria-label="投资人" id="person"><option value="">全部投资人</option></select><select aria-label="主题" id="topic"><option value="">全部主题</option></select><select id="status" aria-label="阅读状态"><option value="">全部阅读状态</option><option value="unread">未读</option><option value="read">已读</option></select>
+<select id="order" aria-label="排序方式"><option value="">默认排序</option><option value="evidence">证据可信度优先</option><option value="myScore">个人评分优先</option><option value="quick">用时最短</option><option value="long">用时最长</option><option value="desc">推荐等级从高到低</option><option value="asc">推荐等级从低到高</option><option value="people">书单人数优先</option><option value="new">文章年份优先</option></select><select id="proof" aria-label="来源类型"><option value="">全部来源</option><option value="direct">原始荐书记录</option><option value="listed">仅二手书单</option><option value="choice">作者自选文章</option><option value="original">署名文章</option></select></div>
 <div class="tools"><button id="directory">投资人索引</button><button id="compare">两人书单交集</button><button id="multi">3 人以上书单</button><button id="clear">重置筛选</button></div>
 <section id="people" hidden></section>
-<div class="strip"><details><summary>推荐等级说明 · 阅读用时</summary><p>文章与股东信按英文原文每分钟 200 词估算，含表格、附录等提取误差。图书按篇幅分档预估全书用时，具体取决于版本和个人阅读习惯。<br>星级只表示来源证据的丰富程度，不评价投资收益或作品质量。<br>图书基础三星。存在股东信、作者书单等直接资料加一星，出现在至少三人书单再加一星。二手书单涉及两人及以上为四星，最高四星。相同人物只计一次。<br>文章以作者原文为三星，另有作者亲选记录为四星。作者署名不计入他人推荐。Good Books 和 Farnam Street 提供二手线索，多人同列不代表独立核验。中文题名含意译，阅读理由是本站导读。</p></details><span id="total" aria-live="polite"></span></div>
+<div class="strip"><details><summary>评分、证据与用时说明</summary><p>文章与股东信按英文原文每分钟 200 词估算，含表格、附录等提取误差。图书按篇幅分档预估全书用时，具体取决于版本和个人阅读习惯。<br>编辑推荐按适用范围、可读性和复读价值分为五星优先读、四星值得读、三星专题参考，不随书单人数或个人评分变化。<br>证据可信度仅针对出处。A 为作者原文或可追溯的直接好评，B 为编录荐书，C 为仅有第三方书单。多种来源并存时显示最强的一类，详情逐条列出。署名只说明作者身份，证据等级不评价观点对错。中文标题含意译。</p></details><span id="total" aria-live="polite"></span></div>
 <div id="notice" role="status"></div><div id="grid"></div><button id="more" class="primary" hidden></button><div id="empty" hidden>这里暂时没有读物。<br><button id="reset">查看全部 →</button></div>
-</main><footer><span>InvestorReads / InvestorBooks</span>仅供阅读交流，不构成投资建议</footer>
+</div></main><footer><span>InvestorReads / InvestorBooks</span>仅供阅读交流，不构成投资建议</footer>
 <dialog><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
 <script type="application/json" id="catalog">
 {"persons":{"0":["沃伦·巴菲特","Warren Buffett","https://www.goodbooks.io/people/warren-buffett"],"1":["查理·芒格","Charlie Munger","https://www.goodbooks.io/people/charlie-munger"],"2":["霍华德·马克斯","Howard Marks","https://www.goodbooks.io/people/howard-marks"],"3":["摩根·豪瑟尔","Morgan Housel","https://www.goodbooks.io/people/morgan-housel"],"4":["保罗·格雷厄姆","Paul Graham","https://www.goodbooks.io/people/paul-graham"],"5":["纳瓦尔·拉维坎特","Naval Ravikant","https://www.goodbooks.io/people/naval-ravikant"],"6":["比尔·阿克曼","Bill Ackman","https://www.goodbooks.io/people/bill-ackman"],"7":["瑞·达利欧","Ray Dalio","https://www.goodbooks.io/people/ray-dalio"],"8":["彼得·蒂尔","Peter Thiel","https://www.goodbooks.io/people/peter-thiel"],"9":["马克·安德森","Marc Andreessen","https://www.goodbooks.io/people/marc-andreessen"],"10":["克里斯·迪克森","Chris Dixon","https://www.goodbooks.io/people/chris-dixon"],"13":["杰夫·贝索斯","Jeff Bezos","https://www.goodbooks.io/people/jeff-bezos"],"14":["本·霍洛维茨","Ben Horowitz","https://www.goodbooks.io/people/ben-horowitz"],"15":["马克·库班","Mark Cuban","https://www.goodbooks.io/people/mark-cuban"],"16":["蒂姆·费里斯","Tim Ferriss","https://www.goodbooks.io/people/tim-ferriss"],"17":["里德·霍夫曼","Reid Hoffman","https://www.goodbooks.io/people/reid-hoffman"],"18":["萨姆·奥尔特曼","Sam Altman","https://www.goodbooks.io/people/sam-altman"],"19":["帕特里克·奥肖内西","Patrick O'Shaughnessy","https://www.goodbooks.io/people/patrick-oshaughnessy"],"22":["莫尼什·帕伯莱","Mohnish Pabrai","https://www.goodbooks.io/people/mohnish-pabrai"],"25":["迈克尔·伯里","Michael Burry","https://www.goodbooks.io/people/michael-burry"],"27":["纳西姆·塔勒布","Nassim Nicholas Taleb","https://www.goodbooks.io/people/nassim-nicholas-taleb"]},"items":[{"id":"b14","title":"聪明的投资者","en":"The Intelligent Investor","author":"Benjamin Graham","topic":"价值","why":"对读第八章与第二十章，理解市场报价与安全边际","ps":[0,6,25],"extra":[[0,"2013 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2013ltr.pdf#page=20",1],[0,"2011 股东信 · PDF p.6","https://www.berkshirehathaway.com/letters/2011ltr.pdf#page=6",1],[0,"2012 股东信 · PDF p.20","https://www.berkshirehathaway.com/letters/2012ltr.pdf#page=20",1]],"note":"如果市场先生每天都来敲门报价，你可以选择什么时候开门。重点读第八章和第二十章。","hours":9},
@@ -449,17 +538,150 @@ const {persons,items}=JSON.parse($('#catalog').textContent)
 const ids=Object.keys(persons).map(Number)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const personName=p=>persons[p][0]
+const courses=[
+ ['投资入门第一课','入门','从金钱观出发，建立自己的风险和费用检查表。','mo254 mo76 mo199 bf37 b37'],
+ ['识别好生意','进阶','从竞争优势到资本配置，判断增长能留下多少现金。','mo74 oak37 bf31 b35 b16'],
+ ['穿越市场周期','进阶','对照泡沫、信贷扩张与恐慌，练习判断市场温度。','mo53 best5 best17 best21 oak24'],
+ ['风险与不确定性','入门','把预测失误、运气和杠杆放进同一套决策框架。','mo32 best34 best7 best22 oak20'],
+ ['读懂巴菲特','进阶','从经营回报到回购，跟随五封信复盘资本配置。','bf1 bf7 bf10 bf36 bf44'],
+ ['创业与早期投资','入门','从寻找需求到股权稀释，理解早期项目的回报分布。','pg89 pg91 pg106 pg161 pg92'],
+ ['行为偏差自查','入门','识别错失恐惧、事后偏差和过度自信。','mo71 mo109 mo34 oak18 b7'],
+ ['信用危机复盘','深入','从放贷条件变松开始，追踪信贷危机和流动性风险。','best18 best19 best20 bf32 oak25'],
+ ['利率与资产定价','进阶','把利率环境的变化带回到企业价值与资产配置。','oak21 oak26 oak22 oak10 oak15'],
+ ['技术浪潮与泡沫','进阶','从互联网到人工智能，比较技术价值与市场价格。','pg206 best33 oak14 oak6 oak2']
+].map(([title,level,desc,sequence])=>({title,level,desc,steps:sequence.split(' ')}))
+// Reading priorities are curated independently of evidence and list frequency.
+const priority=new Set('b14 b16 b37 b7 b1 b35 b40 b17 b13 b164 b12 b23 b47 b4 b0 mo254 mo90 mo76 mo199 mo74 oak26 oak20 oak24 oak28 oak37 best7 best22 best34 bf37 bf7 bf10 bf31 bf38 pg91 pg92 pg211'.split(' '))
+const extended=new Set([...courses.flatMap(c=>c.steps), ...'b18 b20 b28 b36 b44 b93 b100 b112 b119 b127 b166 b455 b456 b458 b459 b842 b27 b2 b3 b8 b9 b11 b15 b19 b25 b31 b48 b66 b86 b107 b110 b130 b142 b149 b160 b165 b181 b6 b34 b45 b60 b67 b102 b144 oak27 oak33 oak35 best2 best6 best13 best29 best32 mo7 mo19 mo31 mo39 mo45 mo52 mo69 mo83 mo97 pg18 pg40 pg84 pg85 pg86 pg130 bf5 bf9 bf13 bf15 bf16 bf21 bf32 bf40 bf46 bf47 bf48'.split(' ')])
+const byId=id=>data.find(d=>d.id===id)
+const storeKey='investor.journal.v1'
+let journal={}
+try{const v=JSON.parse(localStorage.getItem(storeKey));if(v&&typeof v==='object'&&!Array.isArray(v))journal=v}catch{}
+let mode='home',personal='all',ranking='all',pathIndex=-1
+const done=d=>read.has(d.key)
+const detailOf=d=>journal[d.id]||{}
+function totalTime(min){
+ if(!min)return '0 分钟'
+ return (min>=60?Math.floor(min/60)+' 小时 ':'')+(min%60?min%60+' 分钟':'')
+}
+const sumTime=arr=>totalTime(arr.reduce((n,d)=>n+d.minutes,0))
+function saveEntry(d,patch){
+ const v={...detailOf(d),...patch,at:Date.now()}
+ if(!v.note&&!v.stars)delete journal[d.id]
+ else journal[d.id]=v
+ try{localStorage.setItem(storeKey,JSON.stringify(journal));$('#message').textContent='已保存到本浏览器'}
+ catch{$('#message').textContent='保存失败，关闭页面前请复制笔记。';$('#notice').textContent='浏览器存储不可用，笔记仅当前页面有效。'}
+}
+function journalBox(d){
+ const entry=detailOf(d)
+ return `<section class="journal"><div class="row"><b>我的评分</b><div id="stars" role="group" aria-label="个人评分">${[1,2,3,4,5].map(n=>`<button aria-label="评 ${n} 星" data-star="${n}" aria-pressed="${entry.stars===n}" class="${entry.stars>=n?'lit':''}">★</button>`).join('')}<button data-star="0">清除</button></div></div>
+ <label for="memo">阅读笔记</label><textarea id="memo" placeholder="记录一个启发，或一处不同意的观点…">${esc(entry.note||'')}</textarea>
+ <div class="row"><span id="message" role="status">自动保存在此浏览器</span><button id="erase" ${entry.note?'':'hidden'}>删除笔记</button></div></section>`
+}
+function bindJournal(d){
+ const note=$('#memo')
+ $('#stars').onclick=e=>{
+  const b=e.target.closest('[data-star]');if(!b)return
+  const stars=+b.dataset.star;saveEntry(d,{stars})
+  $('#stars').querySelectorAll('button').forEach(el=>{
+   const n=+el.dataset.star
+   if(n){el.classList.toggle('lit',n<=stars);el.setAttribute('aria-pressed',n===stars)}
+  })
+  render()
+ }
+ note.oninput=()=>{
+  saveEntry(d,{note:note.value})
+  $('#erase').hidden=!note.value
+ }
+ $('#erase').onclick=()=>{
+  if(confirm('删除这条笔记？个人评分会保留。')){note.value='';note.oninput();render()}
+ }
+}
+function switchMode(next,which='all'){
+ dismiss()
+ reset()
+ mode=next
+ ranking='all';personal=which;pathIndex=-1
+ change()
+ if(typeof window!=='undefined')window.scrollTo(0,0)
+}
+function fitsTime(d,filter){
+ if(!filter)return true
+ if(filter==='book')return d.book
+ if(filter==='long')return !d.book&&d.minutes>60
+ return !d.book&&d.minutes<=Number(filter)
+}
+function mine(d){
+ const e=detailOf(d)
+ return {all:done(d)||saved.has(d.key)||e.note||e.stars,saved:saved.has(d.key),read:done(d),notes:!!e.note,rated:!!e.stars,later:saved.has(d.key)&&!done(d)}[personal]
+}
+const directCount=d=>new Set(d.extra.filter(e=>[1,2].includes(e[3])).map(e=>e[0])).size
+const ranked=d=>d.book&&d.people.length>=2&&(ranking==='all'||(ranking==='source'?directCount(d)>0:d.people.length>=3))
+const rankSort=(a,b)=>b.people.length-a.people.length||directCount(b)-directCount(a)||a.en.localeCompare(b.en)
+const tabs=(choices,selected,attr)=>'<div class="segments">'+choices.map(([k,v])=>`<button data-${attr}="${k}" aria-pressed="${selected===k}">${v}</button>`).join('')+'</div>'
+function hub(){
+ const box=$('#hub')
+ const home=mode==='home'
+ $('#start').hidden=!home||tab===3
+ $('#library').hidden=mode==='paths'
+ $('#library').className=mode
+ box.hidden=home
+ $('#saved').textContent='收藏 '+saved.size
+ $('#saved').setAttribute('aria-pressed',mode==='mine'&&personal==='saved')
+ if(document.querySelectorAll)document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+ if(home){box.innerHTML='';return}
+ if(mode==='rank'){
+  box.innerHTML=`<small>THE CONSENSUS LIST</small><h1>投资人共识榜</h1><p>按书单涉及的不同投资人数排列，同一人只计一次。人数相同则直接资料涉及人数多的在前，余下按原名排序。<br>收录含第三方整理的书单，名单重合不代表每个人都有可核实的直接推荐。</p>${tabs([['all','两人及以上'],['multi','三人及以上'],['source','有直接资料']],ranking,'rank')}`
+ }else if(mode==='mine'){
+  const finished=data.filter(done),notes=data.filter(d=>detailOf(d).note),stars=data.filter(d=>detailOf(d).stars)
+  box.innerHTML=`<small>MY READING ROOM</small><h1>我的阅读</h1><p>阅读记录、笔记和评分只保存在当前浏览器。清除网站数据会移除记录。</p>
+   <div class="stats">${[['已读',finished.length],['已读预计用时',sumTime(finished)],['笔记',notes.length],['个人均分',stars.length?(stars.reduce((s,d)=>s+detailOf(d).stars,0)/stars.length).toFixed(1)+' / 5':'—']].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('')}</div>
+   ${tabs([['all','全部记录'],['later','收藏未读'],['saved','收藏'],['read','已读'],['notes','笔记'],['rated','已评分']],personal,'mine')}`
+ }else{
+  const path=courses[pathIndex]
+  if(!path){
+   box.innerHTML='<small>GUIDED READING</small><h1>专题阅读路径</h1><p>每条路径包含五步，标记已读后自动更新进度。点击标题查看全部步骤。</p><div class="paths">'+courses.map((c,i)=>{
+    const arr=c.steps.map(byId),n=arr.filter(done).length
+    return `<section class="course"><small>PATH　${String(i+1).padStart(2,'0')}　 /　${c.level}</small><h2><button data-course="${i}">${c.title} ↗</button></h2><p>${c.desc}</p><progress max="5" value="${n}"></progress><div class="row">${n} / 5　·　约 ${sumTime(arr)}<button class="chip" data-next="${i}">${n===5?'回顾':n?'继续':'开始'}阅读</button></div></section>`
+   }).join('')+'</div>'
+  }else{
+   const arr=path.steps.map(byId),next=arr.find(d=>!done(d))
+   box.innerHTML=`<button class="back" data-course="-1">← 全部路径</button><h1>${path.title}</h1><p>${path.desc}</p>
+   <div class="row">已读 ${arr.filter(done).length} / 5　·　预计剩余 ${sumTime(arr.filter(d=>!done(d)))}${next?`<button class="primary" data-open="${next.id}">接着读 ↗</button>`:'已完成'}</div>
+   <div class="steps">${arr.map((d,i)=>`<article data-item="${d.id}" class="${d===next?'current':''}"><small>0${i+1}</small><div><h2><button data-open="${d.id}">${esc(d.title)}</button></h2><p>${esc(d.why)}。</p>${duration(d)}</div>${readButton(d)}</article>`).join('')}</div>`
+  }
+ }
+}
+$('#hub').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const a=b.dataset
+ if(a.mine){personal=a.mine;reset();change()}
+ if(a.rank){ranking=a.rank;reset();change()}
+ if(a.course||a.next){
+  pathIndex=Number(a.course||a.next);render();window.scrollTo(0,0)
+  if(a.next){const next=courses[pathIndex].steps.map(byId).find(d=>!done(d));if(next)show(next)}
+ }
+ if(a.open)show(byId(a.open))
+ if(b.classList.contains('read'))toggle(byId(b.closest('article').dataset.item),read)
+}
+$('#top').onclick=e=>{
+ const b=e.target.closest('[data-mode]')
+ if(b)switchMode(b.dataset.mode)
+}
+
 const data=items.map(d=>{
  const book=!d.url
  const people=book?[...new Set([...d.ps,...d.extra.map(e=>e[0])])]:[d.p]
  const direct=d.extra.some(e=>e[3]===1||e[3]===2)
- const score=book?3+Number(direct||people.length>=2)+Number(direct&&people.length>=3):3+Number(!!d.extra.length)
+ const score=priority.has(d.id)?5:extended.has(d.id)?4:3
+ const grade=!book||d.extra.some(e=>e[3]===1)?'A':direct?'B':'C'
+ const evidenceLabel=book?({A:'直接记录',B:'编录荐书',C:'二手书单'}[grade]):'署名原文'
  const proof=book?(direct?'direct':'listed'):(d.extra.length?'choice':'original')
  const label=book?(direct?'原始荐书记录':'二手书单'):(d.extra.length?'作者自选':'作者原文')
  const key=d.id==='b164'?'book:'+d.en:d.en
  const search=[d.title,d.en,d.why,d.note,d.author,d.topic,d.year,...people.flatMap(p=>persons[p].slice(0,2))].join(' ').toLowerCase()
  const minutes=book?(d.hours+({2:1,4:1,6:1.5,9:2,14:3}[d.hours]||0))*60:Math.ceil(d.words/200)
- return {...d,minutes,book,key,people,proof,score,search,label,type:book?2:d.p===0?3:1}
+ return {...d,grade,evidenceLabel,minutes,book,key,people,proof,score,search,label,type:book?2:d.p===0?3:1}
 })
 function getSet(key){
  try{return new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{return new Set()}
@@ -478,7 +700,7 @@ function duration(d){
  return '<span class="duration" title="'+(d.book?'全书按篇幅估计，版本不一':'约 '+d.words+' 个英文词，按每分钟 200 词估算')+'"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>约 '+t+'</span>'
 }
 function rating(d){
- return '<div class="rating"><span class="stars" aria-hidden="true">'+'★'.repeat(d.score)+'☆'.repeat(5-d.score)+'</span>推荐等级 '+d.score+'/5'+duration(d)+'</div>'
+ return '<div class="rating"><span class="stars" aria-hidden="true">'+'★'.repeat(d.score)+'☆'.repeat(5-d.score)+'</span>编辑 '+d.score+'/5'+duration(d)+'</div>'
 }
 function readButton(d){
  const done=read.has(d.key),action=done?'标为未读':'标为已读'
@@ -505,7 +727,9 @@ function show(d){
  <div class="line"><a class="primary" href="${esc(action)}" target="_blank" rel="noopener noreferrer">${d.book?'查找图书':'阅读原文'} ↗</a>${readButton(d)}<button id="add">${saved.has(d.key)?'取消收藏':'加入收藏'}</button></div>
  <h3>推荐理由 · 本站导读</h3><p>${esc(d.why)}。${esc(d.note||'')}</p>
  ${rating(d)}<p>${d.book?'全书用时按篇幅预估，随版本变化。':'约 '+d.words+' 个英文词，按每分钟 200 词估算。'}<br>${d.book?d.people.length+' 人书单 · '+d.label+' · 同一人只计一次。二手记录可在来源页检索英文书名。':d.label+' · 署名仅表明作者身份。'}</p>
- <h3>来源与人物</h3>${evidence}`
+ ${journalBox(d)}
+ <h3>来源与人物 · 证据 ${d.grade}　${d.evidenceLabel}</h3>${evidence}`
+ bindJournal(d)
  $('#detail .read').onclick=()=>{toggle(d,read);show(d)}
  $('#add').onclick=()=>{toggle(d,saved);show(d)}
  if(!$('dialog').open)$('dialog').showModal()
@@ -518,9 +742,10 @@ function reset(){
  era=0
  tab=0;only=false;multi=false;pair=null;directory=false
  $('input').value=''
- for(const id of ['person','topic','status','order','proof'])$('#'+id).value=''
+ for(const id of ['person','topic','status','order','proof','time'])$('#'+id).value=''
 }
 function compare(a,b){
+ mode='home'
  reset();tab=2;pair=[a,b];$('#person').value=String(a);change()
 }
 function options(p){return ids.map(i=>'<option value="'+i+'" '+(p===i?'selected':'')+'>'+personName(i)+'</option>').join('')}
@@ -553,17 +778,21 @@ function archive(){
  Array.from($('#eras').children).forEach((b,i)=>b.onclick=()=>{era=periods[i];change()})
 }
 function render(){
+ hub()
+ if(mode==='paths')return
  const q=$('input').value.trim().toLowerCase(),person=value('person'),topic=value('topic'),status=value('status'),order=value('order'),proof=value('proof')
- const pool=data.filter(d=>(!only||saved.has(d.key))&&(!status||read.has(d.key)===(status==='read'))&&(!person||d.people.includes(+person))&&(!topic||topic===d.topic)&&(!proof||proof===d.proof)&&(!multi||d.book&&d.people.length>=3)&&(!pair||pair[0]!==pair[1]&&d.book&&d.people.includes(pair[1]))&&d.search.includes(q))
- const includeLetters=only||!!q||topic==='股东信'||person==='0'
+ const pool=data.filter(d=>fitsTime(d,value('time'))&&(mode!=='mine'||mine(d))&&(mode!=='rank'||ranked(d))&&(!only||saved.has(d.key))&&(!status||read.has(d.key)===(status==='read'))&&(!person||d.people.includes(+person))&&(!topic||topic===d.topic)&&(!proof||proof===d.proof)&&(!multi||d.book&&d.people.length>=3)&&(!pair||pair[0]!==pair[1]&&d.book&&d.people.includes(pair[1]))&&(d.search.includes(q)||mode==="mine"&&(detailOf(d).note||"").toLowerCase().includes(q)))
+ const includeLetters=mode==="mine"||only||!!q||topic==='股东信'||person==='0'
  const matches=(d,i)=>i?d.type===i:d.type!==3||includeLetters
  visible=pool.filter(d=>matches(d,tab)&&(tab!==3||!era||Math.floor(d.year/10)*10===era))
  if(tab===3)visible.sort((a,b)=>b.year-a.year)
- const sorts={quick:(a,b)=>a.minutes-b.minutes,long:(a,b)=>b.minutes-a.minutes,asc:(a,b)=>a.score-b.score,desc:(a,b)=>b.score-a.score,people:(a,b)=>(b.book?b.people.length:0)-(a.book?a.people.length:0),new:(a,b)=>tab===3?a.year-b.year:(b.year||0)-(a.year||0)}
- if(sorts[order])visible.sort(sorts[order])
- $('#saved').innerHTML=mark+' 我的收藏 '+saved.size
- $('#saved').className=only?'primary':''
- for(const [id,on] of Object.entries({saved:only,multi,compare:!!pair,directory}))$('#'+id).setAttribute('aria-pressed',on)
+ if(mode==='mine')visible.sort((a,b)=>(detailOf(b).at||0)-(detailOf(a).at||0))
+ if(mode==='rank')visible.sort(rankSort)
+ const sorts={evidence:(a,b)=>a.grade.localeCompare(b.grade),myScore:(a,b)=>(detailOf(b).stars||0)-(detailOf(a).stars||0),quick:(a,b)=>a.minutes-b.minutes,long:(a,b)=>b.minutes-a.minutes,asc:(a,b)=>a.score-b.score,desc:(a,b)=>b.score-a.score,people:(a,b)=>(b.book?b.people.length:0)-(a.book?a.people.length:0),new:(a,b)=>tab===3?a.year-b.year:(b.year||0)-(a.year||0)}
+ if(mode!=='rank'&&sorts[order])visible.sort(sorts[order])
+ $('#saved').innerHTML=mark+' 收藏 '+saved.size
+ $('#saved').className=''
+ for(const [id,on] of Object.entries({saved:mode==="mine"&&personal==="saved",multi,compare:!!pair,directory}))$('#'+id).setAttribute('aria-pressed',on)
  $('nav').innerHTML=[only?'收藏':includeLetters?'全部':'精选','文章','图书','股东信专题'].map((name,i)=>`<button aria-pressed="${tab===i}">${name}<b>${pool.filter(d=>matches(d,i)).length}</b></button>`).join('')
  Array.from($('nav').children).forEach((el,i)=>el.onclick=()=>{
   if(i===3){reset();tab=3}
@@ -576,18 +805,20 @@ function render(){
   change()
  })
  archive()
+ $('#grid').className=mode==='rank'?'ranking':tab===3?'letters':''
  profile()
  syncPickers()
  for(const id of ['person','proof','topic']){
   const b=$('#picker-'+id)
-  if(b)b.hidden=tab===3
+  if(b)b.hidden=tab===3||mode==='rank'&&id==='proof'
  }
  $('#total').textContent='共 '+visible.length+' 项 · 已读 '+visible.filter(d=>read.has(d.key)).length+' 项'
  $('#empty').hidden=visible.length>0
+ $('#reset').textContent=mode==='home'?'查看全部 →':'返回发现 →'
  $('#random').disabled=!visible.length
  $('#random').textContent=(tab===2?'随机选一本':tab===3?'随机读一封':tab===1?'随机读一篇':'随便读读')+'　↗'
  $('#grid').replaceChildren()
- for(const d of visible.slice(0,limit)){
+ for(const [index,d] of visible.slice(0,limit).entries()){
   const el=document.createElement('article')
   el.style.setProperty('--ink',d.book?'#a54b24':'#24715d')
   const by=d.book?(d.people.length===1?personName(d.people[0]):d.people.length+' 人书单')+' · '+d.label:personName(d.p)+' · '+d.label
@@ -595,11 +826,28 @@ function render(){
   <button aria-label="收藏 ${esc(d.title)}" aria-pressed="${saved.has(d.key)}" class="save ${saved.has(d.key)?'on':''}">${mark}</button></div>
   <h2><button>${esc(d.title)}</button></h2><div class="en">${esc(d.en)}</div>${rating(d)}<p><strong>推荐理由</strong>　${esc(d.why)}。</p>
   <div class="line by"><span>${by}</span>${readButton(d)}</div>`
+  if(mode==='rank'){
+   const count=directCount(d)
+   el.innerHTML=`<div class="position">${String(index+1).padStart(2,'0')}</div>
+   <div class="ranktext"><h2><button>${esc(d.title)}</button></h2><div class="en">${esc(d.en)}</div>
+   <p>${d.people.map(personName).join('、')}</p></div>
+   <div class="rankcount"><strong>${d.people.length} 人</strong>书单收录<div>直接或编录资料 ${count} 人</div></div>
+   <div class="line"><button aria-label="收藏 ${esc(d.title)}" class="save ${saved.has(d.key)?'on':''}">${mark}</button>${readButton(d)}</div>`
+  }
   if(tab===3){
    el.innerHTML=`<h2><button aria-label="阅读 ${d.year} 年股东信">${d.year}</button></h2>
    <div class="summary"><p>${esc(d.why)}</p>${rating(d)}</div>
    <div class="line"><button aria-label="收藏 ${d.year} 年股东信" aria-pressed="${saved.has(d.key)}" class="save ${saved.has(d.key)?'on':''}">${mark}</button>${readButton(d)}</div>`
   }
+  const j=detailOf(d)
+  if(mode==='mine'&&j.note){
+   const block=el.querySelector('.by')||el.querySelector('.summary')
+   if(block?.insertAdjacentHTML)block.insertAdjacentHTML('beforebegin','<p class="snippet">'+esc(j.note)+'</p>')
+  }
+  const info='<span class="source g'+d.grade+'">证据 '+d.grade+' · '+d.evidenceLabel+'</span>'
+  const userStars=j.stars?'<span class="myrate">我的 '+j.stars+' ★</span>':''
+  const target=el.querySelector('.rating')||el.querySelector('.ranktext')
+  if(target?.insertAdjacentHTML)target.insertAdjacentHTML(target.classList.contains('ranktext')?'beforeend':'afterend','<div class="badges">'+info+userStars+'</div>')
   el.onclick=e=>{if(e.target.closest('.read'))toggle(d,read);else if(e.target.closest('.save'))toggle(d,saved);else show(d)}
   $('#grid').append(el)
  }
@@ -609,12 +857,14 @@ function render(){
 function clearAll(){reset();change()}
 for(const p of ids)$('#person').add(new Option(personName(p),p))
 for(const t of new Set(data.map(d=>d.topic)))$('#topic').add(new Option(t,t))
-for(const id of ['order','status'])$('#'+id).onchange=change
-$('#topic').onchange=()=>{if(value('topic')==='股东信'){reset();tab=3}change()}
+for(const id of ['order','status','time'])$('#'+id).onchange=change
+$('#topic').onchange=()=>{if(mode==='home'&&value('topic')==='股东信'){reset();tab=3}change()}
 $('#person').onchange=()=>{directory=false;pair=null;if(value('person')==='0'&&tab===1)tab=0;change()}
 $('#proof').onchange=()=>{if(['choice','original'].includes(value('proof'))){pair=null;multi=false;tab=1}else if(value('proof'))tab=2;else tab=0;change()}
 $('input').oninput=change
-$('#saved').onclick=()=>{const on=!only;reset();only=on;change()}
+$('#saved').onclick=()=>switchMode(mode==='mine'&&personal==='saved'?'home':'mine','saved')
+$('#guide').onclick=()=>switchMode('paths')
+$('dialog').onclose=()=>render()
 $('#directory').onclick=()=>{const open=!directory;reset();directory=open;change()}
 $('#compare').onclick=()=>{if(pair)clearAll();else if(!value('person'))compare(0,1);else{const a=+value('person');compare(a,ids.filter(i=>i!==a).sort((i,j)=>common(a,j)-common(a,i))[0])}}
 $('#multi').onclick=()=>{const on=!multi;reset();multi=on;if(multi){tab=2;$('#order').value='people'}change()}
@@ -622,10 +872,11 @@ $('#people').onclick=$('#detail').onclick=e=>{
  const b=e.target.closest('[data-p],[data-pair]')
  if(!b)return
  if(b.dataset.pair){compare(+value('person'),+b.dataset.pair);return}
- $('dialog').close();reset();$('#person').value=b.dataset.p;change();$('#people').scrollIntoView({block:'nearest'})
+ $('dialog').close();mode='home';reset();$('#person').value=b.dataset.p;change();$('#people').scrollIntoView({block:'nearest'})
 }
 $('#more').onclick=()=>{limit+=24;render()}
-$('#clear').onclick=$('#reset').onclick=clearAll
+$('#clear').onclick=clearAll
+$('#reset').onclick=()=>switchMode('home')
 $('#close').onclick=()=>$('dialog').close()
 $('#random').onclick=()=>{const list=visible.length>1?visible.filter(d=>d!==last):visible;show(list[Math.floor(Math.random()*list.length)])}
 // Keep each select as the state source. Render the same picker for filters and comparisons.
@@ -697,7 +948,8 @@ function openPicker(s,btn){
 function syncPickers(){
  if(!document.querySelectorAll)return
  document.querySelectorAll('select').forEach(s=>{
-  if(s.id==='order')for(const op of s.options){op.hidden=tab===3&&['people','asc','desc'].includes(op.value);if(!op.value)op.text=tab===3?'年份从新到旧':'默认排序';if(op.value==='new')op.text=tab===3?'年份从旧到新':'文章年份优先'}
+  if(s.id==='topic')for(const op of s.options)op.hidden=mode==='rank'&&op.value==='股东信'
+  if(s.id==='order')for(const op of s.options){op.hidden=tab===3&&['people','evidence'].includes(op.value);if(!op.value)op.text=tab===3?'年份从新到旧':'默认排序';if(op.value==='new')op.text=tab===3?'年份从旧到新':'文章年份优先'}
   let btn=document.getElementById('picker-'+s.id)
   if(!btn){
    s.hidden=true
@@ -723,14 +975,41 @@ if(document.addEventListener){
  window.addEventListener('resize',()=>dismiss())
  window.addEventListener('scroll',()=>dismiss(),{passive:true})
 }
-for(let i=0;i<5;i++){
- let path='M0 320'
- for(let x=0;x<=610;x+=2){
- const y=255+i*22-x*.28+25*Math.sin(x/58+i*2)+10*Math.cos(x/25+i)+4*Math.sin(x/8)+2*Math.sin(x*9+i)
- path+='L'+x+' '+Math.round(y)
+// A deterministic landscape for the reading room.
+function landscape(){
+ let seed=73
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ let svg=''
+ function line(d,stroke,width=1){svg+='<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" fill="none"/>'}
+ for(let i=0;i<5;i++){
+  const x=251+rand()*86,y=58+rand()*44
+  line('M'+x+' '+y+'q6 -1 9 4q3 -6 8 -6','#d0debe',1.4)
  }
- $('#hills').innerHTML+='<path fill="'+['#c8d3c0','#9eb7a5','#719687','#416f63','#19493f'][i]+'" d="'+path+'V320Z"/>'
+ for(const [i,color] of ['#aab695','#7e9e83','#4d806c','#2b6355','#10483e'].entries()){
+  const points=[]
+  for(let x=0;x<=700;x+=2){
+   const y=153+i*17-0.00057*(x-410)**2+14*Math.sin(x/48+i*2)+5*Math.sin(x/16+i)+4*rand()
+   points.push(x+' '+y.toFixed(1))
+  }
+  svg+='<path fill="'+color+'" d="M0 280L'+points.join(' ' )+' V280Z"/>'
+ }
+ svg+='<path fill="#91ad97" d="M160 217H640L700 280H0Z"/>'
+ for(let i=0;i<95;i++){
+  const x=180+rand()*400,y=217+rand()*62
+  line('M'+x+' '+y+'h'+(5+rand()*65),Math.abs(x-393)<49?'#f5d396':'#6e9585',rand()*2)
+ }
+ for(const side of [0,1]){
+  svg+='<g transform="'+(side?'translate(700 0) scale(-1 1)':'')+'" fill="#0b392f"><path d="M0 160 Q150 218 '+(side?280:362)+' 280 H0Z"/>'
+  for(let i=0;i<84;i++){
+   let x=rand()*(side?206:290),y=192+x*.32,h=(25+rand()*89)*(1-x/315)
+   svg+='<path d="M'+x+' '+y+'v-'+h+'l'+(-.13*h)+' '+(.58*h)+'h'+(.06*h)+'l'+(-.12*h)+' '+(.42*h)+'h'+(.38*h)+'l'+(-.12*h)+' '+(-.42*h)+'h'+(.06*h)+'L'+x+' '+(y-h)+'Z"/>'
+  }
+  svg+='</g>'
+ }
+ $('#ridges').innerHTML=svg
 }
+landscape()
+
 render()
 </script>
 </html>
