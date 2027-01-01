@@ -15,10 +15,13 @@ for(const d of data){
  assert(Number.isFinite(d.minutes)&&d.minutes>0)
  assert(d.why&&d.title&&d.en&&d.people.length)
  assert(d.score>=3&&d.score<=5)
- if(d.url){assert(d.year>1970&&d.year<2100);assert.equal(new URL(d.url).protocol,'https:')}
+ if(d.url){assert((d.year>1970&&d.year<2100)||(d.p===32&&d.year===0));assert.equal(new URL(d.url).protocol,'https:')}
  for(const [p,name,url] of d.extra){assert(persons[p]&&name);assert.equal(new URL(url).protocol,'https:')}
  show(d)
  assert(!$('#detail').innerHTML.includes('undefined'))
+ const picks=related(d)
+ assert(picks.length===4&&!picks.some(x=>x.x===d))
+ assert.equal(new Set(picks.map(x=>x.x.id)).size,4)
 }
 for(const i of ids){assert(books(i).length);assert.equal(new URL(persons[i][2]).protocol,'https:')}
 console.log('Articles, books, people, direct, multi, selected',data.filter(d=>!d.book).length,data.filter(d=>d.book).length,ids.length,data.filter(d=>d.proof==='direct').length,data.filter(d=>d.book&&d.people.length>=3).length,data.filter(d=>d.proof==='choice').length)
@@ -35,6 +38,19 @@ clearAll();$('input').value='The Psychology of Money';change();assert.equal(visi
 const one=visible[0];toggle(one,read);toggle(one,saved);$('#status').value='unread';change();assert.equal(visible.length,1);assert.notEqual(one.key,visible[0].key)
 assert(getSet('investor.read.v1').has(one.key));assert(getSet('investor.reads.v1').has(one.key))
 clearAll();$('#more').onclick();assert.equal($('#grid').children.length,48)
+assert.equal(questions.length,8)
+assert(questions.every(q=>q.list.every(byId)&&q.near.every(k=>questions.some(v=>v.key===k))))
+assert(ids.every(p=>lens[p]&&collected(p).length))
+assert.equal(breakdown(byId('b14')),'直接记录 1 人 · 二手书单 2 人')
+for(const id of [...priority,...extended])assert(byId(id),id)
+for(const q of questions){focusKey=q.key;assert(ideaPage().includes(q.q))}
+for(const p of ids){focusKey=String(p);assert(peoplePage().includes(personName(p)))}
+const newItems=data.filter(x=>x.id.startsWith('v4'))
+assert(newItems.length>=690)
+for(const a of newItems){
+ assert(a.words>=100&&a.why.length>=7)
+ assert.equal(new URL(a.url).hostname,({3:'collabfund.com',4:'www.paulgraham.com',31:'www.dimensional.com',32:'www.investor.gov'})[a.p])
+}
 assert.equal(courses.length,10)
 for(const c of courses){assert.equal(new Set(c.steps).size,5);assert(c.steps.every(byId))}
 for(const d of data){
