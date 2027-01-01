@@ -14,8 +14,9 @@ elif len(sys.argv) == 3 and sys.argv[1] == "build":
     data = json.loads(Path(sys.argv[2]).read_text(encoding="utf8"))
     items = data["items"]
     articles = sum(bool(x.get("url")) for x in items)
-    numbers = f"{articles} 篇文章 · {len(items)-articles} 本书 · {len(data['persons'])} 位投资人"
-    prefix = re.sub(r"\d+ 篇文章 · \d+ 本书 · \d+ 位投资人", numbers, prefix)
+    letters = sum(x.get("p")==0 and bool(x.get("url")) for x in items)
+    numbers = f"{articles-letters} 篇文章 · {len(items)-articles} 本书 · {letters} 封股东信"
+    prefix = re.sub(r"\d+ 篇文章 · \d+ 本书 · \d+ 封股东信", numbers, prefix)
     payload = json.dumps(data, separators=(',',':'), ensure_ascii=False).replace('<',r'\u003c').replace('},{"id"', '},\n{"id"')
     html = prefix + start + '\n' + payload + '\n' + end + tail
     with tempfile.TemporaryDirectory(dir=root) as folder:
