@@ -12,6 +12,7 @@ assert.equal(new Set(data.map(d=>d.key)).size,data.length)
 assert.equal(new Set(data.map(d=>d.id)).size,data.length)
 assert.equal(new Set(data.filter(d=>d.url).map(d=>d.url)).size,data.filter(d=>d.url).length)
 for(const d of data){
+ assert(Number.isFinite(d.minutes)&&d.minutes>0)
  assert(d.why&&d.title&&d.en&&d.people.length)
  assert(d.score>=3&&d.score<=5)
  if(d.url){assert(d.year>1970&&d.year<2100);assert.equal(new URL(d.url).protocol,'https:')}
@@ -21,6 +22,12 @@ for(const d of data){
 }
 for(const i of ids){assert(books(i).length);assert.equal(new URL(persons[i][2]).protocol,'https:')}
 console.log('Articles, books, people, direct, multi, selected',data.filter(d=>!d.book).length,data.filter(d=>d.book).length,ids.length,data.filter(d=>d.proof==='direct').length,data.filter(d=>d.book&&d.people.length>=3).length,data.filter(d=>d.proof==='choice').length)
+assert(visible.every(d=>d.type!==3))
+tab=3;change();assert.equal(visible.length,letters.length)
+era=1990;change();assert(visible.every(d=>d.year>=1990&&d.year<=1999))
+clearAll();$('#order').value='quick';change()
+assert(visible.every((d,i)=>!i||d.minutes>=visible[i-1].minutes))
+clearAll()
 for(const o of ['desc','asc']){$('#order').value=o;change();assert(visible.every((d,i)=>!i||(o==='asc'?1:-1)*(d.score-visible[i-1].score)>=0))}
 compare(0,1);assert(visible.length&&visible.every(d=>d.people.includes(0)&&d.people.includes(1)));console.log('Buffett / Munger',visible.map(d=>d.title))
 clearAll();$('#multi').onclick();assert(visible.every(d=>d.people.length>=3))
