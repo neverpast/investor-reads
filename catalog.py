@@ -15,6 +15,7 @@ elif len(sys.argv) == 3 and sys.argv[1] == "build":
     items = data["items"]
     articles = sum(bool(x.get("url")) for x in items)
     letters = sum(x.get("p")==0 and bool(x.get("url")) for x in items)
+    prefix = re.sub(r"共 [0-9,]+ 项 · ", f"共 {len(items):,} 项 · ", prefix)
     numbers = f"{articles-letters} 篇文章 · {len(items)-articles} 本书 · {letters} 封股东信"
     prefix = re.sub(r"\d+ 篇文章 · \d+ 本书 · \d+ 封股东信", numbers, prefix)
     payload = json.dumps(data, separators=(',',':'), ensure_ascii=False).replace('<',r'\u003c').replace('},{"id"', '},\n{"id"')
