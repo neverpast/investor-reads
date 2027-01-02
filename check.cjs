@@ -23,7 +23,7 @@ for(const d of data){
  assert(picks.length===4&&!picks.some(x=>x.x===d))
  assert.equal(new Set(picks.map(x=>x.x.id)).size,4)
 }
-for(const i of ids){assert(books(i).length);assert.equal(new URL(persons[i][2]).protocol,'https:')}
+for(const i of ids){assert(collected(i).length);assert.equal(new URL(persons[i][2]).protocol,'https:')}
 console.log('Articles, books, people, direct, multi, selected',data.filter(d=>!d.book).length,data.filter(d=>d.book).length,ids.length,data.filter(d=>d.proof==='direct').length,data.filter(d=>d.book&&d.people.length>=3).length,data.filter(d=>d.proof==='choice').length)
 assert(visible.every(d=>d.type!==3))
 tab=3;change();assert.equal(visible.length,letters.length)
@@ -39,6 +39,20 @@ const one=visible[0];toggle(one,read);toggle(one,saved);$('#status').value='unre
 assert(getSet('investor.read.v1').has(one.key));assert(getSet('investor.reads.v1').has(one.key))
 clearAll();$('#more').onclick();assert.equal($('#grid').children.length,48)
 assert.equal(questions.length,8)
+assert.equal(new Set(collections[0][3]).size,30)
+assert.equal(new Set(collections[1][3]).size,100)
+assert.equal(new Set(collections[2][3]).size,50)
+assert(collections[2][3].every(k=>byId(k).book))
+assert(picks.every(byId))
+assert(matchesText(byId('b14'),'congmingdetouzizhe'))
+assert(matchesText(byId('nduan'),'大道'))
+assert.equal(byId('nduan').grade,'B')
+assert.equal(byId('nbogle').grade,'A')
+const backup=snapshot()
+assert.throws(()=>mergeBackup({...backup,folders:[{name:'bad',ids:['bogus']}]}))
+assert.equal(mergeBackup(backup)[0].length,read.size)
+assert.throws(()=>mergeBackup({...backup,journal:{b14:{stars:6}}}))
+for(const row of collections){focusKey=row[0];assert(collectionPage().includes(row[1]))}
 assert(questions.every(q=>q.list.every(byId)&&q.near.every(k=>questions.some(v=>v.key===k))))
 assert(ids.every(p=>lens[p]&&collected(p).length))
 assert.equal(breakdown(byId('b14')),'直接记录 1 人 · 二手书单 2 人')
